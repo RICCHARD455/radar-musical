@@ -1,0 +1,53 @@
+# Radar musical
+
+Web instalable para PC y celular. Todos los días busca estrenos, posiciones y reproducciones, y arma sus propios listados. No lee playlists.
+
+## Ponerla a andar gratis en GitHub
+
+1. Creá un repositorio **público** en GitHub y subí todo el contenido de esta carpeta, incluida `.github`. Con cuenta gratis, GitHub Pages necesita que sea público.
+2. En **Settings > Pages**, en **Source** elegí "GitHub Actions".
+3. En **Actions**, abrí "Actualizar el radar" y tocá "Run workflow". La primera vez tarda más, porque busca a cada artista.
+4. Entrá a `https://TU-USUARIO.github.io/TU-REPO/`. En el celular, usá "Agregar a pantalla de inicio".
+
+Después corre sola a las 07:17 y a las 18:17 de Argentina. GitHub puede demorarla.
+
+## Probarla en tu PC
+
+Con Node 22 o más nuevo:
+
+```
+npm test
+npm run actualizar
+npm run ver
+```
+
+Abrí `http://localhost:8080`. `npm run actualizar` muestra una línea OK o FALLA por fuente. Si una falla, las demás siguen.
+
+## Cambiar a quién sigue
+
+Editá `config/artistas.json`. Cada artista va bajo su género y su zona: `cba`, `ar` o `int`. Revisá la lista de Córdoba, que es una propuesta inicial.
+
+## YouTube (opcional)
+
+Creá una clave gratis de "YouTube Data API v3" en Google Cloud y guardala en **Settings > Secrets and variables > Actions** con el nombre `YOUTUBE_API_KEY`. No la escribas en ningún archivo.
+
+## Cómo decide
+
+- **Novedades:** agrupa lo que salió por día, semana (lunes a domingo), mes y año, y avisa qué se sumó desde tu última visita en ese dispositivo.
+- **Ajustes:** servicios de música, apariencia, pantalla inicial y código QR para abrirla en el celular. En GitHub no hay cuenta: las listas se pasan con "Pasar mis datos".
+- **DJ:** `docs/data/dj.json` guarda remixes, extended, mashups y enganchados con BPM. El recolector suma nuevos desde Deezer con las búsquedas de `busquedasDJ`, en `config/config.json`.
+- **Fechas:** `datos/fechas.json`. Las marcadas `aprox` son años cargados a mano; el recolector intenta reemplazarlas por la fecha exacta de iTunes.
+- **Lanzamientos:** fecha de lanzamiento de los últimos 30 años. Se cambia con `aniosDeLanzamientos` en `config/config.json`.
+- **Reproducciones:** las del último día y el total acumulado mientras el tema estuvo en el ranking de Spotify de esa zona. Fuera de ese ranking no hay dato.
+- **Ranking:** cada posición vale `100 × (1 − ln(puesto) / ln(tamaño + 1))`. Se promedia entre las plataformas de la zona; donde el tema no figura, suma 0.
+- **Vuelven:** canciones de 10 años o más. "Volvió" exige 63 días guardados: compara los últimos 7 con los 56 anteriores.
+
+## Límites
+
+- `docs/data/radar.json` trae datos reales del 23/12/2026, leídos una vez. La primera actualización los reemplaza.
+- El recolector se probó con respuestas de ejemplo, no contra los servicios reales.
+- No hay un ranking público de la provincia de Córdoba: esa vista muestra artistas cordobeses según su posición nacional.
+- Las reproducciones de Spotify se leen de kworb.net, un sitio de terceros. Revisá sus términos; se apaga con `"kworb": false` en `config/config.json`.
+- Shazam aparece solo en los datos iniciales: no encontré una dirección confirmada para leerlo de forma automática.
+
+El código QR se dibuja con [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) de Kazuhiko Arase (licencia MIT).

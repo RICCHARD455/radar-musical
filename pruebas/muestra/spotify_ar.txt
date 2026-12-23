@@ -1,0 +1,200 @@
+1|0|Vuelve|Anuel AA|71|330381|18089819
+2|0|Neblina|Anuel AA, Ovy On The Drums|25|210593|5305686
+3|1|Sexo Nama|Anuel AA, De La Rose|25|192369|6206294
+4|-1|Las mas bonitas son p#tas|Anuel AA|178|185407|34273767
+5|0|BbY WOW|KAROL G, Judeline, rusowsky|126|167484|27843420
+6|1|Instagram|Anuel AA, Blessd, Wisin|25|156431|4246622
+7|-1|La Carretera / Quien Dice (En Vivo)|DesaKTa2, El Lauti|37|143356|4439943
+8|0|De Lejitos - Remix|Jay Wheeler, Omar Courtz|204|142366|36427576
+9|3|POR SI MAÑANA NO ESTOY|Omar Courtz|303|142031|41299123
+10|4|Te Imagino|Myke Towers|55|135658|4457422
+11|0|Amanece|Anuel AA, Haze|1606|134027|112469069
+12|5|Los Diablos|Anuel AA, Cosculluela, Chris Jedi|25|129740|4147276
+13|0|Cuando No Era Cantante RMX - Remix|El Bogueto, Anuel AA, Fuerza Regida, Yung Beef|183|124864|24445979
+14|2|VAMO A VEL|ROA, Anuel AA|95|121739|11732763
+15|3|EN ITALIA|BOM, Miranda!, Lali|48|118712|5907329
+16|3|KOKO|Omar Courtz|300|116164|38722376
+17|6|Se Toco El T#tito Con Mi Gl*ck|Anuel AA|31|114472|5156996
+18|4|MIGAJAS|BOM, Miranda!, Lali|48|114459|5838588
+19|-9|Puñaladas|Lauta, Amigo de Artistas, Tote|116|108697|12624805
+20|-11|JUANO DSKT / DJ TAO Sessions #33|DJ Tao, JUANO DSKT|85|106469|8525423
+21|9|Malas Ideas|Ozuna, De La Rose|18|101296|1399197
+22|2|SUPERESTRELLA|Aitana|286|100872|26785875
+23|-8|Quien Dice|La Juntada De Los Artistas, El Lauti|59|97035|6209955
+24|5|AL GOLPITO|Quevedo, Nueva Línea|235|90558|26598403
+25|14|LNMLDM|Hades66|13|89412|1117177
+26|7|BAILE INoLVIDABLE|Bad Bunny|716|89043|116243549
+27|9|ZIZI|Ozuna, Omar Courtz|137|87285|18145374
+28|-7|UWAIE - versión cumbia|Max Carra|672|86780|84008779
+29|5|VeLDÁ|Bad Bunny, Omar Courtz, Dei V|716|86611|100594732
+30|13|SEÑORA|BOM, Miranda!, Lali|48|86536|4463314
+31|19|¿Qué Nos Pasó?|Anuel AA|365|84669|20857993
+32|19|Nunca quise|Intoxicados|3612|83023|169551439
+33|15|BODYPAINTING|Emilia|53|82929|6353370
+34|4|LA GRACIOSA|Quevedo, Elvis Crespo|187|82725|17280043
+35|-8|Dime Tú - En Vivo Movistar Arena|Q' Lokura, Nahuel Pennisi|105|82529|8488818
+36|18|Creo|Callejeros|3320|82119|114392526
+37|-11|Tu jardín con enanitos|Roze Oficial, Max Carra, Valen, RAMKY EN LOS CONTROLES|243|81959|23546732
+38|18|Como Eran Las Cosas|Babasónicos|1369|81687|122778233
+39|7|Pasos Al Costado|Turf|2973|80372|133389285
+40|-20|PERRA|Lezcano Alan|88|80239|9365825
+41|17|Me Rehúso|Danny Ocean|1714|77331|125803329
+42|11|capaz (merengueton)|Alleh, Yorghaki|714|76591|100058613
+43|6|LA VILLA|Ryan Castro, Kapo, Gangsta|356|76492|49239354
+44|13|Dichavate|Ya Ice Dilan, Rey Tony, Helabusador, JipMusic Global, Dj Honda|179|76444|21643206
+45|-17|Aprenderás A Llorar|Los Palmeras|48|75742|3798944
+46|21|Tú No Lo Amas|Anuel AA|415|75415|28577225
+47|18|Fugitivo|El Sobrino|55|75284|3476781
+48|-8|El Telefono|Héctor El Father, Wisin & Yandel|441|75022|34380980
+49|10|Por Mil Noches|Airbag|2545|74440|188760801
+50|-19|La Noche Sin Tí|Los Huayra|938|73636|55410869
+51||TAPA LA CARA|Ponte Perro||73176|5001969
+52||Drogas y Depresión|Anuel AA||72719|2549503
+53||Donde Hubo Fuego Cenizas Quedan|Anuel AA||72501|5514239
+54||LUCES DE COLORES|Omar Courtz||72009|37586915
+55||L a k e n o s h i|Omar Courtz||71652|20126574
+56||Niño|Milo j||70810|50384153
+57||WO OH OH|Omar Courtz||70085|21283901
+58||Toda - Remix|Alex Rose||70080|16768697
+59||Se Parece Más A Ti|Jambao||69958|12720143
+60||Odio Cuando Te Vas|Anuel AA||69687|2593584
+61||COQUETA|Fuerza Regida||69538|41047298
+62||NO LES DA|Callejero Fino||68737|22524997
+63||Estoy Pa' Ti|Brytiago||68007|15606349
+64||FOREVER TU GANTEL|Omar Courtz||67411|38416385
+65||Pensamientos|Airbag||67347|62329445
+66||Cuidado Que Te Supero|Q' Lokura||66442|65121406
+67||Flaca|Andrés Calamaro||64714|138421363
+68||Bicho de Ciudad|Los Piojos||64577|46176062
+69||Amor de Vago|La T y La M||64458|142705423
+70||Obsesionario en La Mayor|Tan Bionica||64121|88145224
+71||BAILAR O MORIR|BOM||63963|3894062
+72||Que Lloro|La Juntada De Los Artistas||63714|4330010
+73||TU VAS SIN (fav)|Rels B||62648|70842345
+74||BiGOTAZO|Callejero Fino||62416|2268888
+75||DtMF|Bad Bunny||62322|86406329
+76||SI ESTÁS CON ALGUIEN|Omar Courtz||62300|11647941
+77||Tan Lejos|No Te Va Gustar||62255|112160814
+78||SWIM|BTS||61859|35822725
+79||Corazón Sin Cara - En Vivo|Simon Aguirre||61317|17252948
+80||EoO|Bad Bunny||61255|65361815
+81||Es un Secreto|Plan B||61190|112651419
+82||Columbia|Quevedo||61180|107460931
+83||Soy Favela|La T y La M||60968|50918993
+84||ADONDE|BOM||60836|3048869
+85||Cuando No Era Cantante|El Bogueto||60769|61749775
+86||A las Nueve|No Te Va Gustar||60724|194151672
+87||Un Poco de Amor Francés|Patricio Rey y sus Redonditos de Ricota||60425|104614252
+88||Borro Cassette|Maluma||60348|91511961
+89||Muero Por Ti|La Repandilla||59904|1798749
+90||Adicto|Tainy||59865|49174338
+91||Si Antes Te Hubiera Conocido|KAROL G||59781|125876532
+92||Suzuki (from GTAVI: The Album)|Fuerza Regida||59652|1513751
+93||Eterno Amor|Los Manseros Santiagueños||59243|15313670
+94||Para No Verte Más|La Mosca||59229|11922897
+95||Salgo Pa' la Calle|Daddy Yankee||59197|5894944
+96||Había una Vez...|Indio Solari||59021|16690579
+97||Para La Gilada - Remix|Meta Guacha||58188|14156430
+98||TÚ SIN YO|Maria Becerra||58015|3939371
+99||Encantadora|Yandel||57569|29678178
+100||Túnel de la Vida|El Plan De La Mariposa||57555|30964729
+101|32|Ella Dijo|Estelares|1050|57552|52376229
+102|48|9 de Julio|Callejeros|720|57123|40470386
+103|-33|Dame Hombro|Bulin 47|21|57068|1280171
+104|-8|Hoy|Valentino Merlo|625|56868|99917480
+105|61|Será|Las Pelotas|598|56367|34230791
+106|36|Cicatrices|Airbag|977|56012|67551889
+107|14|Diles|Bad Bunny|589|55976|52474384
+108|51|Bichote|Anuel AA|25|55590|2425316
+109|23|Tan Solo|Los Piojos|1471|55589|68767760
+110|72|Astros|Ciro y los Persas|250|55220|13345668
+111|49|Imitadora|Romeo Santos|509|54991|21844274
+112|-13|Un Ángel para Tu Soledad|Patricio Rey y sus Redonditos de Ricota|1502|54640|82185779
+113|4|Sola (Remix)|Anuel AA|1172|54323|69501268
+114|61|Un Osito de Peluche de Taiwán|Los Auténticos Decadentes|583|54289|36638402
+115|52|KLOuFRENS|Bad Bunny|681|54278|57758975
+116|73|Tal Vez Un Ignorante Fui|Anuel AA|25|54137|2171148
+117|57|Esa Estrella Era Mi Lujo|Patricio Rey y sus Redonditos de Ricota|843|54030|44135241
+118|35|Q U E V A S H A C E R H O Y ?|Omar Courtz|775|53978|77013292
+119|16|Me Gusta|Ciro y los Persas|3523|53903|150501588
+120|-42|HOLA PERDIDA|Luck Ra|855|53862|139261791
+121|24|VIVO DEL POP|BOM|33|53799|2363768
+122|39|HELECHO|BOM|27|53446|1800020
+123|16|More|Zion|337|53297|21503537
+124|69|M U S A E L E V Á|Omar Courtz|150|52988|8932855
+125|15|La Bestia Pop|Patricio Rey y sus Redonditos de Ricota|374|52550|22355882
+126|-74|¿Quién te dijo? - En Vivo|Los Herrera|187|52400|12751142
+127|56|WHAT U NEED? (SexPlaylist 2)|Omar Courtz|272|52389|15354810
+128|-73|Jurabas Tu|Los del Fuego|699|52247|37706293
+129|20|UWAIE|Kapo|510|52163|43107157
+130|33|Loca|Tan Bionica|930|52105|57454430
+131|48|Campanas en la Noche|Los Tipitos|2230|52019|87880092
+132|36|1Amor|Lali|111|52001|7952923
+133|-57|No Puedo Fingirlo|Ulises Bueno|408|51932|22576342
+134|-3|Irresponsables|Babasónicos|1012|51903|60649815
+135|-72|Quédate / Soy Favela / Lo que hay x aqui - En Vivo|Q' Lokura|324|51773|18943044
+136|11|no tiene sentido|Beéle|527|51364|57574091
+137|63|LUNA|Feid|1092|51315|147053044
+138|33|Dardos|Romeo Santos|269|51202|15242482
+139|51|Antes y Después|Ciro y los Persas|241|51135|12582714
+140|-93|Si No Es Muy Tarde - Versión Cumbia|Luciano Pereyra|573|51084|46600261
+141|0|COMPA COLETO (uy_como)|ARIA VEGA|74|50987|4986507
+142||NO ME QUIERO CASAR|Bad Bunny|293|50946|17338118
+143|34|Ji Ji Ji|Patricio Rey y sus Redonditos de Ricota|229|50903|14017481
+144||VAMOaCOCHI|Omar Courtz|280|50738|16898024
+145|47|Mujer Amante|Rata Blanca|182|50624|8973289
+146||Tiroteo - Remix|Marc Seguí|1013|50358|66860541
+147|25|Loco (Tu Forma De Ser)|Los Auténticos Decadentes|549|50352|32242972
+148|-56|Piel|Tiago PZK|1001|50053|164235219
+149|47|GANAR|BOM|27|49997|1836899
+150|-24|Fronteo|Plan B|556|49648|42458636
+151||Personalmente|Las Pelotas|1781|49458|54338999
+152||HIPERLOVE|BOM|27|49216|1955659
+153|-52|QUE ME FALTE TODO|Luck Ra|917|49023|155285294
+154|-56|Con Otra|Cazzu|611|48958|67673242
+155|-61|Necio - En Vivo|Simon Aguirre|10|48816|531401
+156|39|Hasta Que Dios Diga|Anuel AA|985|48681|64188699
+157|7|Todo un Palo|Patricio Rey y sus Redonditos de Ricota|168|48615|10514288
+158||Rompecabezas de Amor|Las Pastillas del Abuelo|1088|48509|26774908
+159|25|Mil Horas|Los Abuelos De La Nada|1675|48277|48238297
+160|39|Otra Noche en Miami|Bad Bunny|95|48184|4391843
+161||Tu Misterioso Alguien|Miranda!|449|48039|53536409
+162||Comernos|Omar Courtz|129|47905|6399779
+163|-44|Dime Tú|La Penúltima|27|47805|1472697
+164|-95|Superestrella - En Vivo|DesaKTa2|98|47571|5278047
+165||orióN|Boza|5|47316|259783
+166||La Player (Bandolera)|Zion & Lennox|832|47208|49702610
+167||Hola - Remix|Dalex|752|47191|70460270
+168||Conti|El Sobrino|18|46980|890464
+169||LA CANCIÓN|J Balvin|1607|46906|105163553
+170|-90|No Se Va|La T y La M|755|46868|60070734
+171||Every Breath You Take|The Police|1299|46863|56648624
+172|-38|AUTOMOVIL|Salastkbron|51|46522|2967351
+173||MOJABI GHOST|Tainy|144|46507|9159482
+174|6|Se Preparó|Ozuna|726|46471|56370374
+175|-85|For Fun / Cicatrices / Pensamientos - En Vivo en la Plaza de la Música|Q' Lokura|141|46465|7335219
+176||Hace Mucho Tiempo|Arcángel|12|46340|578329
+177||Moscow Mule|Bad Bunny|688|46190|73734509
+178||Dile Que Tú Me Quieres|Ozuna|710|46083|33182587
+179|-9|Fanatica Sensual|Plan B|424|46078|20439989
+180||NUBES|De La Rose|356|45997|22491645
+181||La Soledad|Bersuit Vergarabat|280|45853|14492751
+182||Luciérnagas|Milo j|106|45840|5566757
+183|-14|Dile|Don Omar|176|45734|8819400
+184||China|Anuel AA|567|45587|70159723
+185||EXCESOS|Fuerza Regida|88|45555|4684294
+186|-72|Manos de Tijera|Huguito Flores el Super|26|45412|1847284
+187|-105|Mil Preguntas|Q' Lokura|559|45219|69753215
+188||No Me Conocen (Remix)|Bandido|474|45215|69338836
+189|9|Mi Pistola|Yamir antiman|38|45211|1886494
+190||La Bachata|Manuel Turizo|1235|44945|210839715
+191|-4|No Podrás - En Vivo|Eugenia Quevedo|441|44839|29644296
+192||Nunca Lo Olvides|Airbag|763|44831|51347962
+193||El Perdedor|Maluma|712|44774|27735216
+194||Puesto|Babasónicos|682|44683|44006113
+195||Culpables|KAROL G|317|44669|17540698
+196||Dile|Anuel AA|21|44438|1505726
+197||Civilización|Los Piojos|4|44415|197111
+198|-74|Que Es el Amor|Los del Fuego|31|44407|1607259
+199||Rechazame|Prince Royce|35|44399|1864098
+200|-22|Candy|Plan B|695|44366|19752980

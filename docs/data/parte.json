@@ -1,0 +1,253 @@
+{
+ "dia": "2026-12-23",
+ "destacados": [
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
+  "Los que más subieron: Tal Vez Un Ignorante Fui (feat. ROA) (Anuel AA) +73, M U S A E L E V Á (Omar Courtz) +69, LUNA (Feid) +63.",
+  "Clásicos que suben: Astros (Ciro y los Persas), Tan Lejos (No Te Va Gustar), Será (Las Pelotas)."
+ ],
+ "fallas": [
+  "Deezer (estrenos por género)"
+ ],
+ "estrenos": [],
+ "top": [
+  {
+   "t": "Vuelve",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-10-09",
+   "ar": 1
+  },
+  {
+   "t": "Sexo Nama (feat. De La Rose)",
+   "a": "Anuel AA, De La Rose",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1,
+   "sube": 1
+  },
+  {
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1
+  },
+  {
+   "t": "Las mas bonitas son p#tas",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-06-26",
+   "ar": 1
+  },
+  {
+   "t": "Instagram (feat. Blessd & Wisin)",
+   "a": "Anuel AA, Blessd, Wisin",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1,
+   "sube": 1
+  },
+  {
+   "t": "Amanece",
+   "a": "Anuel AA & Haze",
+   "g": "Trap y rap",
+   "f": "2018-12-14",
+   "ar": 1
+  },
+  {
+   "t": "BbY WOW",
+   "a": "KAROL G, Judeline & rusowsky",
+   "g": "Reggaetón y urbano",
+   "f": "2026-08-05",
+   "ar": 1
+  },
+  {
+   "t": "Los Diablos",
+   "a": "Anuel AA, Cosculluela & Chris Jedi",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1,
+   "sube": 5
+  },
+  {
+   "t": "Se Toco El T#tito Con Mi Gl*ck",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-11-20",
+   "ar": 1,
+   "sube": 6
+  },
+  {
+   "t": "KOKO",
+   "a": "Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-02-19",
+   "ar": 1,
+   "sube": 3
+  }
+ ],
+ "suben": [
+  {
+   "t": "Tal Vez Un Ignorante Fui (feat. ROA)",
+   "a": "Anuel AA, ROA",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1,
+   "sube": 73
+  },
+  {
+   "t": "M U S A E L E V Á",
+   "a": "Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": null,
+   "ar": 1,
+   "sube": 69
+  },
+  {
+   "t": "LUNA",
+   "a": "Feid & ATL Jacob",
+   "g": "Reggaetón y urbano",
+   "f": "2023-12-01",
+   "ar": 1,
+   "sube": 63
+  },
+  {
+   "t": "TÚ SIN YO",
+   "a": "Maria Becerra, Big One",
+   "g": "Pop",
+   "f": "2026-11-05",
+   "ar": 1,
+   "sube": 60
+  },
+  {
+   "t": "Había una Vez...",
+   "a": "Indio Solari, Los Fundamentalistas del Aire Acondicionado",
+   "g": "Rock nacional",
+   "f": null,
+   "ar": 1,
+   "sube": 59
+  },
+  {
+   "t": "WHAT U NEED? (SexPlaylist 2)",
+   "a": "Omar Courtz & Myke Towers",
+   "g": "Reggaetón y urbano",
+   "f": "2026-02-19",
+   "ar": 1,
+   "sube": 56
+  },
+  {
+   "t": "KLOuFRENS",
+   "a": "Bad Bunny",
+   "g": "Reggaetón y urbano",
+   "f": "2025-01-05",
+   "ar": 1,
+   "sube": 52
+  },
+  {
+   "t": "Bichote",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1,
+   "sube": 51
+  },
+  {
+   "t": "SI ESTÁS CON ALGUIEN",
+   "a": "Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-02-19",
+   "ar": 1,
+   "sube": 51
+  },
+  {
+   "t": "Imitadora",
+   "a": "Romeo Santos",
+   "g": "Pop",
+   "f": "2017-07-14",
+   "ar": 1,
+   "sube": 49
+  }
+ ],
+ "clasicos": [
+  {
+   "t": "Astros",
+   "a": "Ciro y los Persas",
+   "g": "Rock nacional",
+   "f": "2012",
+   "ar": 1,
+   "sube": 72
+  },
+  {
+   "t": "Tan Lejos",
+   "a": "No Te Va Gustar, Juan Casanova",
+   "g": "Rock nacional",
+   "f": "2008",
+   "ar": 1,
+   "sube": 69
+  },
+  {
+   "t": "Será",
+   "a": "Las Pelotas",
+   "g": "Rock nacional",
+   "f": "2003",
+   "ar": 1,
+   "sube": 61
+  },
+  {
+   "t": "Un Osito de Peluche de Taiwán",
+   "a": "Los Auténticos Decadentes",
+   "g": "Rock nacional",
+   "f": "2003",
+   "ar": 1,
+   "sube": 61
+  },
+  {
+   "t": "Esa Estrella Era Mi Lujo",
+   "a": "Patricio Rey y sus Redonditos de Ricota",
+   "g": "Rock nacional",
+   "f": "1989",
+   "ar": 1,
+   "sube": 57
+  },
+  {
+   "t": "Antes y Después",
+   "a": "Ciro y los Persas",
+   "g": "Rock nacional",
+   "f": "2010",
+   "ar": 1,
+   "sube": 51
+  },
+  {
+   "t": "9 de Julio",
+   "a": "Callejeros",
+   "g": "Rock nacional",
+   "f": "2006",
+   "ar": 1,
+   "sube": 48
+  },
+  {
+   "t": "Mujer Amante",
+   "a": "Rata Blanca",
+   "g": "Rock nacional",
+   "f": "1990",
+   "ar": 1,
+   "sube": 47
+  },
+  {
+   "t": "Para No Verte Más",
+   "a": "La Mosca",
+   "g": "Rock nacional",
+   "f": "1999",
+   "ar": 1,
+   "sube": 43
+  },
+  {
+   "t": "Cicatrices",
+   "a": "Airbag",
+   "g": "Rock nacional",
+   "f": "2016",
+   "ar": 1,
+   "sube": 36
+  }
+ ]
+}

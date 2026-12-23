@@ -1,0 +1,100 @@
+1|0|Last Christmas|Wham!|614|7867130|2030547306
+2|0|All I Want for Christmas Is You|Mariah Carey|673|7577484|2344591078
+3|0|Rockin' Around The Christmas Tree|Brenda Lee|462|5848015|1518504198
+4|0|Jingle Bell Rock|Bobby Helms|467|5610226|1373527558
+5|0|Snowman|Sia|380|5433457|981143596
+6|0|Santa Tell Me|Ariana Grande|537|5244253|1351376817
+7|0|Underneath the Tree|Kelly Clarkson|356|4946831|948196471
+8|1|It's the Most Wonderful Time of the Year|Andy Williams|450|4808690|1096273891
+9|-1|Feliz Navidad|José Feliciano|368|4431432|866951926
+10|0|Let It Snow! Let It Snow! Let It Snow!|Dean Martin|330|4086552|906563197
+11|0|Sleigh Ride|The Ronettes|315|4069120|727949200
+12|3|Stop The Wedding!|Ashe|105|4024226|344424659
+13|-1|It's Beginning to Look a Lot like Christmas|Michael Bublé|500|4019058|1224312572
+14|7|The End Of The World|SIENNA SPIRO|14|3757092|29897519
+15|-2|Holly Jolly Christmas|Michael Bublé|396|3711626|796797105
+16|3|BbY WOW|KAROL G, Judeline, rusowsky|132|3660612|603129774
+17|0|Mistletoe|Justin Bieber|431|3470077|830831704
+18|-2|Christmas (Baby Please Come Home)|Darlene Love|223|3429532|441696196
+19|3|the cure|Olivia Rodrigo|214|3271573|720790064
+20|-6|Happy Xmas (War Is Over) - Remastered 2010|John Lennon, Yoko Ono|209|3241996|511477107
+21|-3|The Christmas Song (Merry Christmas To You) - Remastered 1999|Nat King Cole|59|3179817|82411328
+22|3|Babydoll|Jamie Miller|79|3061970|198895751
+23|1|Flower In A Hurricane|Justice, Tame Impala, SZA, King Gizzard & The Lizard Wizard|53|3060196|163226972
+24|6|Housewife|Tate McRae|67|3012938|282557795
+25|3|Ain't In LA|ADÉLA|146|2933793|412893771
+26|-6|Merry Christmas Everyone|Shakin' Stevens|268|2847796|492071393
+27|-4|Wonderful Christmastime - Edited Version / Remastered 2011|Paul McCartney|195|2708190|467600671
+28|10|back to friends|sombr|644|2615768|2410768744
+29|-2|Santa, Can't You Hear Me|Kelly Clarkson, Ariana Grande|113|2566781|223069964
+30|-4|Resenha 011|DG e Batidão Stronda|21|2447442|48751120
+31|8|Earrings|Malcolm Todd|267|2431112|811549111
+32|0|Deck The Hall - Remastered 1999|Nat King Cole|26|2416070|45665437
+33|-2|It's Beginning to Look a Lot Like Christmas|Perry Como, The Fontane Sisters|263|2405188|459397361
+34|11|Die With A Smile|Lady Gaga, Bruno Mars|858|2392024|4168654829
+35|-6|Driving Home for Christmas - 2019 Remaster|Chris Rea|230|2389568|479501840
+36|8|Treat You Better|Shawn Mendes|844|2389241|1225856169
+37|9|Nicole Kidman|ADÉLA|109|2376329|371402668
+38|9|Beauty And A Beat|Justin Bieber, Nicki Minaj|298|2352481|1072073243
+39|1|Olimpo|Neton Vega, Fuerza Regida|54|2347886|102200935
+40|2|The One That Got Away|Katy Perry|278|2335324|770587385
+41|10|Iris|The Goo Goo Dolls|1194|2334295|2573889318
+42|-7|Please Come Home for Christmas - Eagles 2013 Remaster|Eagles|110|2328601|212902242
+43|-9|Do They Know It's Christmas? - 1984 Version|Band Aid|347|2322439|602894203
+44|6|Man I Need|Olivia Dean|489|2309578|1625302547
+45|3|Suzuki (from GTAVI: The Album)|Fuerza Regida|64|2307924|154806565
+46|-10|Run Rudolph Run - Single Version|Chuck Berry|201|2294789|334252283
+47|2|Just Give Me a Reason|P!nk, Nate Ruess|209|2281347|280649631
+48|-11|Step Into Christmas|Elton John|195|2263920|312665837
+49|7|Great Expectation|SIENNA SPIRO|167|2216034|328496847
+50|-17|Carol of the Bells|Mykola Dmytrovych Leontovych, John Williams|148|2213727|269270183
+51|6|Sweater Weather|The Neighbourhood|2395|2208514|4477841329
+52|8|stupid song|Olivia Rodrigo|193|2157851|563635383
+53|5|I Wanna Be Yours|Arctic Monkeys|1629|2156193|3635787860
+54|12|Self Aware|Temper City|260|2087284|674433906
+55|8|Vuelve|Anuel AA|33|2086077|57403716
+56|-1|Merry Christmas, Please Don't Call|Bleachers|41|2084860|64765083
+57|8|Sailor Song|Gigi Perez|856|2059015|2312317450
+58|-17|Merry Christmas|Ed Sheeran|155|2051705|323921726
+59|-7|Hallelujah|Pentatonix|146|2049049|218747823
+60|4|So Easy (To Fall In Love)|Olivia Dean|451|2048909|1214583765
+61|-18|Fairytale of New York|The Pogues|278|2047602|357469474
+62|8|Babydoll|Dominic Fike|394|1981741|1218405713
+63|9|deja vu|Olivia Rodrigo|706|1972689|1197378126
+64|7|Love Me Not|Ravyn Lenae|643|1969175|1600088299
+65|18|Locked out of Heaven|Bruno Mars|1823|1966877|2548622855
+66|30|Do I Wanna Know?|Arctic Monkeys|1523|1958899|1359304323
+67|-14|Let It Snow! Let It Snow! Let It Snow!|Frank Sinatra|367|1953718|580214236
+68|9|End of Beginning|Djo|1039|1947684|3043662811
+69|17|Coming Up Roses|Harry Styles|86|1945307|168670696
+70|-16|Blue Christmas|Elvis Presley|284|1943761|382629581
+71|10|Creep|Radiohead|1117|1928453|1880433879
+72|19|Sign of the Times|Harry Styles|606|1909791|879969742
+73|9|VOGUE|Don Toliver|18|1906812|44294479
+74|6|Mr. Brightside|The Killers|1957|1892409|2198875045
+75|24|UNETHICAL|Faouzia|82|1867926|119051793
+76|11|Every Breath You Take|The Police|1894|1866292|2888231761
+77|-15|White Christmas - 1947 Version|Bing Crosby|73|1862080|155880003
+78|-17|Jingle Bells - Remastered 1999|Frank Sinatra|149|1846705|263678296
+79|-10|You Make It Feel Like Christmas|Gwen Stefani|122|1840974|198690779
+80|15|SWIM|BTS|277|1836539|1084375976
+81|9|One Of The Girls|The Weeknd|1171|1822089|2906731561
+82|20|Loser|Tame Impala|144|1801023|357307794
+83|-9|Little Saint Nick - Stereo Version|The Beach Boys|16|1800285|23890870
+84|-17|Have Yourself A Merry Little Christmas - Remastered|Frank Sinatra|88|1792195|157719987
+85|-1|Alice|GDEE|15|1791482|23623311
+86|7|Choosin' Texas|Ella Langley|355|1770400|840330724
+87|18|Die On This Hill|SIENNA SPIRO|376|1769710|713742963
+88|0|take me home (4 christmas)|Olivia Rodrigo|20|1756990|28551520
+89|-10|Like It's Christmas|Jonas Brothers|95|1755531|141352448
+90|2|ATRAVESAO|Rey Quinto|22|1750227|38594218
+91|-23|Winter Wonderland|Laufey|45|1743129|78536177
+92|9|About You|The 1975|129|1742534|162409484
+93|10|The Night We Met|Lord Huron|1602|1742330|2898560252
+94|-18|Alfaaz|Hamza Malik|79|1727085|129946956
+95|-20|Christmas (Baby Please Come Home)|Mariah Carey|154|1722872|229880059
+96|23|Shotta's.|Season 25|44|1718681|68857258
+97|13|Ordinary|Alex Warren|683|1697927|2323815290
+98|10|Starboy|The Weeknd|2370|1691979|4115425583
+99|8|Love is Blind (Feat. Jung Kook of BTS)|CODE KUNST|19|1691503|41096718
+100|9|505|Arctic Monkeys|1812|1689745|2693080851

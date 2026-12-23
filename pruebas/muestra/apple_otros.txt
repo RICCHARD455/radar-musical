@@ -1,0 +1,44 @@
+us|31|VOGUE (feat. Tame Impala & FKA twigs)|Don Toliver|2026-12-03|Hip-Hop/Rap
+us|45|MSG (feat. SZA)|Don Toliver|2026-12-03|Hip-Hop/Rap
+us|47|take me home (4 christmas)|Olivia Rodrigo|2026-11-05|Pop
+us|69|Exit|YoungBoy Never Broke Again|2026-12-18|Hip-Hop/Rap
+us|99|Flower In A Hurricane|Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala|2026-11-20|Alternative
+es|4|Megan Foxxx|Cyril Kamer|2026-12-18|Pop
+es|5|Sexo Nama (feat. De La Rose)|Anuel AA|2026-11-26|Latina
+es|7|YES|mvrk & Quevedo|2026-12-11|Latina
+es|8|Otro Hotel|mvrk & Quevedo|2026-12-11|Latina
+es|9|SOY MEJOR 2.0|Kristina, Quevedo & Came Beats|2026-11-19|Latina
+es|15|Neblina (feat. Ovy On the Drums)|Anuel AA|2026-11-26|Latina
+es|18|Instagram (feat. Blessd & Wisin)|Anuel AA|2026-11-26|Latina
+es|22|Malas Ideas|Ozuna & De La Rose|2026-11-23|Latina
+es|23|CONQUISTADOR|Gonzy & Sech|2026-11-03|Latina
+es|26|carita linda ;)|Alleh|2026-11-06|Latina
+es|34|Los Diablos|Anuel AA, Cosculluela & Chris Jedi|2026-11-26|Latina
+es|35|TRAMBOLIKEO|Sharapova & ENYGMA|2026-12-17|Latina
+es|38|Se Tocó El T#tito Con Mi Gl*ck|Anuel AA|2026-11-26|Latina
+es|41|MUY RÁPIDO|Alleh|2026-12-01|Latina
+es|45|LNMLDM|Hades66|2026-12-03|Latina
+es|52|Flower In A Hurricane|Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala|2026-11-20|Alternativa
+es|65|Odio Cuando Te Vas|Anuel AA|2026-11-26|Latina
+es|67|Romansexx del Ruido|Feid & Álvaro Díaz|2026-12-18|Latina
+es|74|LOS TUYOS SI|Feid & Álvaro Díaz|2026-12-18|Latina
+es|75|Tremendo Desastre|Myke Towers & Rauw Alejandro|2026-11-19|Latina
+es|76|Marc Anthony|Anuel AA|2026-11-26|Latina
+es|78|Drogas y Depresión|Anuel AA|2026-11-26|Latina
+es|98|Pa Mi|Morad|2026-12-04|Hip-Hop/Rap
+es|99|Tal Vez Un Ignorante Fui (feat. ROA)|Anuel AA|2026-11-26|Latina
+mx|1|ATRAVESAO|Rey Quinto & Peso Pluma|2026-11-19|Latina
+mx|2|DMX (Olivia La Flaka 2)|Natanael Cano, Tito Double P, Victor Mendivil & Ovi|2026-12-17|Latina
+mx|4|Es de Tejas|Fuerza Regida|2026-12-02|Latina
+mx|15|La Noche Perfecta|Fuerza Regida & Neton Vega|2026-12-01|Latina
+mx|18|INCREIBLE (feat. Tito Double P)|Rey Quinto|2026-11-19|Latina
+mx|33|PAYDAY|Wicked Outside & Victor Mendivil|2026-12-17|Latina
+mx|55|Por Mujeres Cómo Tú|Fuerza Regida|2026-12-02|Latina
+mx|56|Ohtani|Omar Camacho|2026-12-17|Latina
+mx|71|Y Todo Para Qué|Fuerza Regida|2026-12-02|Latina
+mx|74|Sentimental|Fuerza Regida|2026-12-02|Latina
+mx|93|Romansexx del Ruido|Feid & Álvaro Díaz|2026-12-18|Latina
+mx|94|Ya Fue|Fuerza Regida|2026-12-03|Latina
+mx|98|Sexo Nama (feat. De La Rose)|Anuel AA|2026-11-26|Latina
+mx|99|MAÑA|Clave Especial|2026-11-11|Latina
+mx|100|Que No Quede Huella|Fuerza Regida|2026-12-02|Latina

@@ -1,0 +1,44 @@
+{
+  "_ayuda": "Sumá o sacá artistas a gusto. 'cba' = de Córdoba, 'ar' = del resto de Argentina, 'int' = de afuera. El radar busca los estrenos de cada uno.",
+  "Cuarteto": {
+    "cba": ["Q' Lokura", "Luck Ra", "La K'onga", "Ulises Bueno", "Eugenia Quevedo", "La Banda de Carlitos", "DesaKTa2", "Los Herrera", "La Mona Jiménez", "Damián Córdoba", "Dale Q' Va", "La Barra", "Banda XXI", "Magui Olave", "Valentina Márquez", "Sabroso", "Trulalá", "Chébere", "Rodrigo", "Simon Aguirre", "Walter Olmos"]
+  },
+  "Cumbia": {
+    "ar": ["Los Palmeras", "Ke Personajes", "La Delio Valdez", "Uriel Lozano", "Karina", "La Juntada De Los Artistas", "El Lauti", "18 Kilates", "Lezcano Alan", "Max Carra", "Rocío Quiroz", "Sebastian Mendoza", "Tropitango", "La Repandilla", "Mario Luis", "Rombai", "Los Ángeles Azules", "Tote", "La T y La M", "Meta Guacha", "Los del Fuego", "Jambao", "Huguito Flores el Super", "Ponte Perro", "Valentino Merlo", "La Penúltima", "Gilda", "Damas Gratis", "Ráfaga", "Agapornis", "Los Totora"],
+    "int": ["Marama"]
+  },
+  "RKT y turreo": {
+    "ar": ["L-Gante", "Callejero Fino", "DJ Tao", "Alan Gomez", "Fer Palacio", "The La Planta", "DJ Plaga", "Roze Oficial", "Lauta", "El Sobrino", "JUANO DSKT", "Los Wachiturros"]
+  },
+  "Trap y rap": {
+    "cba": ["Paulo Londra"],
+    "ar": ["Duki", "YSY A", "Bizarrap", "Trueno", "Wos", "Neo Pistea", "KHEA", "Bandido", "Milo j", "Ca7riel & Paco Amoroso", "Dillom", "Lit Killah", "Bhavi", "Zeballos", "Cazzu"],
+    "int": ["Anuel AA", "Don Toliver", "YoungBoy Never Broke Again", "Morad", "Travis Scott", "Kendrick Lamar", "Drake", "50 Cent", "BigXthaPlug", "Madvillain", "Luar La L"]
+  },
+  "Reggaetón y urbano": {
+    "ar": ["Tiago PZK", "Emanero", "Rusherking"],
+    "int": ["Bad Bunny", "KAROL G", "Feid", "Ozuna", "Myke Towers", "Rauw Alejandro", "Quevedo", "Omar Courtz", "J Balvin", "Alleh", "Dei V", "Hades66", "Jay Wheeler", "ROA", "El Bogueto", "JHAYCO", "Tainy", "Arcángel", "Yandel", "Brytiago", "De La Rose", "Ryan Castro", "Danny Ocean", "mvrk", "Kristina", "Gonzy", "Sharapova", "Ya Ice Dilan", "Don Patricio", "Farruko", "Héctor El Father", "Maluma", "Daddy Yankee", "Plan B", "Zion & Lennox", "Zion", "Don Omar", "Beéle", "Kapo", "Manuel Turizo", "Rels B", "Dalex", "Boza", "Alex Rose", "Wisin", "Wisin & Yandel", "Luny Tunes", "Mora"]
+  },
+  "Pop": {
+    "ar": ["TINI", "Maria Becerra", "Emilia", "Lali", "Nicki Nicole", "Miranda!", "BOM", "Luciano Pereyra", "Diego Torres"],
+    "int": ["Taylor Swift", "Ariana Grande", "Billie Eilish", "Dua Lipa", "Olivia Rodrigo", "Sabrina Carpenter", "Tate McRae", "Lady Gaga", "Bruno Mars", "The Weeknd", "Harry Styles", "Aitana", "Cyril Kamer", "Slayyyter", "sombr", "Malcolm Todd", "SIENNA SPIRO", "ADÉLA", "Ashe", "Jamie Miller", "Shawn Mendes", "Justin Bieber", "Katy Perry", "Olivia Dean", "P!nk", "Lesley Gore", "Wham!", "Mariah Carey", "Romeo Santos", "Prince Royce", "BTS", "Gigi Perez", "Djo", "Alex Warren", "Ed Sheeran", "Faouzia", "Dominic Fike", "Laufey", "Britney Spears", "Shakira", "Rihanna"]
+  },
+  "Rock nacional": {
+    "cba": ["Eruca Sativa"],
+    "ar": ["Airbag", "Babasónicos", "Andrés Calamaro", "Fito Páez", "Divididos", "La Renga", "Don Osvaldo", "Callejeros", "Intoxicados", "Turf", "Indio Solari & Los Fundamentalistas del Aire Acondicionado", "Almafuerte", "Pappo's Blues", "Los Piojos", "Ciro y Los Persas", "Las Pastillas del Abuelo", "Guasones", "El Kuelgue", "Conociendo Rusia", "Patricio Rey y sus Redonditos de Ricota", "Indio Solari", "Tan Bionica", "Rata Blanca", "Las Pelotas", "Los Tipitos", "Los Auténticos Decadentes", "Los Abuelos De La Nada", "Estelares", "El Plan De La Mariposa", "Bersuit Vergarabat", "La Mosca", "Soda Stereo", "Gustavo Cerati", "Charly García"],
+    "int": ["No Te Va Gustar"]
+  },
+  "Rock e indie": {
+    "int": ["U2", "Coldplay", "Arctic Monkeys", "Tame Impala", "The Goo Goo Dolls", "Hoobastank", "No Doubt", "AC/DC", "Billy Idol", "Los Saicos", "Pixies", "Bronski Beat", "Radiohead", "The Killers", "The Police", "The Neighbourhood", "The 1975", "Lord Huron"]
+  },
+  "Folklore": {
+    "ar": ["Los Huayra", "Abel Pintos", "Soledad", "Los Nocheros", "Nahuel Pennisi", "Los Manseros Santiagueños", "Chaqueño Palavecino", "Jorge Rojas", "Los Tekis"]
+  },
+  "Electrónica": {
+    "ar": ["Hernán Cattáneo", "Mariano Mellino", "Bresh"],
+    "int": ["David Guetta", "HUGEL", "Fred again..", "Justice", "Daft Punk", "Calvin Harris", "Black Coffee", "Peggy Gou", "Anyma", "Avicii", "Tiësto"]
+  },
+  "Regional mexicano": {
+    "int": ["Fuerza Regida", "Peso Pluma", "Natanael Cano", "Neton Vega", "Tito Double P", "Rey Quinto", "Omar Camacho", "Wicked Outside", "Clave Especial", "Junior H"]
+  }
+}
