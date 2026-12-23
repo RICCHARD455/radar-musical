@@ -121,7 +121,7 @@ const enApp = k => k === 'sp' && PC && E.spw === 'app';
 const enlace = (t, k) => enApp(k) ? (idSp(t) ? 'spotify:track:' + idSp(t) : 'spotify:search:' + busca(t)) : k === 'sp' && t.sp ? 'https://open.spotify.com/track/' + t.sp : t.u && k === 'sp' && t.u.startsWith('https://open.spotify.com/') ? t.u : t.yt && k === 'yt' ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(t.yt) : APPS[k][1](busca(t));
 const servicios = t => E.apps.length < 2 ? '' : `<div class="sv">${E.apps.map(k => `<a href="${esc(enlace(t, k))}" ${enApp(k) ? '' : 'target="_blank" rel="noopener"'} aria-label="${esc(t.t)} en ${APPS[k][0]}">${APPS[k][0]}</a>`).join('')}</div>`;
 // La zona dice dónde se escucha; el origen del artista es un filtro aparte.
-const suenaAca = t => E.z === 'global' ? t.s.length > 0 : t.s.some(s => s.amb === 'argentina');
+const suenaAca = t => t.s.some(s => !s.parcial && (E.z === 'global' || s.amb === 'argentina'));
 const deOrigen = t => $('q').value.trim() || !E.or || (E.or === 'cba' ? t.cba : t.na);
 const LUGAR = () => ({ global: 'el mundo', argentina: 'Argentina', cordoba: 'Córdoba' })[E.z];
 const amb = () => E.z === 'global' ? 'global' : 'argentina';
@@ -131,7 +131,7 @@ const pasa = t => deOrigen(t) && pasaTexto(t);
 const indice = t => (t.i?.[amb()] || 0) * (E.z === 'cordoba' && t.cba ? 1.5 : 1);
 // Hay temas medidos al doble o a la mitad: se llevan al pulso con el que se mezclan.
 const bpm = t => !t.b ? 0 : /RKT|Cumbia|Cachengue|Trap|Regga/.test(t.g) && t.b >= 140 ? Math.round(t.b / 2) : t.g === 'Cuarteto' && t.b < 100 ? t.b * 2 : t.b;
-const peso = t => t.s ? Math.max(indice(t), ...t.s.map(s => 100 * (1 - Math.log(s.p) / Math.log(s.tot + 1)) / 3)) : 0;
+const peso = t => t.s ? Math.max(indice(t), ...t.s.filter(s => !s.parcial).map(s => 100 * (1 - Math.log(s.p) / Math.log(s.tot + 1)) / 3)) : 0;
 
 // Reproducciones por día en la zona (ranking de Spotify). En Global sirve también el dato mundial del catálogo.
 const porDia = t => (E.z === 'global' ? t.s.find(s => s.k === 'spotify_global')?.r || t.r : t.s.find(s => s.k === 'spotify_ar')?.r) || 0;

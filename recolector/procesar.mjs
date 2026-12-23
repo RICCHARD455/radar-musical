@@ -94,7 +94,7 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
     }
 
     const edad = o.f ? diasEntre(o.f, dia) / 365.25 : o.antesDe ? +dia.slice(0, 4) - o.antesDe : null;
-    if (edad >= config.aniosParaSerClasico && !o.nav && o.s.length) {
+    if (edad >= config.aniosParaSerClasico && !o.nav && o.s.some(s => !s.parcial)) {
       const motivos = o.s.filter(s => !s.parcial).map(s => volvio(o.id, s.k, s.tot, historial)).filter(Boolean);
       const sube = o.s.some(s => s.c > 0), shazam = o.s.some(s => s.k.startsWith('shazam'));
       o.cl = { e: motivos.length ? 'volvio' : sube ? 'sube' : shazam ? 'buscada' : 'suena', m: motivos[0] };

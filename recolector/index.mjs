@@ -32,7 +32,7 @@ for (const [id, activa] of Object.entries(config.fuentes).sort(([a], [b]) => (a 
     const r = await F[id]({ config, artistas: [...artistas, ...extra, ...deCatalogo(extra)], cache, desde, dia });
     lanzamientos.push(...r.lanzamientos); senales.push(...r.senales);
     const filas = r.lanzamientos.length + r.senales.length;
-    fuentes.push({ n: NOMBRES[id], ok: filas > 0, filas, dia: r.senales[0]?.dia ?? dia });
+    fuentes.push({ n: NOMBRES[id], ok: filas > 0, filas, dia: r.senales.find(s => !s.parcial)?.dia ?? dia });
     console.log(`OK    ${NOMBRES[id]}: ${filas}`);
   } catch (e) {
     fuentes.push({ n: NOMBRES[id], ok: false, filas: 0, nota: e.message });

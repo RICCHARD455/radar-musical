@@ -1,10 +1,10 @@
 {
  "dia": "2026-12-23",
  "destacados": [
-  "136 estrenos nuevos: Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala), Quiero estar contigo (Trulala), Sabes (Trulala) y más.",
+  "170 estrenos nuevos: Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala), Quiero estar contigo (Trulala), Sabes (Trulala) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
   "Los que más subieron: Tal Vez Un Ignorante Fui (feat. ROA) (Anuel AA) +73, M U S A E L E V Á (Omar Courtz) +69, LUNA (Feid) +63.",
-  "Clásicos que suben: Astros (Ciro y los Persas), Tan Lejos (No Te Va Gustar), Será (Las Pelotas)."
+  "Clásicos que suben: Astros (Ciro y los Persas), Tan Lejos (feat. Juan Casanova) (No Te Va Gustar), Un Osito de Peluche de Taiwán (Los Auténticos Decadentes)."
  ],
  "fallas": [],
  "estrenos": [
@@ -73,6 +73,14 @@
    "cba": 1
   },
   {
+   "t": "Hielo / E.E.A. (Cuarteto)",
+   "a": "Los Caligaris",
+   "g": "Rock nacional",
+   "f": "2026-12-10",
+   "ar": 1,
+   "cba": 1
+  },
+  {
    "t": "Hoy Tengo Ganas De Ti",
    "a": "Jean Carlos & Meli Gimenez",
    "g": "Cuarteto",
@@ -96,6 +104,13 @@
    "ar": 1
   },
   {
+   "t": "Oh Che Gente Cuera (feat. Ofelia Leiva) [En Vivo]",
+   "a": "Mario Bofill",
+   "g": "Folklore",
+   "f": "2026-12-22",
+   "ar": 1
+  },
+  {
    "t": "¡Por Siempre...!",
    "a": "Los Fronterizos & Folklore Latinoamericano",
    "g": "Folklore",
@@ -106,6 +121,13 @@
    "t": "Adoro",
    "a": "Adrián y Los Dados Negros",
    "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Canción A Gualeguay",
+   "a": "Los Fronterizos & Folklore Latinoamericano",
+   "g": "Folklore",
    "f": "2026-12-18",
    "ar": 1
   },
@@ -138,6 +160,13 @@
    "ar": 1
   },
   {
+   "t": "Go (feat. HANA) [Mixed]",
+   "a": "Ezequiel Arias",
+   "g": "Electrónica",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
    "t": "Hola Amigo - En Vivo Estadio Cubierto Malvinas Argentinas",
    "a": "Sebastian Mendoza",
    "g": "Cumbia",
@@ -159,6 +188,13 @@
    "ar": 1
   },
   {
+   "t": "Pareidolia (Nicholas Van Orton Remix) [Mixed]",
+   "a": "Nicolas Rada",
+   "g": "Electrónica",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
    "t": "Que Llueva Vino",
    "a": "Los Pibes Chorros",
    "g": "Cumbia",
@@ -173,9 +209,23 @@
    "ar": 1
   },
   {
+   "t": "Soul Seek (ABGT708) [Mixed]",
+   "a": "Emi Galvan",
+   "g": "Electrónica",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
    "t": "Soy",
    "a": "Armando Studio Digital, Sombras Nada Mas, Gastón y su Grupo Santa Fe & Grupo Sombras",
    "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Te Quiero Bien Mi Donosa",
+   "a": "Los Fronterizos & Folklore Latinoamericano",
+   "g": "Folklore",
    "f": "2026-12-18",
    "ar": 1
   },
@@ -187,9 +237,51 @@
    "ar": 1
   },
   {
+   "t": "Bailo cuando llega la comida (En Vivo)",
+   "a": "El Kuelgue",
+   "g": "Rock nacional",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
+   "t": "Barry Lindo (En Vivo)",
+   "a": "El Kuelgue",
+   "g": "Rock nacional",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
+   "t": "Bossa & People (En Vivo)",
+   "a": "El Kuelgue",
+   "g": "Rock nacional",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
+   "t": "Buena tela (En Vivo)",
+   "a": "El Kuelgue",
+   "g": "Rock nacional",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
    "t": "Hasta Que Te Conocí (En Vivo en Chascomús)",
    "a": "Los Charros",
    "g": "Cumbia",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
+   "t": "Loquero Viejo (En Vivo)",
+   "a": "El Kuelgue",
+   "g": "Rock nacional",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
+   "t": "Vos y la mancha (En Vivo)",
+   "a": "El Kuelgue",
+   "g": "Rock nacional",
    "f": "2026-12-17",
    "ar": 1
   },
@@ -205,97 +297,6 @@
    "a": "Juan Bautista \"El Trovador\", Horacio Guarany & Folklore Latinoamericano",
    "g": "Folklore",
    "f": "2026-12-15",
-   "ar": 1
-  },
-  {
-   "t": "Mujer Ingrata",
-   "a": "La Juntada De Los Artistas & Enrique Maza Y La Verdadera",
-   "g": "Cumbia",
-   "f": "2026-12-12",
-   "ar": 1
-  },
-  {
-   "t": "Volver el tiempo",
-   "a": "La Juntada De Los Artistas & Enrique Maza Y La Verdadera",
-   "g": "Cumbia",
-   "f": "2026-12-12",
-   "ar": 1
-  },
-  {
-   "t": "A Tí",
-   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
-   "g": "Cumbia",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Ahora Te Toca",
-   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
-   "g": "Cumbia",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Amor Fingido",
-   "a": "Alberto Castillo",
-   "g": "Tango",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Amor, Amor",
-   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
-   "g": "Cumbia",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Asadito Cumbiero",
-   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
-   "g": "Cumbia",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "En Vivo en el Gran Rex 1981, Vol. 1 (En Vivo)",
-   "a": "Astor Piazzolla",
-   "g": "Tango",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Espejismo (feat. La Charo)",
-   "a": "La Chicana",
-   "g": "Tango",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Lavate La cara",
-   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
-   "g": "Cumbia",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Sapo Cururu (Yemanjo Remix)",
-   "a": "Chancha Vía Circuito & El Búho",
-   "g": "Electrónica",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Tarjetita De Invitación - En Vivo Estadio Cubierto Malvinas Argentinas",
-   "a": "Sebastian Mendoza",
-   "g": "Cumbia",
-   "f": "2026-12-11",
-   "ar": 1
-  },
-  {
-   "t": "Amores Como el Nuestro (En Vivo en Chascomús)",
-   "a": "Los Charros",
-   "g": "Cumbia",
-   "f": "2026-12-10",
    "ar": 1
   }
  ],
@@ -452,12 +453,12 @@
    "sube": 49
   },
   {
-   "t": "Campanas en la Noche",
-   "a": "Los Tipitos & No Te Va Gustar",
-   "g": "Rock nacional",
-   "f": "2025-02-12",
+   "t": "GANAR",
+   "a": "BOM, Miranda! & Lali",
+   "g": "Pop",
+   "f": "2026-11-03",
    "ar": 1,
-   "sube": 48
+   "sube": 47
   }
  ],
  "clasicos": [
@@ -465,25 +466,17 @@
    "t": "Astros",
    "a": "Ciro y los Persas",
    "g": "Rock nacional",
-   "f": "2012",
+   "f": "2012-11-19",
    "ar": 1,
    "sube": 72
   },
   {
-   "t": "Tan Lejos",
+   "t": "Tan Lejos (feat. Juan Casanova)",
    "a": "No Te Va Gustar, Juan Casanova",
    "g": "Rock nacional",
    "f": "2008",
    "ar": 1,
    "sube": 69
-  },
-  {
-   "t": "Será",
-   "a": "Las Pelotas",
-   "g": "Rock nacional",
-   "f": "2003",
-   "ar": 1,
-   "sube": 61
   },
   {
    "t": "Un Osito de Peluche de Taiwán",
@@ -494,8 +487,16 @@
    "sube": 61
   },
   {
+   "t": "Será",
+   "a": "Las Pelotas",
+   "g": "Rock nacional",
+   "f": "2001",
+   "ar": 1,
+   "sube": 61
+  },
+  {
    "t": "Había una Vez...",
-   "a": "Indio Solari, Los Fundamentalistas del Aire Acondicionado",
+   "a": "Indio Solari & Los Fundamentalistas del Aire Acondicionado",
    "g": "Rock nacional",
    "f": "2013",
    "ar": 1,
@@ -505,7 +506,7 @@
    "t": "Esa Estrella Era Mi Lujo",
    "a": "Patricio Rey y sus Redonditos de Ricota",
    "g": "Rock nacional",
-   "f": "1989",
+   "f": "1989-07-04",
    "ar": 1,
    "sube": 57
   },
@@ -513,7 +514,7 @@
    "t": "Antes y Después",
    "a": "Ciro y los Persas",
    "g": "Rock nacional",
-   "f": "2010",
+   "f": "2009",
    "ar": 1,
    "sube": 51
   },
@@ -521,7 +522,15 @@
    "t": "9 de Julio",
    "a": "Callejeros",
    "g": "Rock nacional",
-   "f": "2006",
+   "f": "2006-03-21",
+   "ar": 1,
+   "sube": 48
+  },
+  {
+   "t": "Campanas en la Noche",
+   "a": "Los Tipitos & No Te Va Gustar",
+   "g": "Rock nacional",
+   "f": "2001",
    "ar": 1,
    "sube": 48
   },
@@ -529,17 +538,9 @@
    "t": "Mujer Amante",
    "a": "Rata Blanca",
    "g": "Rock nacional",
-   "f": "1990",
+   "f": "1986",
    "ar": 1,
    "sube": 47
-  },
-  {
-   "t": "Para No Verte Más",
-   "a": "La Mosca",
-   "g": "Rock nacional",
-   "f": "1999",
-   "ar": 1,
-   "sube": 43
   }
  ]
 }
