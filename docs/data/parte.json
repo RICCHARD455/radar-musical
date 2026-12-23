@@ -1,14 +1,20 @@
 {
  "dia": "2026-12-23",
  "destacados": [
+  "1 estreno nuevo: Head Trip (Calvin Harris).",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
   "Los que más subieron: Tal Vez Un Ignorante Fui (feat. ROA) (Anuel AA) +73, M U S A E L E V Á (Omar Courtz) +69, LUNA (Feid) +63.",
   "Clásicos que suben: Astros (Ciro y los Persas), Tan Lejos (No Te Va Gustar), Será (Las Pelotas)."
  ],
- "fallas": [
-  "ListenBrainz (estrenos del mundo)"
+ "fallas": [],
+ "estrenos": [
+  {
+   "t": "Head Trip",
+   "a": "Calvin Harris",
+   "g": "Electrónica",
+   "f": "2026-12-22"
+  }
  ],
- "estrenos": [],
  "top": [
   {
    "t": "Vuelve",
@@ -48,6 +54,13 @@
    "sube": 1
   },
   {
+   "t": "BbY WOW",
+   "a": "KAROL G, Judeline & rusowsky",
+   "g": "Reggaetón y urbano",
+   "f": "2026-08-05",
+   "ar": 1
+  },
+  {
    "t": "Amanece",
    "a": "Anuel AA & Haze",
    "g": "Trap y rap",
@@ -55,11 +68,12 @@
    "ar": 1
   },
   {
-   "t": "BbY WOW",
-   "a": "KAROL G, Judeline & rusowsky",
+   "t": "KOKO",
+   "a": "Omar Courtz",
    "g": "Reggaetón y urbano",
-   "f": "2026-08-05",
-   "ar": 1
+   "f": "2026-02-19",
+   "ar": 1,
+   "sube": 3
   },
   {
    "t": "Los Diablos",
@@ -76,14 +90,6 @@
    "f": "2026-11-20",
    "ar": 1,
    "sube": 6
-  },
-  {
-   "t": "KOKO",
-   "a": "Omar Courtz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-02-19",
-   "ar": 1,
-   "sube": 3
   }
  ],
  "suben": [

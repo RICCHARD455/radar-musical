@@ -24,10 +24,10 @@ header h1{font-size:clamp(34px,7vw,52px)}
 .zona{display:flex;gap:4px}
 .zona button{flex:1;max-width:220px;border:0;min-height:48px;padding:6px 10px;border-radius:10px 10px 0 0;background:#0003;color:#fff;font-weight:700}
 .zona button[aria-pressed=true]{background:var(--yel);color:#1b0a12}
-.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}#aj{color:#fff;font-weight:700;border:1.5px solid #fff;border-radius:22px;padding:10px 16px;min-height:44px;text-decoration:none}#aj[aria-current]{background:#fff;color:#c4124f}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}.bots{display:flex;gap:8px;flex:none}@media(max-width:600px){.bots{gap:6px}.bots #cu,.bots #aj{padding-inline:11px}}#cu{color:#1b0a12;background:var(--yel);font-weight:700;border-radius:22px;padding:11px 16px;min-height:44px;text-decoration:none;white-space:nowrap}#aj{color:#fff;font-weight:700;border:1.5px solid #fff;border-radius:22px;padding:10px 16px;min-height:44px;text-decoration:none}#aj[aria-current]{background:#fff;color:#c4124f}
 .franja{height:8px;background:var(--yel)}
 </style>
-<header><div class="w"><div class="cab"><h1>Radar musical</h1><a href="#ajustes" id="aj">Ajustes</a></div><p class="res" id="res">Cargando los datos…</p>
+<header><div class="w"><div class="cab"><h1>Radar musical</h1><div class="bots"><a href="#cuenta" id="cu" hidden>Entrar</a><a href="#ajustes" id="aj">Ajustes</a></div></div><p class="res" id="res">Cargando los datos…</p>
 <div class="zona" id="zona" role="group" aria-label="Zona"><button data-z="global" id="z-g">Global</button><button data-z="argentina" id="z-a">Argentina</button><button data-z="cordoba" id="z-c">Córdoba</button></div></div><div class="franja"></div></header>
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -80,7 +80,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 @media(max-width:600px){.mia li{grid-template-columns:22px 40px minmax(0,1fr) auto;gap:6px}.mia button{width:36px}}
 .sv{font-size:14px;display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 2px}.sv a{border:1.5px solid var(--line);border-radius:18px;padding:8px 12px;color:var(--ink);font-weight:600;text-decoration:none;min-height:38px}.sv a:hover{border-color:var(--pink)}
 .aju{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;padding:16px 0}.aju section{background:var(--soft);border-radius:12px;padding:18px}.aju h2{margin:0 0 6px}.aju label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.aju input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink)}.aju select,.aju textarea{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 10px}.aju textarea{width:100%;height:80px}
-.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}.qr{background:#fff;border-radius:12px;padding:10px;width:min(100%,260px);margin:10px 0}.qr svg{display:block;width:100%;height:auto}.est{font-weight:700}.aju ol{padding-left:20px;list-style:decimal;margin:8px 0}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}.qr{background:#fff;border-radius:12px;padding:10px;width:min(100%,260px);margin:10px 0}.qr svg{display:block;width:100%;height:auto}.est{font-weight:700}.cue{max-width:460px;margin:20px auto;background:var(--soft);border-radius:12px;padding:20px}.cue label{display:block;font-weight:600;margin:12px 0 4px}.cue input{width:100%;font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}.cue .bt{width:100%;min-height:48px;margin-top:16px}.cue .lk{display:block;width:100%;border:0;background:none;text-decoration:underline;min-height:44px;font-weight:600}.cue [role=status]{font-weight:700;margin:12px 0 0}.aju ol{padding-left:20px;list-style:decimal;margin:8px 0}
 .cal{background:var(--soft);border-radius:12px;padding:14px;margin:4px 0 14px}.cal summary{font-weight:700;font-size:18px;min-height:32px;cursor:pointer}.cal h3{margin:12px 0 6px;font-size:16px}
 .gri{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}.gri.m{grid-template-columns:repeat(6,minmax(0,1fr))}.gri button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;min-height:52px;padding:4px 2px;font-weight:700;line-height:1.2}.gri small{display:block;font-weight:500;font-size:13px;color:var(--mut)}.gri button[aria-pressed=true],.gri button[aria-pressed=true] small{background:var(--yel);color:#1b0a12;border-color:var(--yel)}.gri button:disabled{opacity:.4;cursor:default}
 .cal .anc{width:100%;margin-top:6px;grid-column:1/-1}@media(max-width:600px){.gri{grid-template-columns:repeat(5,minmax(0,1fr))}.gri.m{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -90,6 +90,7 @@ footer{padding:24px 0;color:var(--mut)}footer a{color:inherit;display:inline-blo
 <footer><a href="#fuentes">De dónde salen los datos</a></footer>
 </main>
 <script src="qrcode.js"></script>
+<script src="cuenta.js"></script>
 <script>{
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const guardar = (k, v) => { try { localStorage.setItem('radar-' + k, JSON.stringify(v)) } catch {} if (SINC.includes(k)) subir(k) };
@@ -100,7 +101,7 @@ let oidas = new Set(traer('oidas', []));
 let mia = traer('lista', []), guardadas = traer('listas', {});
 let D = null, DJ = [], n = 100, ancla = null, nuevos = [], filas = [], msj = '';
 const N = x => Number(x).toLocaleString('es-AR');
-const VISTAS = ['novedades', 'canciones', 'ranking', 'vuelven', 'dj', 'fuentes', 'ajustes'];
+const VISTAS = ['cuenta', 'novedades', 'canciones', 'ranking', 'vuelven', 'dj', 'fuentes', 'ajustes'];
 const vista = () => VISTAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : VISTAS.includes(E.ini) ? E.ini : 'novedades';
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const dias = f => Math.round((Date.parse(D.dia) - Date.parse(f)) / 864e5);
@@ -216,11 +217,38 @@ function qr(t) { try { const q = qrcode(0, 'M'); q.addData(t); q.make(); return 
 function ajustes() {
   const op = (o, v) => o.map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${x}</option>`).join('');
   const est = { si: 'Conectado: tus listas y ajustes se guardan en tu cuenta.', buscando: 'Conectando con tu cuenta…', no: 'Sin conexión con tu cuenta: por ahora se guarda solo en este dispositivo.' }[nube];
-  return `<div class="aju"><section><h2>Servicios de música</h2><p class="nota">Elegí dónde querés escuchar. Cada canción muestra un botón por servicio.</p><label><input type="checkbox" data-sv="todos" ${E.apps.length === COD.length ? 'checked' : ''}> Todos</label><div class="dos">${COD.map(k => `<label><input type="checkbox" data-sv="${k}" ${E.apps.includes(k) ? 'checked' : ''}> ${APPS[k][0]}</label>`).join('')}</div></section>
-  <section><h2>Usarla en el celular</h2>${qr(DIR)}${propia ? '<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>En iPhone, desde Safari: Compartir y Agregar a inicio.</li></ol><p class="nota">Esta versión no usa cuenta. Para pasar tus listas, usá “Pasar mis datos”.</p>' : `<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>Entrá con tu misma cuenta de Claude.</li><li>Tus listas y ajustes aparecen solos.</li></ol><p class="nota">El código solo abre la página: no contiene tu contraseña ni inicia sesión por vos.</p><p class="est">${est}</p>`}</section>
+  return `<div class="aju">${propia ? `<section><h2>Mi cuenta</h2>${ses() ? `<p class="nota">Entraste como ${esc(ses().mail)}.</p><p class="est">${est}</p>` : '<p class="nota">Entrá para tener tus listas, ajustes y canciones escuchadas en la PC y en el celular.</p>'}<a class="bt" style="display:inline-block;color:inherit;text-decoration:none;padding-top:9px" href="#cuenta">${ses() ? 'Ver mi cuenta' : 'Entrar o crear cuenta'}</a></section>` : ''}<section><h2>Servicios de música</h2><p class="nota">Elegí dónde querés escuchar. Cada canción muestra un botón por servicio.</p><label><input type="checkbox" data-sv="todos" ${E.apps.length === COD.length ? 'checked' : ''}> Todos</label><div class="dos">${COD.map(k => `<label><input type="checkbox" data-sv="${k}" ${E.apps.includes(k) ? 'checked' : ''}> ${APPS[k][0]}</label>`).join('')}</div></section>
+  <section><h2>Usarla en el celular</h2>${qr(DIR)}${propia ? '<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>En iPhone, desde Safari: Compartir y Agregar a inicio.</li></ol><p class="nota">El código solo abre la página: después entrá con tu email y tu contraseña.</p>' : `<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>Entrá con tu misma cuenta de Claude.</li><li>Tus listas y ajustes aparecen solos.</li></ol><p class="nota">El código solo abre la página: no contiene tu contraseña ni inicia sesión por vos.</p><p class="est">${est}</p>`}</section>
   <section><h2>Pantalla</h2><label>Apariencia <select id="tema">${op([['', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], E.tema)}</select></label><label>Empezar en <select id="ini">${op([['novedades', 'Novedades'], ['canciones', 'Canciones'], ['ranking', 'Ranking'], ['vuelven', 'Vuelven'], ['dj', 'DJ']], E.ini)}</select></label></section>
   <section><h2>Mis datos</h2><p class="nota">${plural(Object.keys(guardadas).length, 'lista guardada', 'listas guardadas')}, ${plural(mia.length, 'tema', 'temas')} en la lista actual y ${plural(oidas.size, 'canción escuchada', 'canciones escuchadas')}.</p>${propia ? '<label for="cod">Pasar mis datos a otro dispositivo</label><textarea id="cod" placeholder="Pegá acá lo que copiaste en el otro dispositivo"></textarea><div class="seg"><button data-x="exportar">Copiar mis datos</button><button data-x="importar">Cargar lo pegado</button></div>' : ''}<div class="seg"><button data-x="oidas0">${borrar ? 'Tocá otra vez para confirmar' : 'Desmarcar todas las escuchadas'}</button></div><p class="nota" role="status" id="msj">${esc(msj)}</p></section></div>`;
 }
+const hayCuenta = propia && typeof Cuenta === 'object', ses = () => hayCuenta ? Cuenta.sesion() : null;
+let modo = 'entrar', aviso = '', correo = '', permiso = '', ocupado = false, forzar = false;
+function cuenta() {
+  if (!hayCuenta) return '<div class="cue"><h2>Cuenta</h2><p>Acá ya entrás con tu cuenta de Claude.</p></div>';
+  const st = `<p role="status" id="cmsj">${esc(aviso)}</p>`, s = ses();
+  if (s && modo !== 'nueva') return `<div class="cue"><h2>Mi cuenta</h2><p>Entraste como <b>${esc(s.mail)}</b>.</p><p class="est">${{ si: 'Tus listas, ajustes y canciones escuchadas están guardados.', buscando: 'Conectando…', no: 'Sin conexión: lo que cambies se guarda acá y sube cuando vuelva.' }[nube]}</p><button class="bt" data-c="salir">${forzar ? 'Salir igual y perder esos cambios' : 'Cerrar sesión'}</button><p class="nota" style="margin-top:12px">Al salir, tus listas se borran de este dispositivo y quedan en tu cuenta.</p>${st}</div>`;
+  const [t, b] = { entrar: ['Entrar', 'Entrar'], crear: ['Crear cuenta', 'Crear cuenta'], olvido: ['Recuperar contraseña', 'Mandarme el enlace'], nueva: ['Contraseña nueva', 'Guardar contraseña'] }[modo], alta = modo === 'crear' || modo === 'nueva';
+  return `<form class="cue" id="fcue"><h2>${t}</h2>${modo === 'entrar' ? '<p class="nota">Para tener tus listas y ajustes en la PC y en el celular.</p>' : ''}${modo === 'nueva' ? '' : `<label for="cmail">Email</label><input id="cmail" type="email" autocomplete="username" autocapitalize="none" required value="${esc(correo)}">`}${modo === 'olvido' ? '' : `<label for="cpas">Contraseña</label><input id="cpas" type="password" autocomplete="${alta ? 'new-password' : 'current-password'}" ${alta ? 'minlength="10" aria-describedby="cay"' : ''} required>${alta ? '<p class="nota" id="cay" style="margin-top:4px">10 caracteres o más. No repitas una que uses en otro lado.</p>' : ''}`}<button class="bt p" id="cok">${b}</button>${st}${modo === 'entrar' ? '<button type="button" class="lk" data-c="crear">No tengo cuenta: crear una</button><button type="button" class="lk" data-c="olvido">Olvidé mi contraseña</button><button type="button" class="lk" data-c="seguir">Seguir sin cuenta</button>' : '<button type="button" class="lk" data-c="entrar">Volver a Entrar</button>'}</form>`;
+}
+$('lista').addEventListener('submit', async e => {
+  if (e.target.id !== 'fcue') return; e.preventDefault(); if (ocupado) return; ocupado = true;
+  const pas = $('cpas')?.value; correo = $('cmail')?.value.trim() ?? correo; $('cok').disabled = true; $('cmsj').textContent = 'Un momento…';
+  try {
+    if (modo === 'entrar') { await Cuenta.entrar(correo, pas); const u = traer('cuenta', ''); if (u && u !== ses().id) limpiar(); location.hash = 'cuenta'; location.reload(); return }
+    if (modo === 'crear') { await Cuenta.crear(correo, pas); modo = 'entrar'; aviso = 'Te mandamos un correo. Abrí el enlace para confirmar y después entrá acá. Si no llega, mirá en spam.' }
+    else if (modo === 'olvido') { await Cuenta.recuperar(correo); modo = 'entrar'; aviso = 'Si ese email tiene cuenta, te llega un enlace para poner una contraseña nueva.' }
+    else { await Cuenta.cambiar(pas, permiso); permiso = ''; modo = 'entrar'; aviso = 'Contraseña cambiada. Entrá con la nueva.' }
+    pintar();
+  } catch (x) { aviso = ''; $('cmsj').textContent = Cuenta.texto(x); $('cok').disabled = false } finally { ocupado = false }
+});
+async function botonCuenta(c) {
+  if (c === 'seguir') { guardar('sincuenta', true); location.hash = E.ini; return }
+  if (c !== 'salir') { modo = c; aviso = ''; pintar(); return $('lista').querySelector('input')?.focus() }
+  if (sucio.size && !forzar) { if (listo) await Promise.all([...sucio].map(enviar)); if (sucio.size) { forzar = true; aviso = 'Hay cambios que todavía no subieron. Esperá a tener conexión o salí igual.'; return pintar() } }
+  Object.values(reloj).forEach(clearTimeout); await Cuenta.salir(); limpiar(); location.reload();
+}
+const limpiar = () => ['lista', 'listas', 'oidas', 'sucio', 'cuenta'].forEach(k => localStorage.removeItem('radar-' + k));
 let borrar = false, calAbierto = true;
 function aplicar(k, v) {
   if (k === 'pref' && v && typeof v === 'object') { Object.assign(E, v); revisarApps(); if (!Array.isArray(E.gen)) E.gen = [] }
@@ -238,17 +266,21 @@ async function enviar(k) {
   if (enCurso[k]) { reloj[k] = setTimeout(() => enviar(k), 900); return }
   enCurso[k] = true; const v = JSON.stringify(local(k));
   try { await col.doc(k).set({ v }); visto[k] = v; if (JSON.stringify(local(k)) === v) { sucio.delete(k); anotar() } }
-  catch { if (nube !== 'no') { nube = 'no'; if (vista() === 'ajustes') pintar() } }
+  catch { if (nube !== 'no') { nube = 'no'; if (['ajustes', 'cuenta'].includes(vista())) pintar() } }
   enCurso[k] = false;
 }
 async function conectar() {
-  const fin = e => { if (nube !== e) { nube = e; if (vista() === 'ajustes') pintar() } };
-  if (!window.claude?.use) return fin('no');
+  const fin = e => { if (nube !== e) { nube = e; if (['ajustes', 'cuenta'].includes(vista())) pintar() } };
+  if (!window.claude?.use && !ses()) return fin('no');
   const t = setTimeout(() => { if (nube === 'buscando') fin('no') }, 12000);
   try {
-    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = await user?.id();
-    if (!db || !id) { clearTimeout(t); return fin('no') }
-    col = db.collection('data/users/' + id);
+    let id;
+    if (ses()) { id = ses().id; col = Cuenta.coleccion() }
+    else {
+      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); id = await user?.id();
+      if (!db || !id) { clearTimeout(t); return fin('no') }
+      col = db.collection('data/users/' + id);
+    }
     col.onSnapshot(s => {
       if (s.metadata.fromCache) return;
       clearTimeout(t);
@@ -270,8 +302,12 @@ async function conectar() {
         visto[k] = JSON.stringify(R[k]); if (k === 'pref') continue; // los filtros del otro dispositivo se toman recién al abrir
         aplicar(k, R[k]); guardar(k, local(k)); cambio = true;
       }
-      fin('si'); if (cambio) { $('oc').checked = E.oc; $('ord').value = E.ord; pintar() }
-    }, () => { listo = false; fin('no') });
+      if (nube === 'no') sucio.forEach(k => subir(k)); fin('si'); if (cambio) { $('oc').checked = E.oc; $('ord').value = E.ord; pintar() }
+    }, e => {
+      if (!hayCuenta) { listo = false; return fin('no') }
+      clearTimeout(t); fin('no'); // sin red: se reintenta solo
+      if (e?.sin) { listo = false; aviso = 'La sesión venció. Entrá de nuevo.'; pintar() }
+    });
   } catch { fin('no') }
 }
 
@@ -281,7 +317,7 @@ function pintar() {
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.querySelectorAll('#zona button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === E.z));
   document.querySelectorAll('#gen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g ? E.gen.includes(b.dataset.g) : !E.gen.length));
-  $('filtros').hidden = v === 'fuentes' || v === 'ajustes'; v === 'ajustes' ? $('aj').setAttribute('aria-current', 'page') : $('aj').removeAttribute('aria-current');
+  $('filtros').hidden = v === 'fuentes' || v === 'ajustes' || v === 'cuenta'; v === 'ajustes' ? $('aj').setAttribute('aria-current', 'page') : $('aj').removeAttribute('aria-current'); $('cu').hidden = !hayCuenta; $('cu').textContent = ses() ? 'Cuenta' : 'Entrar';
   document.documentElement.style.colorScheme = E.tema; pintarApps(); $('l-ord').hidden = v !== 'canciones';
   const T = D.temas.filter(pasa);
   if (v === 'novedades') h = novedades(T);
@@ -319,6 +355,7 @@ function pintar() {
       + (l.length ? cortar(l, t => fila(t, izqFecha(t), `<mark>${M[t.cl.e]}</mark> ${t.cl.m ? esc(t.cl.m) + ' · ' : ''}`, false)) : vacio('Ningún clásico con estos filtros.'));
   } else if (v === 'dj') h = dj();
   else if (v === 'ajustes') h = ajustes();
+  else if (v === 'cuenta') h = cuenta();
   else h = `<h2>De dónde salen los datos</h2><p class="nota">Ninguna playlist entra en los rankings: se leen fechas de lanzamiento, posiciones y reproducciones.</p><table><tr><th>Fuente</th><th>Datos del</th><th>Filas</th></tr>${D.fuentes.map(f => `<tr><td>${esc(f.n)}${f.nota ? `<div class="d">${esc(f.nota)}</div>` : ''}</td><td>${f.ok ? (f.dia ? fechaCorta(f.dia).join(' ') : 'sin fecha') : 'falló'}</td><td>${N(f.filas)}</td></tr>`).join('')}</table>
     <h2>Lo que hay que saber</h2><p class="nota">Las reproducciones son de Spotify: las del último día publicado y el total acumulado mientras el tema estuvo en el ranking de esa zona. Por eso el total puede ser menor al que muestra Spotify.</p><p class="nota">“Solo año” es el año de edición que figura en el catálogo; en temas viejos puede ser una reedición. “Aprox.” es un año cargado a mano, sin verificar. El BPM sale de Spotify y puede venir al doble o a la mitad: la app lo ajusta en cumbia, RKT, urbano y cuarteto.</p><p class="nota">Shazam mide canciones que la gente quiere identificar; se muestra, pero no suma al ranking. TikTok, Amazon Music, TIDAL y SoundCloud no están incluidas como fuente.</p>`;
   const nom = $('nom'), ant = nom?.value, foco = nom && document.activeElement === nom;
@@ -340,6 +377,7 @@ $('lista').onchange = e => { const i = e.target.id, sv = e.target.dataset.sv;
   if (i === 'mom' || i === 'cant') E[i] = e.target.value; else if (i === 'conV') E.conV = e.target.checked; else return; guardar('pref', E) };
 $('lista').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.c) return botonCuenta(d.c);
   if (b.id === 'mas') { n += 40; return pintar() }
   if (d.an !== undefined) { E.an = d.an; E.me = ''; cambia(); if (d.an && !$('lista').querySelector('[data-me]')) { calAbierto = false; pintar(); $('cal').scrollIntoView({ block: 'center' }) } else $('lista').querySelector(`[data-an="${d.an}"]`)?.focus({ preventScroll: true }); return }
   if (d.me !== undefined) { E.me = d.me; calAbierto = false; cambia(); $('cal').scrollIntoView({ block: 'center' }); return }
@@ -362,7 +400,7 @@ $('lista').onclick = async e => {
   if (d.x === 'borrar' && g) { delete guardadas[g]; cambiaLista('Lista borrada.') }
   if (d.x === 'copiar') { try { await navigator.clipboard.writeText(mia.map((x, i) => `${i + 1}. ${x.a} - ${x.t}${x.b ? ` (${x.b} BPM)` : ''}`).join('\n')); $('msj').textContent = 'Lista copiada.' } catch { $('msj').textContent = 'El navegador no dejó copiar. Seleccioná la lista y copiala a mano.' } }
 };
-addEventListener('hashchange', () => { n = 100; ancla = null; msj = ''; borrar = false; pintar(); scrollTo(0, 0) });
+addEventListener('hashchange', () => { n = 100; ancla = null; msj = ''; borrar = forzar = false; pintar(); scrollTo(0, 0) });
 const vistos = traer('vistos', null);
 function arrancar() {
   const rec = D.temas.filter(t => t.f && !t.fa && t.f >= String(D.dia.slice(0, 4) - 1));
@@ -381,6 +419,12 @@ function arrancar() {
 const bajar = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json() });
 Promise.all([bajar('data/radar.json'), bajar('data/dj.json').catch(() => [])]).then(([d, v]) => {
   D = d; DJ = v;
+  if (hayCuenta) {
+    const l = Cuenta.enlace();
+    if (l?.tipo === 'recovery') { modo = 'nueva'; permiso = l.t } else if (l) aviso = l.tipo === 'error' ? 'Ese enlace ya se usó o venció. Pedí otro.' : 'Email confirmado. Ya podés entrar.';
+    else if (!ses() && !traer('sincuenta', false) && !location.hash) history.replaceState(null, '', '#cuenta');
+    addEventListener('storage', e => { if (e.key === 'radar-sesion' && !!e.oldValue !== !!e.newValue) location.reload() });
+  }
   arrancar(); conectar();
 }).catch(() => { $('res').textContent = 'No se pudieron cargar los datos. Revisá la conexión y volvé a abrir la página.' });
 if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
