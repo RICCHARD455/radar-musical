@@ -7,6 +7,8 @@ import { marcarNuevos, armarParte } from './parte.mjs';
 import { hoyAR, clave, normArtista, esNavidad, esperar } from './util.mjs';
 
 const raiz = new URL('../', import.meta.url);
+// Un cambio que es solo de la página trae este archivo: se publica enseguida, sin volver a leer las fuentes.
+if (await unlink(new URL('SOLO_PAGINA', raiz)).then(() => true, () => false)) { console.log('Solo se publica la página.'); process.exit(0); }
 const leer = async (p, def) => { try { return JSON.parse(await readFile(new URL(p, raiz), 'utf8')); } catch (e) { if (def !== undefined && e.code === 'ENOENT') return def; throw e; } };
 const config = await leer('config/config.json'), artistas = leerArtistas(await leer('config/artistas.json'));
 const cache = await leer('datos/cache.json', {}), fechas = await leer('datos/fechas.json', {}), bpm = await leer('datos/bpm.json', {});
