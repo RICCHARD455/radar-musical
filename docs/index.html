@@ -434,7 +434,7 @@ $('lista').onclick = async e => {
 addEventListener('hashchange', () => { n = 100; ancla = null; msj = ''; borrar = forzar = false; pintar(); scrollTo(0, 0) });
 const vistos = traer('vistos', null);
 /* Búsqueda en internet: arranca sola al elegir un género, para el año, mes, semana o día que se está mirando. */
-const hechas = new Map(); let pedido = 0, llaves = null, enCursoB = '';
+const hechas = new Map(), reintentos = new Map(); let ultima = '', pedido = 0, llaves = null, enCursoB = '';
 const llaveT = t => plano(t.t).replace(/\s*[([](feat|ft|con|with)\b.*$/, '').trim() + '|' + plano(t.a).split(/\s*(?:,|&| x | feat\.? | y sus )\s*/)[0];
 function rango() {
   const fin = m => m + '-' + new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
@@ -463,28 +463,31 @@ const letrero = (h = '') => { $('busq').hidden = !h; if ($('busq').innerHTML !==
 const guardarHallados = (k, l) => { try { const m = traer('hallados', []).filter(x => x[0] !== k); m.unshift([k, Date.now(), l.slice(0, 150)]); while (m.length) { try { localStorage.setItem('radar-hallados', JSON.stringify(m.slice(0, 20))); return } catch { m.pop() } } } catch {} };
 async function buscarAfuera(otra) {
   if (!propia || typeof Buscador !== 'object' || !completo) return;
-  if (!['canciones', 'novedades'].includes(vista()) || !E.gen.length || E.or === 'cba' || $('q').value.trim()) { pedido++; enCursoB = ''; return letrero() }
+  if (!['canciones', 'novedades'].includes(vista()) || !E.gen.length || E.or === 'cba' || $('q').value.trim()) { pedido++; enCursoB = ultima = ''; return letrero() }
   const [desde, hasta, cuando] = rango(), pais = E.or === 'ar' ? 'AR' : '', gs = [...E.gen], clv = JSON.stringify([gs, desde, hasta, pais]);
-  if (enCursoB === clv && !otra) return;
+  ultima = clv; if (enCursoB === clv) return;
   const nombre = `${esc(gs.join(', '))}, ${esc(cuando)}`;
   if (hechas.has(clv) && !otra) { pedido++; enCursoB = ''; return letrero(hechas.get(clv)) }
   const yo = ++pedido, sigue = () => yo === pedido; enCursoB = clv;
   letrero(`🔎 Buscando en internet: ${nombre}…`); await new Promise(r => setTimeout(r, 500)); if (!sigue()) return;
-  let total = 0, mal = 0, cortado = false;
+  let total = 0, mal = 0, medio = 0, cortado = false;
   const llego = (l, g) => { const c = sumarHallados(l, g); total += c; if (c && sigue()) { pintar(); letrero(`🔎 Buscando en internet: ${nombre}… Ya sumé ${N(total)}.`) } };
   for (const g of gs) {
     const k = [g, desde, hasta, pais].join('|'), antes = otra ? null : traer('hallados', []).find(x => x[0] === k && Date.now() - x[1] < 7 * 864e5);
     if (antes) { llego(antes[2], g); continue }
-    const o = { g, desde, hasta, pais, sigue }, junto = [];
+    const junto = [], o = { g, desde, hasta, pais, sigue, avance: l => llego(l, g) };
     const fuentes = [Buscador.itunes(o)]; if (desde) fuentes.push(Buscador.musicbrainz(o));
     const r = await Promise.allSettled(fuentes.map(p => p.then(l => { junto.push(...l); llego(l, g) })));
     if (r.some(x => x.status === 'rejected' && x.reason?.corte)) { cortado = true; break }
-    const falla = desde ? r[1].status === 'rejected' : r[0].status === 'rejected';
-    if (falla) mal++; else guardarHallados(k, junto);
+    if (r[0].status === 'rejected') mal++; else if (r[1]?.status === 'rejected') medio++;
+    if (r.every(x => x.status === 'fulfilled')) guardarHallados(k, junto);
   }
   if (cortado || !sigue()) return;
   enCursoB = '';
-  const fin = mal ? `No pude completar la búsqueda en internet de ${nombre}${total ? `; sumé ${N(total)}` : ''}. <button data-x="rebuscar">Reintentar</button>` : (total ? `✓ Sumé ${plural(total, 'lanzamiento', 'lanzamientos')} de internet: ${nombre}.` : `✓ Busqué en internet ${nombre} y no hay más de lo que ves.`) + (desde ? '' : ' Elegí un año para buscar a fondo.');
+  const falto = mal || medio, solo = Buscador.etiquetas(gs[0])[1] || pais, quedan = falto && (reintentos.get(clv) || 0) < 4;
+  const fin = (total ? `✓ Sumé ${plural(total, 'lanzamiento', 'lanzamientos')} de internet: ${nombre}.` : falto ? `Por ahora no encontré más de ${nombre} en internet.` : `✓ Busqué en internet ${nombre} y no hay más de lo que ves.`)
+    + (falto ? ` ${mal || solo ? 'La fuente está ocupada' : 'Una de las dos fuentes está ocupada'}${quedan ? '; sigo probando solo.' : '.'} <button data-x="rebuscar">Probar ahora</button>` : '') + (desde ? '' : ' Elegí un año para buscar a fondo.');
+  if (quedan) { reintentos.set(clv, (reintentos.get(clv) || 0) + 1); setTimeout(() => { if (sigue() || ultima === clv) buscarAfuera(true) }, 45000) }
   hechas.set(clv, fin);
   letrero(fin);
 }

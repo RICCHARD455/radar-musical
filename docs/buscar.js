@@ -30,14 +30,33 @@ const Buscador = (() => {
     try { const r = await fetch('https://api.listenbrainz.org/1/popularity/release-group', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ release_group_mbids: sal.map(x => x.id) }) }); if (r.ok) for (const x of await r.json()) esc[x.release_group_mbid] = x.total_listen_count || 0 } catch {}
     return sal.filter(x => x['first-release-date']).map(x => ({ t: x.title, a: x['artist-credit'].map(c => c.name + (c.joinphrase || '')).join(''), f: x['first-release-date'], tipo: x['primary-type'] === 'Single' ? 'tema' : 'disco', c: `https://coverartarchive.org/release-group/${x.id}/front-250`, lb: esc[x.id] || undefined, na: x['artist-credit'].some(c => ar.has(c.artist?.id)) ? 1 : undefined }));
   }
-  async function itunes({ g, desde, hasta, pais, sigue }) {
+  /* iTunes: 1) canciones más conocidas del género; 2) toda la discografía de esos artistas en la fecha pedida. Avisa a medida que encuentra. */
+  const semillas = new Map(), pedirI = async u => { for (let i = 0; i < 3; i++) { const r = await fetch('https://itunes.apple.com/' + u); if (r.ok) return (await r.json()).results; await espera(4000 * (i + 1)) } throw { red: true } };
+  const tapa = u => u?.replace(/\/\d+x\d+[a-z]*\./, '/160x160bb.');
+  async function itunes({ g, desde, hasta, pais, sigue, avance = () => {} }) {
     const [et, propio] = etiquetas(g); if (pais || propio) return []; // iTunes no dice de qué país es el artista
-    const sal = [];
-    for (const e of et.slice(0, 2)) for (const tienda of ['AR', 'US', 'ES']) {
-      if (!sigue()) throw { corte: true };
-      const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(e)}&country=${tienda}&media=music&entity=song&attribute=genreIndex&limit=200`); if (!r.ok) continue;
-      for (const x of (await r.json()).results) { const f = x.releaseDate?.slice(0, 10); if (x.kind === 'song' && f && (!desde || (f >= desde && f <= hasta))) sal.push({ t: x.trackName, a: x.artistName, f, tipo: 'tema', c: x.artworkUrl100?.replace('100x100', '160x160') }) }
+    if (!semillas.has(g)) {
+      const r = await Promise.allSettled(['US', 'AR', 'ES'].map((t, i) => pedirI(`search?term=${encodeURIComponent(et[i === 2 && et[1] ? 1 : 0])}&country=${t}&media=music&entity=song&attribute=genreIndex&limit=200`)));
+      const l = r.flatMap(x => x.value ?? []).filter(x => x.kind === 'song' && x.releaseDate); if (!l.length && r.some(x => x.status === 'rejected')) throw { red: true };
+      semillas.set(g, l);
     }
+    // Si iTunes usa ese mismo nombre de género, se descarta lo que figura con otro (por ejemplo, rock dentro de jazz).
+    const l = semillas.get(g), es = x => et.some(e => sinAc(x.primaryGenreName || '').includes(sinAc(e))), estricto = l.filter(es).length > l.length * .1, ok = x => !estricto || es(x);
+    const en = f => !desde || (f >= desde && f <= hasta), sal = [];
+    const sumar = m => { if (m.length) { sal.push(...m); avance(m) } };
+    sumar(l.filter(x => ok(x) && en(x.releaseDate.slice(0, 10))).map(x => ({ t: x.trackName, a: x.artistName, f: x.releaseDate.slice(0, 10), tipo: 'tema', c: tapa(x.artworkUrl100) })));
+    if (!desde) return sal;
+    const veces = new Map(); for (const x of l) if (ok(x)) veces.set(x.artistId, (veces.get(x.artistId) || 0) + 1);
+    const ids = [...veces].sort((a, b) => b[1] - a[1]).slice(0, 100).map(x => x[0]), grupos = []; for (let i = 0; i < ids.length; i += 20) grupos.push(ids.slice(i, i + 20));
+    let mal = 0;
+    for (let i = 0; i < grupos.length; i += 3) {
+      if (!sigue()) throw { corte: true };
+      await Promise.all(grupos.slice(i, i + 3).map(async q => { try {
+        const r = await pedirI('lookup?id=' + q.join(',') + '&country=US&entity=album&limit=200');
+        sumar(r.filter(x => x.wrapperType === 'collection' && x.releaseDate && en(x.releaseDate.slice(0, 10)) && ok(x)).map(x => ({ t: x.collectionName.replace(/ - (Single|EP)$/, ''), a: x.artistName, f: x.releaseDate.slice(0, 10), tipo: / - Single$/.test(x.collectionName) ? 'tema' : 'disco', c: tapa(x.artworkUrl100) })));
+      } catch { mal++ } }));
+    }
+    if (mal === grupos.length && mal) throw { red: true };
     return sal;
   }
   return { itunes, musicbrainz, etiquetas };
