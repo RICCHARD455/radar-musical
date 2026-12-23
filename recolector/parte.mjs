@@ -7,7 +7,7 @@ const nombre = t => `${t.t} (${t.a.split(/,|&/)[0].trim()})`;
 /* Marca la fecha en que cada tema se vio por primera vez. Con datos de muestra o sin datos previos no marca nada. */
 export function marcarNuevos(r, previo) {
   const antes = new Map((previo?.temas ?? []).map(t => [t.id, t])), base = !previo || previo.muestra || !previo.version;
-  for (const t of r.temas) { const p = antes.get(t.id); if (p) { if (p.n) t.n = p.n; } else if (!base) t.n = r.dia; }
+  for (const t of r.temas) { const p = antes.get(t.id); if (p) { if (p.n) t.n = p.n; } else if (!base && t.f && diasEntre(t.f, r.dia) <= 14) t.n = r.dia; }
 }
 export function armarParte(r) {
   const est = r.temas.filter(t => t.n && diasEntre(t.n, r.dia) <= 1 && t.f?.length === 10 && !t.nav && diasEntre(t.f, r.dia) >= 0 && diasEntre(t.f, r.dia) <= 14)

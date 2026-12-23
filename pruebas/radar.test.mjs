@@ -77,3 +77,23 @@ test('sigue solo a artistas de los rankings, de cualquier país, con cupo', () =
   assert.deepEqual(F.sumarDeRankings({ senales, artistas: [{ nombre: 'Luck Ra' }], cache, cupo: 2 }).map(a => a.nombre), ['Nuevo Uno', 'Dos']);
   assert.equal(F.sumarDeRankings({ senales, artistas: [], cache, cupo: 9 }).length, 4);
 });
+
+test('catálogo: lee tablas, une reproducciones, vistas y portada, y reparte', async () => {
+  const C = await import('../recolector/catalogo.mjs'), id = 'a'.repeat(22);
+  const html = `<a href="/youtube/artist/luckra.html">YouTube</a><table><tr><th>Song Title</th><th>Streams</th><th>Daily</th></tr><tr><td class="text"><div>* <a href="https://open.spotify.com/track/${id}" target="_blank">Te Mentiria (w/ La K&#039;onga)</a></div></td><td>1,234,567</td><td>8,900</td></tr></table>`;
+  const c = C.leerCanciones(html);
+  assert.deepEqual([c.yt, c.canciones[0].total, c.canciones[0].diario, c.canciones[0].sp], ['luckra', 1234567, 8900, id]);
+  const v = C.leerVideos('<table><tr><td class="text"><div><a href="../video/Mroued07Z2U.html">Luck Ra - TE MENTIRIA (Video Oficial)</a></div></td><td>206,307,126</td><td>15,552</td><td>2021/09</td></tr></table>');
+  const x = (n, f) => ({ trackName: n, artistName: 'Luck Ra', releaseDate: f + 'T00:00:00Z', primaryGenreName: 'Música latina', artworkUrl100: 'https://is1-ssl.mzstatic.com/image/thumb/M/a/b.jpg/100x100bb.jpg' });
+  const l = C.armarArtista({ temas: [x('Otra', '2020-02-02'), x('Te Mentiría', '2021-09-03'), x('Te Mentiría (feat. La K\'onga)', '2021-09-01')], ...c, videos: v, max: 9 });
+  assert.equal(l.length, 2); assert.deepEqual([l[0].t, l[0].f, l[0].vt, l[0].y, l[0].c], ['Te Mentiría', '2021-09-01', 206307126, 'Mroued07Z2U', 'M/a/b.jpg']);
+  const { repartir } = await import('../recolector/procesar.mjs');
+  const r = procesar({ config, artistas: [], dia: '2026-12-23', senales: [], lanzamientos: l.map(y => ({ titulo: y.t, artista: y.a, fecha: y.f, genero: y.g, foto: y.c, rt: y.rt, vt: y.vt, sp: y.sp, tipo: 'tema', fuente: 'iTunes', cat: 1 })) });
+  const p = repartir(r.temas, '2026-12-23'); assert.equal(p.fondo.length, 2); assert.equal(p.fondo[0].s, undefined);
+  assert.ok(p.fondo.some(t => t.c === 'M/a/b.jpg' && t.vt === 206307126));
+});
+test('géneros amplios y vistas de YouTube viejas', () => {
+  for (const [t, g] of [['Tango', 'Tango'], ['Salsa y tropical', 'Salsa y tropical'], ['Banda sonora', 'Bandas sonoras'], ['Regional mexicana', 'Regional mexicano'], ['R&B/Soul', 'R&B y soul'], ['Pop en español', 'Pop latino'], ['Clásica', 'Clásica'], ['Rock y alternativo latino', 'Indie y alternativo'], ['Jazz', 'Jazz'], ['K-Pop', 'K-pop'], ['Música latina', 'Latina']]) assert.equal(generoDeTexto(t), g, t);
+  const f = F.deYouTube([{ titulo: 'No Podrás (En Vivo) (Video Oficial)', artista: 'Eugenia Quevedo', dia: '2026-11-12', puesto: 2, reproducciones: 5 }], '2026-12-23')[0];
+  assert.deepEqual([f.titulo, f.artista, f.vistas, f.parcial], ['No Podrás (En Vivo)', 'Eugenia Quevedo', 5, true]);
+});

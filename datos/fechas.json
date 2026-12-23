@@ -4,8 +4,8 @@
   "aprox": 1
  },
  "a las nueve|no te va gustar": {
-  "fecha": "2012",
-  "aprox": 1
+  "fecha": "2001-01-01",
+  "visto": "2026-12-23"
  },
  "civilizacion|los piojos": {
   "fecha": "2007",
@@ -36,8 +36,8 @@
   "visto": "2026-12-23"
  },
  "borro cassette|maluma": {
-  "fecha": "2015",
-  "aprox": 1
+  "fecha": "2015-06-29",
+  "visto": "2026-12-23"
  },
  "campanas en la noche|los tipitos": {
   "fecha": "2004",
@@ -48,8 +48,8 @@
   "aprox": 1
  },
  "columbia|quevedo": {
-  "fecha": "2023",
-  "aprox": 1
+  "fecha": "2023-07-07",
+  "visto": "2026-12-23"
  },
  "con otra|cazzu": {
   "fecha": "2025",
@@ -120,8 +120,8 @@
   "aprox": 1
  },
  "es un secreto|plan b": {
-  "fecha": "2010",
-  "aprox": 1
+  "fecha": "2010-07-20",
+  "visto": "2026-12-23"
  },
  "fanatica sensual|plan b": {
   "fecha": "2014",
@@ -132,8 +132,8 @@
   "aprox": 1
  },
  "un poco de amor frances|patricio rey": {
-  "fecha": "1991",
-  "aprox": 1
+  "fecha": "1991-09-27",
+  "visto": "2026-12-23"
  },
  "ji ji ji|patricio rey": {
   "fecha": "1986",
@@ -184,8 +184,8 @@
   "aprox": 1
  },
  "como eran las cosas|babasonicos": {
-  "fecha": "2008",
-  "aprox": 1
+  "fecha": "2008-04-28",
+  "visto": "2026-12-23"
  },
  "it s beginning to look a lot like christmas|perry como": {
   "fecha": "1951",
@@ -208,8 +208,8 @@
   "aprox": 1
  },
  "obsesionario en la mayor|tan bionica": {
-  "fecha": "2010",
-  "aprox": 1
+  "fecha": "2010-01-01",
+  "visto": "2026-12-23"
  },
  "locked out of heaven|bruno mars": {
   "fecha": "2012",
@@ -232,8 +232,8 @@
   "aprox": 1
  },
  "me rehuso|danny ocean": {
-  "fecha": "2016",
-  "aprox": 1
+  "fecha": "2016-09-16",
+  "visto": "2026-12-23"
  },
  "mil horas|los abuelos de la nada": {
   "fecha": "1983",
@@ -248,16 +248,16 @@
   "aprox": 1
  },
  "nunca quise|intoxicados": {
-  "fecha": "2005",
-  "aprox": 1
+  "fecha": "2001-01-01",
+  "visto": "2026-12-23"
  },
  "one of the girls|the weeknd": {
   "fecha": "2023",
   "aprox": 1
  },
  "pasos al costado|turf": {
-  "fecha": "2004",
-  "aprox": 1
+  "fecha": "2000-01-01",
+  "visto": "2026-12-23"
  },
  "personalmente|las pelotas": {
   "fecha": "2009",
@@ -344,16 +344,17 @@
   "aprox": 1
  },
  "toda remix|alex rose": {
-  "fecha": "2018",
-  "aprox": 1
+  "fecha": "2018-05-31",
+  "visto": "2026-12-23"
  },
  "para no verte mas|la mosca": {
   "fecha": "1999",
-  "aprox": 1
+  "aprox": 1,
+  "visto": "2026-12-23"
  },
  "nino|milo j": {
-  "fecha": "2024",
-  "aprox": 1
+  "fecha": "2025-09-24",
+  "visto": "2026-12-23"
  },
  "no me quiero casar|bad bunny": {
   "fecha": "2023",
@@ -364,8 +365,8 @@
   "aprox": 1
  },
  "amor de vago|la t y la m": {
-  "fecha": "2021",
-  "aprox": 1
+  "fecha": "2024-08-22",
+  "visto": "2026-12-23"
  },
  "have yourself a merry little christmas|frank sinatra": {
   "fecha": "1957",
@@ -378,7 +379,8 @@
   "fecha": "2025-11-20"
  },
  "el telefono|hector el father": {
-  "fecha": "2006"
+  "fecha": "2006-01-01",
+  "visto": "2026-12-23"
  },
  "coqueta|fuerza regida": {
   "fecha": "2024-12-19"
@@ -567,19 +569,24 @@
   "fecha": "1990-12-04"
  },
  "la carretera quien dice en vivo|desakta2": {
-  "fecha": "2026"
+  "fecha": "2026-11-10",
+  "visto": "2026-12-23"
  },
  "quien dice|la juntada de los artistas": {
-  "fecha": "2026"
+  "fecha": "2026-10-19",
+  "visto": "2026-12-23"
  },
  "perra|lezcano alan": {
-  "fecha": "2026"
+  "fecha": "2026-09-04",
+  "visto": "2026-12-23"
  },
  "dime tu en vivo movistar arena|q lokura": {
-  "fecha": "2026"
+  "fecha": "2026-08-27",
+  "visto": "2026-12-23"
  },
  "tu jardin con enanitos|roze oficial": {
-  "fecha": "2026"
+  "fecha": "2025-05-22",
+  "visto": "2026-12-23"
  },
  "el traje estadio velez|q lokura": {
   "fecha": "2026"
@@ -594,7 +601,8 @@
   "fecha": "2026"
  },
  "juano dskt dj tao sessions #33|dj tao": {
-  "fecha": "2026"
+  "fecha": "2026-07-09",
+  "visto": "2026-12-23"
  },
  "quien te dijo en vivo|los herrera": {
   "fecha": "2026"
@@ -606,22 +614,26 @@
   "fecha": "2016"
  },
  "pensamientos|airbag": {
-  "fecha": "2021"
+  "fecha": "2021-10-13",
+  "visto": "2026-12-23"
  },
  "por mil noches|airbag": {
-  "fecha": "2013"
+  "fecha": "2013-11-27",
+  "visto": "2026-12-23"
  },
  "que me falte todo|luck ra": {
   "fecha": "2024"
  },
  "creo|callejeros": {
-  "fecha": "2006"
+  "fecha": "2006",
+  "visto": "2026-12-23"
  },
  "9 de julio|callejeros": {
   "fecha": "2006"
  },
  "tan lejos|no te va gustar": {
-  "fecha": "2008"
+  "fecha": "2008-01-01",
+  "visto": "2026-12-23"
  },
  "505|arctic monkeys": {
   "fecha": "2007"
@@ -630,19 +642,23 @@
   "fecha": "1992"
  },
  "bicho de ciudad|los piojos": {
-  "fecha": "2007"
+  "fecha": "2007-07-31",
+  "visto": "2026-12-23"
  },
  "aprenderas a llorar|los palmeras": {
-  "antesDe": 2016
+  "fecha": "2004-10-25",
+  "visto": "2026-12-23"
  },
  "la noche sin ti|los huayra": {
-  "antesDe": 2016
+  "fecha": "2007-04-09",
+  "visto": "2026-12-23"
  },
  "patria al hombro|almafuerte": {
   "antesDe": 2016
  },
  "eterno amor|los manseros santiaguenos": {
-  "antesDe": 2016
+  "fecha": "2008-01-02",
+  "visto": "2026-12-23"
  },
  "jurabas tu|los del fuego": {
   "antesDe": 2016
@@ -1762,6 +1778,194 @@
  },
  "stay another day|east 17": {
   "fecha": "1994-01-01",
+  "visto": "2026-12-23"
+ },
+ "rein me in|sam fender": {
+  "fecha": "2025-02-21",
+  "visto": "2026-12-23"
+ },
+ "mary s boy child oh my lord|boney m": {
+  "fecha": "1900-11-21",
+  "visto": "2026-12-23"
+ },
+ "my body isn t ready|sombr": {
+  "fecha": "2026-06-25",
+  "visto": "2026-12-23"
+ },
+ "somewhere only we know|lily allen": {
+  "fecha": "2013-01-01",
+  "visto": "2026-12-23"
+ },
+ "the sun will never settle|kingfishr": {
+  "fecha": "2026-05-26",
+  "visto": "2026-12-23"
+ },
+ "winter wonderland|bing crosby": {
+  "fecha": "1962-01-01",
+  "visto": "2026-12-23"
+ },
+ "a spaceman came travelling|chris de burgh": {
+  "fecha": "1975-01-01",
+  "visto": "2026-12-23"
+ },
+ "music all over her body|finn askew": {
+  "visto": "2026-12-23"
+ },
+ "peace on earth the little drummer boy|bing crosby": {
+  "fecha": "2019-11-22",
+  "visto": "2026-12-23"
+ },
+ "boston|stella lefty": {
+  "fecha": "2026-03-27",
+  "visto": "2026-12-23"
+ },
+ "hallelujah|alexandra burke": {
+  "fecha": "2008-12-14",
+  "visto": "2026-12-23"
+ },
+ "run away with me|carly rae jepsen": {
+  "fecha": "2015-06-24",
+  "visto": "2026-12-23"
+ },
+ "when a child is born|johnny mathis": {
+  "fecha": "1976-05-10",
+  "visto": "2026-12-23"
+ },
+ "buy me presents|sabrina carpenter": {
+  "visto": "2026-12-23"
+ },
+ "raindance|dave": {
+  "fecha": "2025-10-24",
+  "visto": "2026-12-23"
+ },
+ "the power of love|frankie goes to hollywood": {
+  "fecha": "1900-01-01",
+  "visto": "2026-12-23"
+ },
+ "homewrecker|sombr": {
+  "fecha": "2026-02-05",
+  "visto": "2026-12-23"
+ },
+ "vuelve|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "neblina|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "sexo nama|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "instagram|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "te imagino|myke towers": {
+  "visto": "2026-12-23"
+ },
+ "los diablos|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "en italia|bom": {
+  "fecha": "2026-11-03",
+  "visto": "2026-12-23"
+ },
+ "se toco el t#tito con mi gl*ck|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "migajas|bom": {
+  "fecha": "2026-11-03",
+  "visto": "2026-12-23"
+ },
+ "malas ideas|ozuna": {
+  "visto": "2026-12-23"
+ },
+ "lnmldm|hades66": {
+  "visto": "2026-12-23"
+ },
+ "uwaie version cumbia|max carra": {
+  "fecha": "2024-09-19",
+  "visto": "2026-12-23"
+ },
+ "senora|bom": {
+  "fecha": "2026-11-03",
+  "visto": "2026-12-23"
+ },
+ "bodypainting|emilia": {
+  "fecha": "2026-10-29",
+  "visto": "2026-12-23"
+ },
+ "tapa la cara|ponte perro": {
+  "visto": "2026-12-23"
+ },
+ "drogas y depresion|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "se parece mas a ti|jambao": {
+  "fecha": "2007-01-01",
+  "visto": "2026-12-23"
+ },
+ "odio cuando te vas|anuel aa": {
+  "visto": "2026-12-23"
+ },
+ "no les da|callejero fino": {
+  "fecha": "2026-02-12",
+  "visto": "2026-12-23"
+ },
+ "estoy pa ti|brytiago": {
+  "visto": "2026-12-23"
+ },
+ "cuidado que te supero|q lokura": {
+  "fecha": "2024-01-20",
+  "visto": "2026-12-23"
+ },
+ "bailar o morir|bom": {
+  "fecha": "2026-10-27",
+  "visto": "2026-12-23"
+ },
+ "que lloro|la juntada de los artistas": {
+  "fecha": "2026-10-12",
+  "visto": "2026-12-23"
+ },
+ "tu vas sin fav|rels b": {
+  "fecha": "2025-06-20",
+  "visto": "2026-12-23"
+ },
+ "bigotazo|callejero fino": {
+  "fecha": "2026-11-16",
+  "visto": "2026-12-23"
+ },
+ "corazon sin cara en vivo|simon aguirre": {
+  "fecha": "2026-05-13",
+  "visto": "2026-12-23"
+ },
+ "soy favela|la t y la m": {
+  "fecha": "2025-12-04",
+  "visto": "2026-12-23"
+ },
+ "adonde|bom": {
+  "fecha": "2026-11-03",
+  "visto": "2026-12-23"
+ },
+ "cuando no era cantante|el bogueto": {
+  "visto": "2026-12-23"
+ },
+ "muero por ti|la repandilla": {
+  "fecha": "2011-12-21",
+  "visto": "2026-12-23"
+ },
+ "salgo pa la calle|daddy yankee": {
+  "fecha": "2008-08-12",
+  "visto": "2026-12-23"
+ },
+ "habia una vez|indio solari": {
+  "fecha": "2013-01-01",
+  "visto": "2026-12-23"
+ },
+ "para la gilada remix|meta guacha": {
+  "fecha": "2026-06-03",
+  "visto": "2026-12-23"
+ },
+ "tu sin yo|maria becerra": {
+  "fecha": "2026-11-05",
   "visto": "2026-12-23"
  }
 }

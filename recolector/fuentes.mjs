@@ -1,5 +1,6 @@
 // Cada fuente devuelve { lanzamientos: [...], senales: [...] }. Si una falla, las demás siguen.
 import { pedir, esperar, normArtista, normTitulo, clave, limpiar, primerArtista, esNavidad } from './util.mjs';
+import { foto } from './catalogo.mjs';
 
 /* Artistas que están en algún ranking y no figuran en config/artistas.json: se siguen solos, sin importar de dónde sean. */
 export function sumarDeRankings({ senales, artistas, cache, cupo = 120 }) {
@@ -28,13 +29,17 @@ export async function itunes({ artistas, cache, desde }) {
     await esperar(3200); // iTunes admite unas 20 consultas por minuto
   }
   const ids = artistas.map(a => cache.itunes[normArtista(a.nombre)]).filter(Boolean);
+  const cortos = new Set(artistas.filter(a => a.corto).map(a => cache.itunes[normArtista(a.nombre)])), hace400 = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
+  let actual = 0;
   for (let i = 0; i < ids.length; i += 10) {
     let r; try { r = await pedir(`https://itunes.apple.com/lookup?id=${ids.slice(i, i + 10).join(',')}&country=AR&entity=album&limit=200&sort=recent`); fallos = 0; } catch (e) { seguir(e); await esperar(20000); continue; }
     for (const x of r.results) {
+      if (x.wrapperType === 'artist') actual = x.artistId;
+      if (x.wrapperType === 'collection' && cortos.has(actual) && x.releaseDate < hace400) continue;
       if (x.wrapperType !== 'collection' || x.releaseDate.slice(0, 10) < desde) continue;
       const simple = / - (Single|EP)$/.exec(x.collectionName);
       lanzamientos.push({ titulo: x.collectionName.replace(/ - (Single|EP)$/, ''), artista: x.artistName, fecha: x.releaseDate.slice(0, 10),
-        tipo: simple?.[1] === 'Single' ? 'tema' : 'disco', genero: x.primaryGenreName, fuente: 'iTunes' });
+        tipo: simple?.[1] === 'Single' ? 'tema' : 'disco', genero: x.primaryGenreName, fuente: 'iTunes', foto: foto(x.artworkUrl100) });
     }
     await esperar(3200);
   }
@@ -83,7 +88,7 @@ export async function versionesDJ({ config, antes }) {
       if (!y || ya.has(k) || cupo <= 0) continue;
       ya.add(k); cupo--;
       const d = await pedir('https://api.deezer.com/track/' + x.id);
-      lista.push({ t: x.title, a: d.contributors?.map(c => c.name).join(', ') || x.artist.name, y, g: genero, b: Math.round(d.bpm) || null, f: d.release_date, u: x.link });
+      lista.push({ t: x.title, a: d.contributors?.map(c => c.name).join(', ') || x.artist.name, ...((x.album?.cover_medium) && { c: x.album.cover_medium }), y, g: genero, b: Math.round(d.bpm) || null, f: d.release_date, u: x.link });
       await esperar(150);
     }
   }
@@ -106,13 +111,13 @@ export async function apple({ config, desde = '' }) {
   const senales = [], lanzamientos = [];
   for (const [pais, nombre] of Object.entries(config.paisesApple)) {
     const { feed } = await pedir(`https://rss.marketingtools.apple.com/api/v2/${pais}/music/most-played/100/songs.json`);
-    feed.results.forEach((x, i) => senales.push({ titulo: x.name, artista: x.artistName, lanzada: x.releaseDate, genero: x.genres?.map(g => g.name).join(' '),
+    feed.results.forEach((x, i) => senales.push({ titulo: x.name, artista: x.artistName, lanzada: x.releaseDate, foto: foto(x.artworkUrl100), genero: x.genres?.map(g => g.name).join(' '),
       fuente: 'apple_' + pais, nombre: 'Apple Music ' + nombre, ambito: pais === 'ar' ? 'argentina' : 'global', puesto: i + 1, total: 100, dia: new Date(feed.updated).toISOString().slice(0, 10) }));
   }
   // Discos nuevos que se escuchan en Argentina.
   const d = await pedir('https://rss.marketingtools.apple.com/api/v2/ar/music/most-played/100/albums.json');
   for (const x of d.feed.results) if (x.releaseDate >= desde)
-    lanzamientos.push({ titulo: x.name.replace(/ - (Single|EP)$/, ''), artista: x.artistName, fecha: x.releaseDate, tipo: 'disco', zona: 'argentina', genero: x.genres?.map(g => g.name).join(' '), fuente: 'Apple Music' });
+    lanzamientos.push({ titulo: x.name.replace(/ - (Single|EP)$/, ''), artista: x.artistName, fecha: x.releaseDate, tipo: 'disco', zona: 'argentina', foto: foto(x.artworkUrl100), genero: x.genres?.map(g => g.name).join(' '), fuente: 'Apple Music' });
   return { lanzamientos, senales };
 }
 
@@ -129,17 +134,23 @@ export function leerKworb(html, fuente, nombre, ambito) {
     if (c.length < 5 || !/^\d+$/.test(c[0])) continue;
     const m = /^(.*?) - (.*)$/.exec(c[col('Artist and Title')] ?? c[2]);
     if (!m) continue;
+    const sp = /track\/([A-Za-z0-9]{22})/.exec(fila)?.[1], video = /video\/([\w-]{11})/.exec(fila)?.[1];
     const con = /\s*\(w\/ (.*)\)$/.exec(m[2]);
-    senales.push({ titulo: con ? m[2].slice(0, con.index) : m[2], artista: m[1] + (con ? ', ' + con[1] : ''), fuente, nombre, ambito, dia, total: 200,
+    senales.push({ titulo: con ? m[2].slice(0, con.index) : m[2], artista: m[1] + (con ? ', ' + con[1] : ''), fuente, nombre, ambito, dia, total: 200, ...(sp && { sp }), ...(video && { video }),
       puesto: +c[0], cambio: /^[+-]\d+$/.test(c[1]) ? +c[1] : 0, reproducciones: num(c[col('Streams')]), diasEnRanking: num(c[col('Days')]), acumuladas: num(c[col('Total')]) });
   }
   return senales;
 }
-export async function kworb() {
+/* Vistas semanales en YouTube Argentina. Si la tabla quedó vieja se muestra con su fecha, pero no cuenta para el orden. */
+export function deYouTube(filas, hoy) {
+  return filas.map(({ reproducciones, diasEnRanking, acumuladas, ...s }) => ({ ...s, ...partirVideo(s.artista + ' - ' + s.titulo, ''), total: 100, vistas: reproducciones, parcial: !s.dia || Date.parse(hoy) - Date.parse(s.dia) > 14 * 864e5 }));
+}
+export async function kworb({ dia }) {
   const senales = [];
+  try { senales.push(...deYouTube(leerKworb(await pedir('https://kworb.net/youtube/insights/ar.html', 'text'), 'youtube_ar', 'YouTube Argentina', 'argentina'), dia)); } catch (e) { console.log('FALLA YouTube Argentina: ' + e.message); }
   for (const [p, n, a] of [['ar', 'Spotify Argentina', 'argentina'], ['global', 'Spotify global', 'global']])
     senales.push(...leerKworb(await pedir(`https://kworb.net/spotify/country/${p}_daily.html`, 'text'), 'spotify_' + p, n, a));
-  if (!senales.length) throw new Error('la tabla cambió de formato');
+  if (!senales.some(s => s.fuente.startsWith('spotify'))) throw new Error('la tabla cambió de formato');
   return { lanzamientos: [], senales };
 }
 

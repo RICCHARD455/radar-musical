@@ -1,15 +1,57 @@
 {
   "aniosDeLanzamientos": 30,
   "aniosParaSerClasico": 10,
-  "paisesApple": { "ar": "Argentina", "us": "Estados Unidos", "es": "España", "mx": "México", "br": "Brasil", "co": "Colombia", "cl": "Chile", "gb": "Reino Unido" },
-  "fuentes": { "itunes": true, "deezer": false, "listenbrainz": true, "apple": true, "kworb": true, "youtube": true },
-  "busquedasDJ": {
-    "Cuarteto": ["cuarteto remix", "versión cuarteto"],
-    "Cumbia": ["cumbia remix", "enganchado cumbia"],
-    "RKT y turreo": ["remix rkt", "turreo edit"],
-    "Cachengue": ["remix cachengue", "mashup"],
-    "Reggaetón y urbano": ["reggaeton remix", "reggaeton extended"],
-    "Electrónica": ["extended mix", "club mix", "guaracha remix"]
+  "paisesApple": {
+    "ar": "Argentina",
+    "us": "Estados Unidos",
+    "es": "España",
+    "mx": "México",
+    "br": "Brasil",
+    "co": "Colombia",
+    "cl": "Chile",
+    "gb": "Reino Unido"
   },
-  "generosDeezer": { "132": "Pop", "116": "Trap y rap", "152": "Rock", "106": "Electrónica", "197": "Reggaetón y urbano" }
+  "fuentes": {
+    "itunes": true,
+    "deezer": false,
+    "listenbrainz": true,
+    "apple": true,
+    "kworb": true,
+    "youtube": true
+  },
+  "busquedasDJ": {
+    "Cuarteto": [
+      "cuarteto remix",
+      "versión cuarteto"
+    ],
+    "Cumbia": [
+      "cumbia remix",
+      "enganchado cumbia"
+    ],
+    "RKT y turreo": [
+      "remix rkt",
+      "turreo edit"
+    ],
+    "Cachengue": [
+      "remix cachengue",
+      "mashup"
+    ],
+    "Reggaetón y urbano": [
+      "reggaeton remix",
+      "reggaeton extended"
+    ],
+    "Electrónica": [
+      "extended mix",
+      "club mix",
+      "guaracha remix"
+    ]
+  },
+  "generosDeezer": {
+    "132": "Pop",
+    "116": "Trap y rap",
+    "152": "Rock",
+    "106": "Electrónica",
+    "197": "Reggaetón y urbano"
+  },
+  "artistasCatalogo": 1300
 }

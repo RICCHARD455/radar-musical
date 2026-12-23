@@ -8,9 +8,15 @@ export function leerArtistas(json) {
   return lista;
 }
 
-const REGLAS = [[/cuarteto/, 'Cuarteto'], [/rkt|turreo|cachengue/, 'RKT y turreo'], [/cumbia/, 'Cumbia'], [/folklore|chacarera|zamba|chamame|folclor/, 'Folklore'],
-  [/corrido|banda|regional mexic|musica mexicana|norteno/, 'Regional mexicano'], [/reggaeton|urbano|urban|dembow/, 'Reggaetón y urbano'], [/hip.?hop|rap|trap/, 'Trap y rap'],
-  [/electr|dance|house|techno|trance|dubstep|edm/, 'Electrónica'], [/rock|metal|punk|altern|indie/, 'Rock e indie'], [/pop/, 'Pop'], [/latin/, 'Latina (sin precisar)']];
+// El orden importa: gana la primera regla que coincide.
+const REGLAS = [[/banda sonora|soundtrack|score|cine y tv|television|musicales?\b|broadway/, 'Bandas sonoras'], [/infantil|children|kids|disney/, 'Infantil'], [/cristian|gospel|christian|worship/, 'Cristiana y gospel'],
+  [/cuarteto/, 'Cuarteto'], [/rkt|turreo|cachengue/, 'RKT y turreo'], [/cumbia/, 'Cumbia'], [/tango|milonga/, 'Tango'], [/folklore|chacarera|zamba|chamame|folclor|raices/, 'Folklore'],
+  [/bachata/, 'Bachata'], [/merengue/, 'Merengue'], [/vallenato/, 'Vallenato'], [/salsa|tropical|timba|son cubano/, 'Salsa y tropical'], [/bolero|balada/, 'Boleros y baladas'], [/flamenco|rumba/, 'Flamenco'],
+  [/corrido|\bbanda\b|regional mexic|musica mexicana|norten|mariachi|ranchera|tejan/, 'Regional mexicano'], [/baile funk|funk carioca|funk brasil/, 'Funk brasileño'], [/sertanejo/, 'Sertanejo'], [/samba|pagode/, 'Samba y pagode'], [/mpb|bossa|forro|\baxe\b|brasil|brazil/, 'Brasileña'],
+  [/reggaeton|urbano|urban|dembow/, 'Reggaetón y urbano'], [/k-?pop|corean/, 'K-pop'], [/j-?pop|anime|japon/, 'J-pop y anime'], [/afro|amapiano|african/, 'Afrobeat y africana'], [/arab|bollywood|india\b|turc|turk/, 'Árabe, India y Turquía'], [/reggae|\bska\b|dancehall|\bdub\b/, 'Reggae y dancehall'],
+  [/hip.?hop|\brap|trap/, 'Trap y rap'], [/r&b|r.b\b|soul|rnb/, 'R&B y soul'], [/funk|\bdisco\b/, 'Funk y disco'], [/drum.?.?n?.?bass|jungle|dubstep|breakbeat/, 'Drum and bass y dubstep'], [/techno/, 'Techno'], [/trance/, 'Trance'], [/house/, 'House'], [/electr|dance|edm|lo-?fi/, 'Electrónica'],
+  [/metal/, 'Metal'], [/punk|hardcore|\bemo\b/, 'Punk'], [/altern|indie/, 'Indie y alternativo'], [/rock/, 'Rock'], [/jazz|swing/, 'Jazz'], [/blues/, 'Blues'], [/country|bluegrass|americana/, 'Country'], [/clasica|classical|opera|barroc|orquest/, 'Clásica'],
+  [/new age|ambient|instrumental|relaj|meditac/, 'Ambient e instrumental'], [/cantautor|singer|\bfolk\b|acustic/, 'Cantautor y folk'], [/comedia|comedy|humor|spoken|hablad/, 'Humor y hablado'], [/pop en espanol|pop latin|latin pop/, 'Pop latino'], [/pop/, 'Pop'], [/latin/, 'Latina'], [/mundo|world|worldwide|celt|francesa|french|europ/, 'Músicas del mundo']];
 export const generoDeTexto = s => { const t = limpiar(s); return REGLAS.find(([r]) => r.test(t))?.[1] ?? 'Otros'; };
 
 export const puntos = (p, n) => p ? Math.max(0, 100 * (1 - Math.log(p) / Math.log(n + 1))) : 0;
@@ -46,13 +52,16 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
     if (!o.f || (o.f.startsWith(f) ? false : f.startsWith(o.f) || f < o.f)) o.f = f;
   };
 
-  for (const x of lanzamientos) { const o = obtener(x); fecha(o, x.fecha); if (!o.de.includes(x.fuente)) o.de.push(x.fuente); if (x.zona === 'argentina') o.ar = 1; }
+  for (const x of lanzamientos) { const o = obtener(x); fecha(o, x.fecha); if (!o.de.includes(x.fuente)) o.de.push(x.fuente); if (x.foto) o.c ??= x.foto; if (x.cat) o.cat = 1;
+    for (const [k, v] of [['sp', x.sp], ['yt', x.y], ['r', x.r], ['rt', x.rt], ['vt', x.vt]]) if (v && !(o[k] >= v)) o[k] = v; if (x.zona === 'argentina') o.ar = 1; }
   for (const x of senales) {
     const o = obtener(x);
     fecha(o, x.lanzada);
     if (x.video) o.yt = x.video;
+    if (x.foto) o.c ??= x.foto;
+    if (x.sp) o.sp ??= x.sp;
     if (o.s.some(s => s.k === x.fuente)) continue;
-    o.s.push({ k: x.fuente, n: x.nombre, amb: x.ambito, p: x.puesto, tot: x.total, c: x.cambio ?? null, r: x.reproducciones ?? null, ac: x.acumuladas ?? undefined, v: x.vistas ?? null, d: x.diasEnRanking ?? null, parcial: x.parcial || undefined });
+    o.s.push({ k: x.fuente, n: x.nombre, amb: x.ambito, p: x.puesto, tot: x.total, c: x.cambio ?? null, r: x.reproducciones ?? null, ac: x.acumuladas ?? undefined, v: x.vistas ?? null, d: x.diasEnRanking ?? null, parcial: x.parcial || undefined, ...(x.vistas && x.dia && { dd: x.dia }) });
   }
 
   // Fuentes que cuentan para el índice propio de cada ámbito (Shazam mide búsquedas, no escuchas).
@@ -66,7 +75,8 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
     const principal = porArtista.get(normArtista(o.a)) ?? porArtista.get(normArtista(primerArtista(o.a)));
     const texto = limpiar(o.t + ' ' + o._g);
     o.g = /\brkt\b/.test(limpiar(o.t)) ? 'RKT y turreo' : /version cumbia/.test(texto) ? 'Cumbia' : principal?.genero ?? conocidos[0]?.genero ?? generoDeTexto(o._g);
-    if (o.g === 'Latina (sin precisar)' && conocidos[0]) o.g = conocidos[0].genero;
+    if (o.g === 'Funk y disco' && /\b(mc|dj)\b/i.test(o.a)) o.g = 'Funk brasileño';
+    if (o.g === 'Latina' && conocidos[0]) o.g = conocidos[0].genero;
     if (conocidos.some(c => c.zona === 'cba')) o.cba = 1;
     if (o.cba || conocidos.some(c => c.zona === 'ar')) o.na = 1; // artista argentino
     if (o.cba || conocidos.some(c => c.zona === 'ar') || o.s.some(s => s.amb === 'argentina')) o.ar = 1;
@@ -91,7 +101,8 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
     }
     delete o._g; if (!o.de.length) delete o.de;
     const enPeriodo = o.f && diasEntre(o.f, dia) <= config.aniosDeLanzamientos * 365.25 && diasEntre(o.f, dia) >= 0;
-    if (enPeriodo || o.s.length) salida.push(o);
+    if (enPeriodo || o.s.length || (o.cat && o.f && o.f <= dia)) salida.push(o);
+    delete o.cat;
   }
   salida.sort((a, b) => (b.f ?? '').localeCompare(a.f ?? '') || a.t.localeCompare(b.t));
   return { version: 1, generado, dia, diasHistorial: historial.length, fuentes, temas: salida };
@@ -101,5 +112,12 @@ export function fotoDelDia(dia, senales) {
   const puestos = {};
   for (const s of senales) if (!s.parcial) (puestos[s.fuente] ??= {})[clave(s.titulo, s.artista)] ??= s.puesto;
   return { dia, puestos };
+}
+/* Lo de hoy y del último año va primero; el resto se baja después, así la página abre rápido. */
+export function repartir(temas, dia) {
+  const chico = t => { const x = { ...t }; delete x.de; if (!x.s.length) delete x.s; if (!Object.keys(x.i).length) delete x.i; if (x.tipo === 'tema') delete x.tipo; return x; };
+  const hoy = [], fondo = [];
+  for (const t of temas) (t.s.length || (t.f && diasEntre(t.f, dia) <= 400) ? hoy : fondo).push(chico(t));
+  return { hoy, fondo };
 }
 export const aTexto = r => JSON.stringify({ ...r, temas: undefined }).slice(0, -1) + ',"temas":[\n' + r.temas.map(t => JSON.stringify(t)).join(',\n') + '\n]}\n';

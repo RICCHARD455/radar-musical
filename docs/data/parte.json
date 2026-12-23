@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-23",
  "destacados": [
-  "72 estrenos nuevos: Meu Amor (MC Dricka), NOVA: Não Passará (MC Leozinho ZS), Perfil de Garota (feat. Dj Aladin GDB & MC Marcos IP) (Mc Dena), Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda) y más.",
+  "136 estrenos nuevos: Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala), Quiero estar contigo (Trulala), Sabes (Trulala) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
   "Los que más subieron: Tal Vez Un Ignorante Fui (feat. ROA) (Anuel AA) +73, M U S A E L E V Á (Omar Courtz) +69, LUNA (Feid) +63.",
   "Clásicos que suben: Astros (Ciro y los Persas), Tan Lejos (No Te Va Gustar), Será (Las Pelotas)."
@@ -9,244 +9,294 @@
  "fallas": [],
  "estrenos": [
   {
-   "t": "Meu Amor",
-   "a": "MC Dricka, DG e Batidão Stronda & DLIMA7",
-   "g": "Otros",
-   "f": "2026-12-23"
+   "t": "Detenedla ya / Con la música en la sangre",
+   "a": "Trulala",
+   "g": "Cuarteto",
+   "f": "2026-12-11",
+   "ar": 1,
+   "cba": 1
   },
   {
-   "t": "NOVA: Não Passará",
-   "a": "MC Leozinho ZS & Dj Duh Andrade",
-   "g": "Otros",
-   "f": "2026-12-23"
+   "t": "En aquel rincón",
+   "a": "Trulala",
+   "g": "Cuarteto",
+   "f": "2026-12-11",
+   "ar": 1,
+   "cba": 1
   },
   {
-   "t": "Perfil de Garota (feat. Dj Aladin GDB & MC Marcos IP)",
-   "a": "Mc Dena, MC Dezinho LS, Mc GP & DU'L",
-   "g": "Otros",
-   "f": "2026-12-23"
+   "t": "Quiero estar contigo",
+   "a": "Trulala",
+   "g": "Cuarteto",
+   "f": "2026-12-11",
+   "ar": 1,
+   "cba": 1
   },
   {
-   "t": "Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis)",
-   "a": "DG e Batidão Stronda, MC Livinho, Mc Don Juan & João Gomes",
-   "g": "Otros",
-   "f": "2026-12-23"
+   "t": "Sabes",
+   "a": "Trulala",
+   "g": "Cuarteto",
+   "f": "2026-12-11",
+   "ar": 1,
+   "cba": 1
   },
   {
-   "t": "Essa Vai Especialmente Pras Putinha",
-   "a": "Mc GP, DJ JR No Beat & DJ Gu",
-   "g": "Otros",
-   "f": "2026-12-22"
+   "t": "Sacala a bailar",
+   "a": "Trulala",
+   "g": "Cuarteto",
+   "f": "2026-12-11",
+   "ar": 1,
+   "cba": 1
   },
   {
-   "t": "Head Trip",
-   "a": "Calvin Harris",
+   "t": "Solo por maldad",
+   "a": "Trulala",
+   "g": "Cuarteto",
+   "f": "2026-12-11",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Y ahora te vas",
+   "a": "Trulala",
+   "g": "Cuarteto",
+   "f": "2026-12-11",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Cuarteteros de Corazón",
+   "a": "Los Caligaris",
+   "g": "Rock nacional",
+   "f": "2026-12-10",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Hoy Tengo Ganas De Ti",
+   "a": "Jean Carlos & Meli Gimenez",
+   "g": "Cuarteto",
+   "f": "2026-12-10",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Trilogía: Mi Gran Amor / Chiquilina / Te He Prometido",
+   "a": "Los de Alberdi & Jean Carlos",
+   "g": "Cuarteto",
+   "f": "2026-12-10",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Sinónimo de tango (Remasterizado 2026)",
+   "a": "Roberto Goyeneche",
+   "g": "Tango",
+   "f": "2026-12-23",
+   "ar": 1
+  },
+  {
+   "t": "¡Por Siempre...!",
+   "a": "Los Fronterizos & Folklore Latinoamericano",
+   "g": "Folklore",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Adoro",
+   "a": "Adrián y Los Dados Negros",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Chiquitita",
+   "a": "Adrián y Los Dados Negros",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "El cachamay charro",
+   "a": "Los Charros",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "El Rastro en Tu Corazón",
+   "a": "Irene Cadario, Peteco Carabajal, Bárbara Mendoza & Ensamblistas",
+   "g": "Folklore",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "El Venao",
+   "a": "Adrián y Los Dados Negros",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Hola Amigo - En Vivo Estadio Cubierto Malvinas Argentinas",
+   "a": "Sebastian Mendoza",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Las 50 Mejores Canciones de Adrián y los Dados Negros",
+   "a": "Adrián y Los Dados Negros & Leader Music",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "No Volveré",
+   "a": "Adrián y Los Dados Negros",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Que Llueva Vino",
+   "a": "Los Pibes Chorros",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Santo Cachón",
+   "a": "Adrián y Los Dados Negros",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Soy",
+   "a": "Armando Studio Digital, Sombras Nada Mas, Gastón y su Grupo Santa Fe & Grupo Sombras",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Un Osito de Peluche de Taiwán",
+   "a": "La Chicana",
+   "g": "Tango",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
+   "t": "Hasta Que Te Conocí (En Vivo en Chascomús)",
+   "a": "Los Charros",
+   "g": "Cumbia",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
+   "t": "Vino Tinto (Sesión en vivo)",
+   "a": "Sele Vera Y Los Pampas & Sergio Torres",
+   "g": "Cumbia",
+   "f": "2026-12-16",
+   "ar": 1
+  },
+  {
+   "t": "Homenaje A Horacio Guarany",
+   "a": "Juan Bautista \"El Trovador\", Horacio Guarany & Folklore Latinoamericano",
+   "g": "Folklore",
+   "f": "2026-12-15",
+   "ar": 1
+  },
+  {
+   "t": "Mujer Ingrata",
+   "a": "La Juntada De Los Artistas & Enrique Maza Y La Verdadera",
+   "g": "Cumbia",
+   "f": "2026-12-12",
+   "ar": 1
+  },
+  {
+   "t": "Volver el tiempo",
+   "a": "La Juntada De Los Artistas & Enrique Maza Y La Verdadera",
+   "g": "Cumbia",
+   "f": "2026-12-12",
+   "ar": 1
+  },
+  {
+   "t": "A Tí",
+   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
+   "g": "Cumbia",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "Ahora Te Toca",
+   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
+   "g": "Cumbia",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "Amor Fingido",
+   "a": "Alberto Castillo",
+   "g": "Tango",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "Amor, Amor",
+   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
+   "g": "Cumbia",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "Asadito Cumbiero",
+   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
+   "g": "Cumbia",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "En Vivo en el Gran Rex 1981, Vol. 1 (En Vivo)",
+   "a": "Astor Piazzolla",
+   "g": "Tango",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "Espejismo (feat. La Charo)",
+   "a": "La Chicana",
+   "g": "Tango",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "Lavate La cara",
+   "a": "Ezequiel El Brujo, Mario Pereyra & Pinky SD",
+   "g": "Cumbia",
+   "f": "2026-12-11",
+   "ar": 1
+  },
+  {
+   "t": "Sapo Cururu (Yemanjo Remix)",
+   "a": "Chancha Vía Circuito & El Búho",
    "g": "Electrónica",
-   "f": "2026-12-22"
+   "f": "2026-12-11",
+   "ar": 1
   },
   {
-   "t": "O Que Que Ela Quer (RAULS) [feat. DJ André MPC]",
-   "a": "Mc GP, MC Ryan SP, Mc Sk & DJ Menor PR",
-   "g": "Otros",
-   "f": "2026-12-22"
+   "t": "Tarjetita De Invitación - En Vivo Estadio Cubierto Malvinas Argentinas",
+   "a": "Sebastian Mendoza",
+   "g": "Cumbia",
+   "f": "2026-12-11",
+   "ar": 1
   },
   {
-   "t": "Peão Todo Tatuado (EME Remix)",
-   "a": "EME, Jeninho & Mariana Fagundes",
-   "g": "Otros",
-   "f": "2026-12-22"
-  },
-  {
-   "t": "Ta Claro Que A Gente Não Da Certo (Resenha 011)",
-   "a": "DG e Batidão Stronda & DLIMA7",
-   "g": "Otros",
-   "f": "2026-12-22"
-  },
-  {
-   "t": "Dá Palinha (feat. Vulgo FK)",
-   "a": "Mc GP, tal do dias, Borges & BG",
-   "g": "Otros",
-   "f": "2026-12-21"
-  },
-  {
-   "t": "As Melhores do Danilo e Davi - 2027 (Ao Vivo)",
-   "a": "Danilo e Davi",
-   "g": "Otros",
-   "f": "2026-12-19"
-  },
-  {
-   "t": "Paz Nas Quebradas (feat. MC Leozinho ZS)",
-   "a": "MC Italo & DJ M4",
-   "g": "Otros",
-   "f": "2026-12-19"
-  },
-  {
-   "t": "Abominable",
-   "a": "Jeezy",
-   "g": "Trap y rap",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "El Gato (From the Motion Picture \"Campeón Gabacho\")",
-   "a": "Anitta & Campeón Gabacho",
-   "g": "Reggaetón y urbano",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "Pouca Timidez",
-   "a": "MC Livinho, DG e Batidão Stronda, Vitti & LKAHH",
-   "g": "Otros",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "Present (feat. Eric Bellinger)",
-   "a": "Summer Walker",
-   "g": "Otros",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "Resenha 085 (feat. Sofia Reis, Iguzin, Zé Vaqueiro, Mc Dricka, felipe amorim, Davi Motta, Rian Paixão, Ana Liz, ROGERINHO, MC Kekel, Camila Miranda, Du Love, Gaab, Léo Foguete, MC LUUKY & DLIMA7)",
-   "a": "DG e Batidão Stronda, Xand Avião, Nattan & Mc Don Juan",
-   "g": "Otros",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "Whatchu Want Fo Chrimmuh (feat. Yung Miami & DaBaby)",
-   "a": "Summer Walker",
-   "g": "Otros",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "Abusadora (feat. Jairo Vera, Bayriton & King Savagge)",
-   "a": "Gi Se",
-   "g": "Latina (sin precisar)",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Até Que o Pix nos Separe (feat. Mc GP & Harã)",
-   "a": "MC Ryan SP, Aaron Modesto & Money Sant",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Cê Tá Por Um Oi (Ao Vivo)",
-   "a": "Mariana Fagundes & Netto Brito",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Chicotada",
-   "a": "US Agroboy, Jeninho & Nando Moreno",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Fica em BC (feat. MC LUUKY)",
-   "a": "Brenno & Matheus, DJ Japa NK & Marchi",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Geme Baixo - ELETROFUNK",
-   "a": "Dj Skieter, MC Jvila & MC Star Rj",
-   "g": "Latina (sin precisar)",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Linda de Salto (feat. MC Ryan SP & MC Willian)",
-   "a": "DU'L, Marquinho no Beat, Aaron Modesto & Mc GP",
-   "g": "Electrónica",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "NO ME ESCRIBAS",
-   "a": "Ak4:20, Bayriton & Lleflight",
-   "g": "Latina (sin precisar)",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "No Sentimento em Brasília Vol. 2 (Ao Vivo)",
-   "a": "Felipe e Rodrigo",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Nova Creta (feat. MC GP, Mc Dena & Mc Lele JP)",
-   "a": "Oldilla, MC Willian, Peteka Mc & GUDY",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "O Bagulho É Louco",
-   "a": "Cleber & João & João Gustavo e Murilo",
-   "g": "Latina (sin precisar)",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Parece que dá Ideia (Resenha 011)",
-   "a": "DG e Batidão Stronda, Mc Dricka & DLIMA7",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "TRILHA - Parte 1 (Ao Vivo)",
-   "a": "Grupo Menos É Mais",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Una Sola Nota",
-   "a": "Køddy G & THE FAVORITES",
-   "g": "Electrónica",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Vibe de Verão (feat. dj andreoli)",
-   "a": "Mc GP, Mc Jacaré, Mc Lele JP & Manzzy",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Ai Car4lh0 (Morena Jambo)",
-   "a": "DG e Batidão Stronda & DLIMA7",
-   "g": "Otros",
-   "f": "2026-12-16"
-  },
-  {
-   "t": "Putaria Com Essas Louca (feat. MC Ryan SP, Mc DR & BMC)",
-   "a": "Mc GP, Aaron Modesto, MC Meno K & Brenninho VJ",
-   "g": "Otros",
-   "f": "2026-12-16"
-  },
-  {
-   "t": "Viro uma Bitch",
-   "a": "Mc Dena, Mc GP, DJ GM & Dj Aladin GDB",
-   "g": "Otros",
-   "f": "2026-12-16"
-  },
-  {
-   "t": "Ela vai no Story ( Biscoitar )",
-   "a": "Iguzin, MC Livinho, DG e Batidão Stronda & DLIMA7",
-   "g": "Otros",
-   "f": "2026-12-15"
-  },
-  {
-   "t": "Freestyle 001",
-   "a": "DJ Kaio Mix & Mc GP",
-   "g": "Otros",
-   "f": "2026-12-15"
-  },
-  {
-   "t": "Moreninha (feat. Mc J9, MC Jvila & DJ Dael)",
-   "a": "MC Kal, Mc Lucas MDS & MC Pedrin HG",
-   "g": "Otros",
-   "f": "2026-12-15"
-  },
-  {
-   "t": "40º",
-   "a": "Teto & Anitta",
-   "g": "Otros",
-   "f": "2026-12-14"
+   "t": "Amores Como el Nuestro (En Vivo en Chascomús)",
+   "a": "Los Charros",
+   "g": "Cumbia",
+   "f": "2026-12-10",
+   "ar": 1
   }
  ],
  "top": [
@@ -255,7 +305,8 @@
    "a": "Anuel AA",
    "g": "Trap y rap",
    "f": "2026-10-09",
-   "ar": 1
+   "ar": 1,
+   "sube": 23
   },
   {
    "t": "Sexo Nama (feat. De La Rose)",
@@ -292,7 +343,8 @@
    "a": "KAROL G, Judeline & rusowsky",
    "g": "Reggaetón y urbano",
    "f": "2026-08-05",
-   "ar": 1
+   "ar": 1,
+   "sube": 3
   },
   {
    "t": "Amanece",
@@ -339,7 +391,7 @@
    "t": "M U S A E L E V Á",
    "a": "Omar Courtz",
    "g": "Reggaetón y urbano",
-   "f": null,
+   "f": "2024-09-20",
    "ar": 1,
    "sube": 69
   },
@@ -358,14 +410,6 @@
    "f": "2026-11-05",
    "ar": 1,
    "sube": 60
-  },
-  {
-   "t": "Había una Vez...",
-   "a": "Indio Solari, Los Fundamentalistas del Aire Acondicionado",
-   "g": "Rock nacional",
-   "f": null,
-   "ar": 1,
-   "sube": 59
   },
   {
    "t": "WHAT U NEED? (SexPlaylist 2)",
@@ -406,6 +450,14 @@
    "f": "2017-07-14",
    "ar": 1,
    "sube": 49
+  },
+  {
+   "t": "Campanas en la Noche",
+   "a": "Los Tipitos & No Te Va Gustar",
+   "g": "Rock nacional",
+   "f": "2025-02-12",
+   "ar": 1,
+   "sube": 48
   }
  ],
  "clasicos": [
@@ -440,6 +492,14 @@
    "f": "2003",
    "ar": 1,
    "sube": 61
+  },
+  {
+   "t": "Había una Vez...",
+   "a": "Indio Solari, Los Fundamentalistas del Aire Acondicionado",
+   "g": "Rock nacional",
+   "f": "2013",
+   "ar": 1,
+   "sube": 59
   },
   {
    "t": "Esa Estrella Era Mi Lujo",
@@ -480,14 +540,6 @@
    "f": "1999",
    "ar": 1,
    "sube": 43
-  },
-  {
-   "t": "Cicatrices",
-   "a": "Airbag",
-   "g": "Rock nacional",
-   "f": "2016",
-   "ar": 1,
-   "sube": 36
   }
  ]
 }
