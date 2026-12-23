@@ -68,6 +68,7 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
     o.g = /\brkt\b/.test(limpiar(o.t)) ? 'RKT y turreo' : /version cumbia/.test(texto) ? 'Cumbia' : principal?.genero ?? conocidos[0]?.genero ?? generoDeTexto(o._g);
     if (o.g === 'Latina (sin precisar)' && conocidos[0]) o.g = conocidos[0].genero;
     if (conocidos.some(c => c.zona === 'cba')) o.cba = 1;
+    if (o.cba || conocidos.some(c => c.zona === 'ar')) o.na = 1; // artista argentino
     if (o.cba || conocidos.some(c => c.zona === 'ar') || o.s.some(s => s.amb === 'argentina')) o.ar = 1;
     if (esNavidad(o.t)) o.nav = 1;
 

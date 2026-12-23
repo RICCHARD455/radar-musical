@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-23",
  "destacados": [
-  "1 estreno nuevo: Head Trip (Calvin Harris).",
+  "72 estrenos nuevos: Meu Amor (MC Dricka), NOVA: Não Passará (MC Leozinho ZS), Perfil de Garota (feat. Dj Aladin GDB & MC Marcos IP) (Mc Dena), Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
   "Los que más subieron: Tal Vez Un Ignorante Fui (feat. ROA) (Anuel AA) +73, M U S A E L E V Á (Omar Courtz) +69, LUNA (Feid) +63.",
   "Clásicos que suben: Astros (Ciro y los Persas), Tan Lejos (No Te Va Gustar), Será (Las Pelotas)."
@@ -9,10 +9,244 @@
  "fallas": [],
  "estrenos": [
   {
+   "t": "Meu Amor",
+   "a": "MC Dricka, DG e Batidão Stronda & DLIMA7",
+   "g": "Otros",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "NOVA: Não Passará",
+   "a": "MC Leozinho ZS & Dj Duh Andrade",
+   "g": "Otros",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "Perfil de Garota (feat. Dj Aladin GDB & MC Marcos IP)",
+   "a": "Mc Dena, MC Dezinho LS, Mc GP & DU'L",
+   "g": "Otros",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis)",
+   "a": "DG e Batidão Stronda, MC Livinho, Mc Don Juan & João Gomes",
+   "g": "Otros",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "Essa Vai Especialmente Pras Putinha",
+   "a": "Mc GP, DJ JR No Beat & DJ Gu",
+   "g": "Otros",
+   "f": "2026-12-22"
+  },
+  {
    "t": "Head Trip",
    "a": "Calvin Harris",
    "g": "Electrónica",
    "f": "2026-12-22"
+  },
+  {
+   "t": "O Que Que Ela Quer (RAULS) [feat. DJ André MPC]",
+   "a": "Mc GP, MC Ryan SP, Mc Sk & DJ Menor PR",
+   "g": "Otros",
+   "f": "2026-12-22"
+  },
+  {
+   "t": "Peão Todo Tatuado (EME Remix)",
+   "a": "EME, Jeninho & Mariana Fagundes",
+   "g": "Otros",
+   "f": "2026-12-22"
+  },
+  {
+   "t": "Ta Claro Que A Gente Não Da Certo (Resenha 011)",
+   "a": "DG e Batidão Stronda & DLIMA7",
+   "g": "Otros",
+   "f": "2026-12-22"
+  },
+  {
+   "t": "Dá Palinha (feat. Vulgo FK)",
+   "a": "Mc GP, tal do dias, Borges & BG",
+   "g": "Otros",
+   "f": "2026-12-21"
+  },
+  {
+   "t": "As Melhores do Danilo e Davi - 2027 (Ao Vivo)",
+   "a": "Danilo e Davi",
+   "g": "Otros",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Paz Nas Quebradas (feat. MC Leozinho ZS)",
+   "a": "MC Italo & DJ M4",
+   "g": "Otros",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Abominable",
+   "a": "Jeezy",
+   "g": "Trap y rap",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "El Gato (From the Motion Picture \"Campeón Gabacho\")",
+   "a": "Anitta & Campeón Gabacho",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Pouca Timidez",
+   "a": "MC Livinho, DG e Batidão Stronda, Vitti & LKAHH",
+   "g": "Otros",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Present (feat. Eric Bellinger)",
+   "a": "Summer Walker",
+   "g": "Otros",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Resenha 085 (feat. Sofia Reis, Iguzin, Zé Vaqueiro, Mc Dricka, felipe amorim, Davi Motta, Rian Paixão, Ana Liz, ROGERINHO, MC Kekel, Camila Miranda, Du Love, Gaab, Léo Foguete, MC LUUKY & DLIMA7)",
+   "a": "DG e Batidão Stronda, Xand Avião, Nattan & Mc Don Juan",
+   "g": "Otros",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Whatchu Want Fo Chrimmuh (feat. Yung Miami & DaBaby)",
+   "a": "Summer Walker",
+   "g": "Otros",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Abusadora (feat. Jairo Vera, Bayriton & King Savagge)",
+   "a": "Gi Se",
+   "g": "Latina (sin precisar)",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Até Que o Pix nos Separe (feat. Mc GP & Harã)",
+   "a": "MC Ryan SP, Aaron Modesto & Money Sant",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Cê Tá Por Um Oi (Ao Vivo)",
+   "a": "Mariana Fagundes & Netto Brito",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Chicotada",
+   "a": "US Agroboy, Jeninho & Nando Moreno",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Fica em BC (feat. MC LUUKY)",
+   "a": "Brenno & Matheus, DJ Japa NK & Marchi",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Geme Baixo - ELETROFUNK",
+   "a": "Dj Skieter, MC Jvila & MC Star Rj",
+   "g": "Latina (sin precisar)",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Linda de Salto (feat. MC Ryan SP & MC Willian)",
+   "a": "DU'L, Marquinho no Beat, Aaron Modesto & Mc GP",
+   "g": "Electrónica",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "NO ME ESCRIBAS",
+   "a": "Ak4:20, Bayriton & Lleflight",
+   "g": "Latina (sin precisar)",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "No Sentimento em Brasília Vol. 2 (Ao Vivo)",
+   "a": "Felipe e Rodrigo",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Nova Creta (feat. MC GP, Mc Dena & Mc Lele JP)",
+   "a": "Oldilla, MC Willian, Peteka Mc & GUDY",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "O Bagulho É Louco",
+   "a": "Cleber & João & João Gustavo e Murilo",
+   "g": "Latina (sin precisar)",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Parece que dá Ideia (Resenha 011)",
+   "a": "DG e Batidão Stronda, Mc Dricka & DLIMA7",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "TRILHA - Parte 1 (Ao Vivo)",
+   "a": "Grupo Menos É Mais",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Una Sola Nota",
+   "a": "Køddy G & THE FAVORITES",
+   "g": "Electrónica",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Vibe de Verão (feat. dj andreoli)",
+   "a": "Mc GP, Mc Jacaré, Mc Lele JP & Manzzy",
+   "g": "Otros",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Ai Car4lh0 (Morena Jambo)",
+   "a": "DG e Batidão Stronda & DLIMA7",
+   "g": "Otros",
+   "f": "2026-12-16"
+  },
+  {
+   "t": "Putaria Com Essas Louca (feat. MC Ryan SP, Mc DR & BMC)",
+   "a": "Mc GP, Aaron Modesto, MC Meno K & Brenninho VJ",
+   "g": "Otros",
+   "f": "2026-12-16"
+  },
+  {
+   "t": "Viro uma Bitch",
+   "a": "Mc Dena, Mc GP, DJ GM & Dj Aladin GDB",
+   "g": "Otros",
+   "f": "2026-12-16"
+  },
+  {
+   "t": "Ela vai no Story ( Biscoitar )",
+   "a": "Iguzin, MC Livinho, DG e Batidão Stronda & DLIMA7",
+   "g": "Otros",
+   "f": "2026-12-15"
+  },
+  {
+   "t": "Freestyle 001",
+   "a": "DJ Kaio Mix & Mc GP",
+   "g": "Otros",
+   "f": "2026-12-15"
+  },
+  {
+   "t": "Moreninha (feat. Mc J9, MC Jvila & DJ Dael)",
+   "a": "MC Kal, Mc Lucas MDS & MC Pedrin HG",
+   "g": "Otros",
+   "f": "2026-12-15"
+  },
+  {
+   "t": "40º",
+   "a": "Teto & Anitta",
+   "g": "Otros",
+   "f": "2026-12-14"
   }
  ],
  "top": [

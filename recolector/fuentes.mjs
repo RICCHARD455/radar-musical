@@ -1,5 +1,18 @@
 // Cada fuente devuelve { lanzamientos: [...], senales: [...] }. Si una falla, las demás siguen.
-import { pedir, esperar, normArtista, normTitulo, clave, limpiar, primerArtista } from './util.mjs';
+import { pedir, esperar, normArtista, normTitulo, clave, limpiar, primerArtista, esNavidad } from './util.mjs';
+
+/* Artistas que están en algún ranking y no figuran en config/artistas.json: se siguen solos, sin importar de dónde sean. */
+export function sumarDeRankings({ senales, artistas, cache, cupo = 120 }) {
+  cache.seguidos ??= {};
+  const fijos = new Set(artistas.map(a => normArtista(a.nombre)));
+  for (const s of [...senales].sort((a, b) => a.puesto - b.puesto)) {
+    const nombre = primerArtista(s.artista), k = normArtista(nombre);
+    if (!k || fijos.has(k) || cache.seguidos[k] || esNavidad(s.titulo) || s.fuente.startsWith('youtube')) continue;
+    if (cupo-- <= 0) break;
+    cache.seguidos[k] = nombre;
+  }
+  return Object.entries(cache.seguidos).filter(([k]) => !fijos.has(k)).map(([, nombre]) => ({ nombre }));
+}
 
 /* iTunes: los estrenos de cada artista de config/artistas.json, con fecha exacta. Sin clave. */
 export async function itunes({ artistas, cache, desde }) {

@@ -70,3 +70,10 @@ test('parte del día: avisa solo lo que no estaba', async () => {
   assert.deepEqual(p.estrenos.map(t => t.t), ['nuevo']); assert.match(p.destacados[0], /^1 estreno nuevo: nuevo \(A\)/);
   const m = { dia: '2026-12-25', fuentes: [], temas: [x('nuevo', '2026-12-24')] }; marcarNuevos(m, { version: 1, muestra: 1, temas: [] }); assert.equal(m.temas[0].n, undefined);
 });
+
+test('sigue solo a artistas de los rankings, de cualquier país, con cupo', () => {
+  const cache = {}, s = (artista, puesto, titulo = 'x') => ({ titulo, artista, puesto, fuente: 'spotify_ar' });
+  const senales = [s('Nuevo Uno, Otro', 2), s('Luck Ra', 1), s('Dos', 5), s('Wham!', 3, 'Last Christmas'), s('Tres', 9)];
+  assert.deepEqual(F.sumarDeRankings({ senales, artistas: [{ nombre: 'Luck Ra' }], cache, cupo: 2 }).map(a => a.nombre), ['Nuevo Uno', 'Dos']);
+  assert.equal(F.sumarDeRankings({ senales, artistas: [], cache, cupo: 9 }).length, 4);
+});

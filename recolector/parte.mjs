@@ -11,7 +11,7 @@ export function marcarNuevos(r, previo) {
 }
 export function armarParte(r) {
   const est = r.temas.filter(t => t.n && diasEntre(t.n, r.dia) <= 1 && t.f?.length === 10 && !t.nav && diasEntre(t.f, r.dia) >= 0 && diasEntre(t.f, r.dia) <= 14)
-    .sort((a, b) => (b.cba || 0) - (a.cba || 0) || (b.ar || 0) - (a.ar || 0) || mejor(a) - mejor(b) || b.f.localeCompare(a.f));
+    .sort((a, b) => mejor(a) - mejor(b) || (b.cba || 0) - (a.cba || 0) || (b.ar || 0) - (a.ar || 0) || b.f.localeCompare(a.f));
   const orden = r.temas.filter(t => t.i?.argentina && !t.nav).sort((a, b) => b.i.argentina - a.i.argentina);
   const suben = r.temas.filter(t => maxCambio(t) >= 10 && !t.cl && !t.nav).sort((a, b) => maxCambio(b) - maxCambio(a));
   const cla = r.temas.filter(t => t.cl?.e === 'volvio' || (t.cl?.e === 'sube' && maxCambio(t) >= 10)).sort((a, b) => (b.cl.e === 'volvio') - (a.cl.e === 'volvio') || maxCambio(b) - maxCambio(a));

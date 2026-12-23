@@ -21,14 +21,14 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 header{background:var(--pink);color:#fff;padding:22px 0 0}
 header h1{font-size:clamp(34px,7vw,52px)}
 .res{margin:6px 0 16px;font-size:17px;max-width:60ch}
-.zona{display:flex;gap:4px}
+.esc{margin:0 0 6px;font-weight:700}.zona{display:flex;gap:4px}
 .zona button{flex:1;max-width:220px;border:0;min-height:48px;padding:6px 10px;border-radius:10px 10px 0 0;background:#0003;color:#fff;font-weight:700}
 .zona button[aria-pressed=true]{background:var(--yel);color:#1b0a12}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:12px}.bots{display:flex;gap:8px;flex:none}@media(max-width:600px){.bots{gap:6px}.bots #cu,.bots #aj{padding-inline:11px}}#cu{color:#1b0a12;background:var(--yel);font-weight:700;border-radius:22px;padding:11px 16px;min-height:44px;text-decoration:none;white-space:nowrap}#aj{color:#fff;font-weight:700;border:1.5px solid #fff;border-radius:22px;padding:10px 16px;min-height:44px;text-decoration:none}#aj[aria-current]{background:#fff;color:#c4124f}
 .franja{height:8px;background:var(--yel)}
 </style>
 <header><div class="w"><div class="cab"><h1>Radar musical</h1><div class="bots"><a href="#cuenta" id="cu" hidden>Entrar</a><a href="#ajustes" id="aj">Ajustes</a></div></div><p class="res" id="res">Cargando los datos…</p>
-<div class="zona" id="zona" role="group" aria-label="Zona"><button data-z="global" id="z-g">Global</button><button data-z="argentina" id="z-a">Argentina</button><button data-z="cordoba" id="z-c">Córdoba</button></div></div><div class="franja"></div></header>
+<p class="esc">Lo que se escucha en</p><div class="zona" id="zona" role="group" aria-label="Zona"><button data-z="global" id="z-g">Global</button><button data-z="argentina" id="z-a">Argentina</button><button data-z="cordoba" id="z-c">Córdoba</button></div></div><div class="franja"></div></header>
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .w{display:flex}
@@ -50,7 +50,8 @@ nav a[aria-current]{color:var(--ink);border-color:var(--pink)}
 <main class="w">
 <div id="filtros"><div class="gen" id="gen" role="group" aria-label="Géneros"></div>
 <div class="ctl"><input type="search" id="q" placeholder="Buscar tema o artista" aria-label="Buscar tema o artista">
-<label id="l-ord">Ordenar <select id="ord"><option value="f">Más nuevas</option><option value="r">Más reproducidas hoy</option><option value="ac">Más reproducidas en total</option></select></label>
+<label id="l-ord">Ordenar <select id="ord"><option value="z">Más escuchadas acá</option><option value="f">Más nuevas</option><option value="r">Más reproducidas hoy</option><option value="ac">Más reproducidas en total</option></select></label>
+<label>Artistas <select id="or"><option value="">De todo el mundo</option><option value="ar">Argentinos</option><option value="cba">Cordobeses</option></select></label>
 <label>Escuchar en <select id="app"></select></label>
 <label><input type="checkbox" id="oc"> Ocultar escuchadas</label></div></div>
 <style>
@@ -96,7 +97,8 @@ const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[
 const guardar = (k, v) => { try { localStorage.setItem('radar-' + k, JSON.stringify(v)) } catch {} if (SINC.includes(k)) subir(k) };
 const SINC = ['pref', 'lista', 'listas', 'oidas'];
 const traer = (k, d) => { try { return JSON.parse(localStorage.getItem('radar-' + k)) ?? d } catch { return d } };
-const E = Object.assign({ z: 'argentina', gen: [], ord: 'f', app: 'sp', apps: null, tema: '', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true }, traer('pref', {}));
+const E = Object.assign({ z: 'argentina', gen: [], ord: 'z', app: 'sp', apps: null, tema: '', or: '', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true }, traer('pref', {}));
+if (!E.v2) { E.ord = 'z'; E.v2 = 1 } // la zona pasó a ordenar por lo que se escucha, no por origen
 let oidas = new Set(traer('oidas', []));
 let mia = traer('lista', []), guardadas = traer('listas', {});
 let D = null, DJ = [], n = 100, ancla = null, nuevos = [], filas = [], msj = '';
@@ -115,17 +117,22 @@ revisarApps();
 const busca = t => encodeURIComponent(t.t.replace(/\s*[([](feat|ft|con|with).*$/i, '') + ' ' + t.a.split(/,|&/)[0].trim());
 const enlace = (t, k) => t.u && k === 'sp' && t.u.startsWith('https://open.spotify.com/') ? t.u : t.yt && k === 'yt' ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(t.yt) : APPS[k][1](busca(t));
 const servicios = t => E.apps.length < 2 ? '' : `<div class="sv">${E.apps.map(k => `<a href="${esc(enlace(t, k))}" target="_blank" rel="noopener" aria-label="${esc(t.t)} en ${APPS[k][0]}">${APPS[k][0]}</a>`).join('')}</div>`;
-const enZona = t => $('q').value.trim() || E.z === 'global' || (E.z === 'cordoba' ? t.cba : t.ar);
+// La zona dice dónde se escucha; el origen del artista es un filtro aparte.
+const suenaAca = t => E.z === 'global' ? t.s.length > 0 : t.s.some(s => s.amb === 'argentina');
+const deOrigen = t => $('q').value.trim() || !E.or || (E.or === 'cba' ? t.cba : t.na);
+const LUGAR = () => ({ global: 'el mundo', argentina: 'Argentina', cordoba: 'Córdoba' })[E.z];
 const amb = () => E.z === 'global' ? 'global' : 'argentina';
 const pasaTexto = t => (!t.nav || $('q').value.trim()) && (!E.gen.length || E.gen.includes(t.g)) && !(E.oc && oidas.has(t.id)) && (!$('q').value.trim() || plano(t.t + ' ' + t.a).includes(plano($('q').value.trim())));
-const pasa = t => enZona(t) && pasaTexto(t);
+const pasa = t => deOrigen(t) && pasaTexto(t);
+// Córdoba no tiene ranking público: se estima con el argentino, dándole 50 % más de peso a los artistas cordobeses.
+const indice = t => (t.i?.[amb()] || 0) * (E.z === 'cordoba' && t.cba ? 1.5 : 1);
 // Hay temas medidos al doble o a la mitad: se llevan al pulso con el que se mezclan.
 const bpm = t => !t.b ? 0 : /RKT|Cumbia|Cachengue|Trap|Regga/.test(t.g) && t.b >= 140 ? Math.round(t.b / 2) : t.g === 'Cuarteto' && t.b < 100 ? t.b * 2 : t.b;
-const peso = t => t.s ? Math.max(t.i[amb()] || 0, ...t.s.map(s => 100 * (1 - Math.log(s.p) / Math.log(s.tot + 1)) / 3)) : 0;
+const peso = t => t.s ? Math.max(indice(t), ...t.s.map(s => 100 * (1 - Math.log(s.p) / Math.log(s.tot + 1)) / 3)) : 0;
 
 const conRep = t => { const l = t.s.filter(s => s.r); return E.z === 'global' ? l.find(s => s.amb === 'global') || l[0] : l.find(s => s.amb === 'argentina') };
 function repro(t) {
-  const l = E.z === 'global' ? t.s.filter(s => s.r).sort((a, b) => (b.amb === 'global') - (a.amb === 'global')) : [conRep(t)].filter(Boolean);
+  const l = E.z === 'global' ? t.s.filter(s => s.r).sort((a, b) => (b.amb === 'global') - (a.amb === 'global')) : [conRep(t) || t.s.find(s => s.r)].filter(Boolean);
   const x = l.map(s => `<b>${N(s.r)}</b> por día${s.ac ? ` · <b>${N(s.ac)}</b> en total` : ''} (${s.amb === 'global' ? 'mundo' : 'Argentina'})`);
   t.s.filter(s => s.v).forEach(s => x.push(`<b>${N(s.v)}</b> vistas en YouTube`));
   return x.length ? `<div class="rep">▶ ${x.join('<br>▶ ')}</div>` : '<div class="rep no">Sin dato de reproducciones</div>';
@@ -170,21 +177,22 @@ function novedades(T) {
   if (!k) return h + vacio('No hay lanzamientos con fecha para estos filtros. Probá con otro género o zona.');
   if (k !== hoy && i === per.length - 1) h += `<p class="nota">${{ dia: 'Hoy todavía no hay lanzamientos registrados', semana: 'Esta semana todavía no hay lanzamientos registrados', mes: 'Este mes todavía no hay lanzamientos', anio: 'Este año todavía no hay lanzamientos' }[p]} con estos filtros. Estos son los últimos.</p>`;
   h += `<div class="paso"><button data-ir="${per[i - 1] ?? ''}" ${i <= 0 ? 'disabled' : ''} aria-label="Anterior">‹</button><h2>${titPer(k, p)}</h2><button data-ir="${per[i + 1] ?? ''}" ${i >= per.length - 1 ? 'disabled' : ''} aria-label="Siguiente">›</button></div>`;
-  const sd = l.filter(t => !dia(t)).length;
-  return h + `<p class="nota">${plural(l.length, 'lanzamiento', 'lanzamientos')}${sd ? `; de ${N(sd)} se sabe el año, no el día, y van al final` : ''}.</p>` + cortar(l, filaF);
+  const sd = l.filter(t => !dia(t)).length, arriba = l.filter(t => suenaAca(t) && peso(t)).sort((a, b) => indice(b) - indice(a) || peso(b) - peso(a)).slice(0, 10), resto = l.filter(t => !arriba.includes(t));
+  return h + `<p class="nota">${plural(l.length, 'lanzamiento', 'lanzamientos')}${sd ? `; de ${N(sd)} se sabe el año, no el día, y van al final` : ''}.</p>` + (arriba.length ? `<h2>Ya suenan en ${LUGAR()}</h2><ol>${arriba.map(filaF).join('')}</ol>${resto.length ? '<h2>Los demás estrenos</h2>' : ''}` : '') + cortar(resto, filaF);
 }
 
 /* DJ */
 const TIPOS = ['Remix', 'Extended', 'Mashup', 'Enganchado', 'Otra versión'];
 function armar() {
   const deV = E.conV ? DJ.filter(t => t.b && t.y !== 'Enganchado' && (!E.gen.length || E.gen.includes(t.g) || (t.g === 'Cachengue' && E.gen.includes('RKT y turreo')))) : [];
-  const deT = D.temas.filter(t => t.b && t.tipo !== 'disco' && !t.nav && enZona(t) && (!E.gen.length || E.gen.includes(t.g)));
+  const deT = D.temas.filter(t => t.b && t.tipo !== 'disco' && !t.nav && deOrigen(t) && (!E.gen.length || E.gen.includes(t.g)));
   const total = +E.cant, usados = new Set(), porA = {}, sal = [];
   const mitad = l => { if (E.mom === 'toda' || l.length < 4) return l; const o = [...l].sort((a, b) => bpm(a) - bpm(b)), m = o.length >> 1; return E.mom === 'previa' ? o.slice(0, m) : o.slice(m) };
   const sumar = (l, max) => { for (const t of l) { if (sal.length >= max) return; const k = plano(t.t).split(/ - |\(/)[0].trim(), a = plano(t.a.split(/,|&/)[0]); if (usados.has(k) || (porA[a] || 0) >= 2) continue; usados.add(k); porA[a] = (porA[a] || 0) + 1; sal.push(t) } };
   const mez = (l, f) => l.map(t => [f(t) * (.6 + Math.random() * .8), t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-  sumar(mez(mitad(deT), t => peso(t) + 4), deV.length ? Math.ceil(total * .65) : total);
-  sumar(mez(mitad(deV), () => 1), total); sumar(mez(mitad(deT), t => peso(t) + 4), total);
+  const gana = t => peso(t) + 4 + (E.z === 'cordoba' && t.cba ? 12 : E.z === 'argentina' && t.na ? 4 : 0);
+  sumar(mez(mitad(deT), gana), deV.length ? Math.ceil(total * .65) : total);
+  sumar(mez(mitad(deV), () => 1), total); sumar(mez(mitad(deT), gana), total);
   return sal.sort((a, b) => bpm(a) - bpm(b)).map(item);
 }
 const item = t => ({ k: cl(t), t: t.t, a: t.a, b: bpm(t) || null, u: t.u, g: t.g });
@@ -302,7 +310,7 @@ async function conectar() {
         visto[k] = JSON.stringify(R[k]); if (k === 'pref') continue; // los filtros del otro dispositivo se toman recién al abrir
         aplicar(k, R[k]); guardar(k, local(k)); cambio = true;
       }
-      if (nube === 'no') sucio.forEach(k => subir(k)); fin('si'); if (cambio) { $('oc').checked = E.oc; $('ord').value = E.ord; pintar() }
+      if (nube === 'no') sucio.forEach(k => subir(k)); fin('si'); if (cambio) { $('oc').checked = E.oc; $('ord').value = E.ord; $('or').value = E.or; pintar() }
     }, e => {
       if (!hayCuenta) { listo = false; return fin('no') }
       clearTimeout(t); fin('no'); // sin red: se reintenta solo
@@ -331,9 +339,12 @@ function pintar() {
     const anios = Array.from({ length: 30 }, (_, i) => String(+D.dia.slice(0, 4) - i));
     const cal = `<details class="cal" id="cal" ${calAbierto ? 'open' : ''}><summary>Calendario: ${!E.an ? 'elegí un año' : E.an === 'antes' ? 'antes de ' + CORTE : (E.me ? MES[E.me - 1] + ' de ' : '') + E.an}</summary><h3>Año</h3><div class="gri">${bot('data-an="" class="anc"', !E.an, 'Todos los años', B.filter(t => t.f).length)}${anios.map(y => bot(`data-an="${y}"`, E.an === y, y, cy[y])).join('')}${bot('data-an="antes" class="anc"', E.an === 'antes', 'Antes de ' + CORTE, cy.antes)}</div>
     ${E.an && E.an !== 'antes' && !Object.keys(cm).length ? `<p class="nota">De ${E.an} se sabe el año, pero todavía no el mes.</p>` : E.an && E.an !== 'antes' ? `<h3>Mes de ${E.an}</h3><div class="gri m">${bot('data-me="" class="anc"', !E.me, 'Año completo', enA.length)}${MES.map((x, i) => { const k = String(i + 1).padStart(2, '0'); return bot(`data-me="${k}"`, E.me === k, x.slice(0, 3), cm[k]) }).join('')}</div>` : ''}</details>`;
-    const cual = (E.gen.length ? E.gen.join(', ') + ' · ' : '') + (!E.an ? ($('q').value.trim() ? 'búsqueda en todas las zonas' : 'todos los años') : E.an === 'antes' ? 'antes de ' + CORTE : (E.me ? MES[E.me - 1] + ' de ' : '') + E.an);
+    const cual = (E.gen.length ? E.gen.join(', ') + ' · ' : '') + (!E.an ? ($('q').value.trim() ? 'búsqueda en todo el catálogo' : 'todos los años') : E.an === 'antes' ? 'antes de ' + CORTE : (E.me ? MES[E.me - 1] + ' de ' : '') + E.an);
     const falta = E.me && E.an !== 'antes' ? enA.filter(t => !dia(t)).length : 0;
-    if (E.ord === 'f') {
+    if (E.ord === 'z') {
+      const k = new Map(P.map(t => [t, suenaAca(t) ? peso(t) : 0])), l = [...P].sort((a, b) => k.get(b) - k.get(a) || (b.f || '').localeCompare(a.f || '')), c = l.filter(k.get.bind(k)).length;
+      h = `<h2>Más escuchadas en ${LUGAR()}: ${esc(cual)}</h2><p class="nota">${c ? `${plural(c, 'suena', 'suenan')} ahora en los rankings${E.z === 'cordoba' ? ' (estimado con los de Argentina)' : ''}. Después siguen las demás, de la más nueva a la más vieja.` : 'Ninguna está hoy en los rankings: van de la más nueva a la más vieja.'}</p>` + (l.length ? cortar(l, filaF) : vacio('No hay canciones para estos filtros.'));
+    } else if (E.ord === 'f') {
       const l = P.filter(t => t.f).sort((a, b) => b.f.localeCompare(a.f) || peso(b) - peso(a)), s = P.filter(t => !t.f).sort((a, b) => peso(b) - peso(a));
       h = `<h2>${esc(cual[0].toUpperCase() + cual.slice(1))}: ${plural(l.length, 'canción o disco', 'canciones y discos')}</h2><p class="nota">Del más nuevo al más viejo. “Aprox.” es un año cargado a mano, sin verificar.${falta ? ` Hay ${N(falta)} más de ${E.an} sin mes confirmado: están en “Año completo”.` : ''}</p>` + (l.length ? cortar(l, filaF) : vacio('No hay canciones con fecha para estos filtros. Probá con el año completo o con más géneros.'));
       if (s.length && l.length <= n) h += `<h2>${N(s.length)} sin fecha exacta</h2><p class="nota">Suenan ahora, pero ninguna fuente informó todavía cuándo salieron.</p><ol>${s.map(filaF).join('')}</ol>`;
@@ -344,13 +355,13 @@ function pintar() {
     }
     h = cal + h;
   } else if (v === 'ranking') {
-    const l = T.filter(t => t.i[amb()]).sort((a, b) => b.i[amb()] - a.i[amb()]);
-    h = `<h2>${E.z === 'cordoba' ? 'Artistas cordobeses que más suenan en el país' : E.z === 'global' ? 'Lo que más suena en el mundo' : 'Lo que más suena en Argentina'}</h2><p class="nota">${E.z === 'cordoba' ? 'No existe un ranking público de la provincia. Este orden usa la posición nacional de cada tema.' : 'Orden propio: promedia la posición de cada tema en las plataformas disponibles para la zona.'}</p>`
+    const l = T.filter(indice).sort((a, b) => indice(b) - indice(a));
+    h = `<h2>${E.z === 'cordoba' ? 'Lo que más suena en Córdoba (estimado)' : E.z === 'global' ? 'Lo que más suena en el mundo' : 'Lo que más suena en Argentina'}</h2><p class="nota">${E.z === 'cordoba' ? 'No encontramos un ranking público de Córdoba. Es una estimación: toma lo que suena en Argentina, de artistas de cualquier país, y les da 50 % más de peso a los cordobeses.' : 'Orden propio: promedia la posición de cada tema en las plataformas disponibles para la zona.'}</p>`
       + (l.length ? cortar(l, (t, i) => fila(t, `<div class="num">${i + 1}</div>`, dia(t) && dias(t.f) <= 30 ? '<mark>Estreno</mark> ' : '')) : vacio('Nada suena con estos filtros. Probá con otro género o zona.'));
   } else if (v === 'vuelven') {
     const O = { volvio: 0, sube: 1, buscada: 2, suena: 3 }, M = { volvio: 'Volvió', sube: 'Está subiendo', buscada: 'La están buscando', suena: 'Sigue sonando' };
     const mejor = t => Math.max(0, ...t.s.map(s => s.c || 0));
-    const l = T.filter(t => t.cl).sort((a, b) => O[a.cl.e] - O[b.cl.e] || mejor(b) - mejor(a) || Math.min(...a.s.map(s => s.p)) - Math.min(...b.s.map(s => s.p)));
+    const l = T.filter(t => t.cl && suenaAca(t)).sort((a, b) => O[a.cl.e] - O[b.cl.e] || mejor(b) - mejor(a) || Math.min(...a.s.map(s => s.p)) - Math.min(...b.s.map(s => s.p)));
     h = `<h2>Canciones de 10 años o más que suenan hoy</h2><p class="nota">${D.diasHistorial >= 63 ? '“Volvió” compara la última semana con las 8 anteriores.' : `Por ahora marca lo que subió de un día al otro o lo que la gente busca en Shazam. Para confirmar que un tema volvió hacen falta 63 días guardados; van ${D.diasHistorial}.`}</p>`
       + (l.length ? cortar(l, t => fila(t, izqFecha(t), `<mark>${M[t.cl.e]}</mark> ${t.cl.m ? esc(t.cl.m) + ' · ' : ''}`, false)) : vacio('Ningún clásico con estos filtros.'));
   } else if (v === 'dj') h = dj();
@@ -368,7 +379,7 @@ const cambiaLista = m => { msj = m || ''; guardar('lista', mia); guardar('listas
 $('zona').onclick = e => { const b = e.target.closest('button'); if (b) { E.z = b.dataset.z; ancla = null; cambia() } };
 $('gen').onclick = e => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.g; E.gen = !g ? [] : E.gen.includes(g) ? E.gen.filter(x => x !== g) : [...E.gen, g]; ancla = null; cambia() };
 $('app').onchange = () => { const v = $('app').value; if (v !== 'varias') E.apps = v === 'todos' ? [...COD] : [v]; cambia() };
-for (const i of ['ord']) { $(i).value = E[i]; $(i).onchange = () => { E[i] = $(i).value; cambia() } }
+for (const i of ['ord', 'or']) { $(i).value = E[i]; $(i).onchange = () => { E[i] = $(i).value; cambia() } }
 for (const i of ['oc']) { $(i).checked = E[i]; $(i).onchange = () => { E[i] = $(i).checked; cambia() } }
 $('q').oninput = () => { n = 100; pintar() };
 $('lista').onchange = e => { const i = e.target.id, sv = e.target.dataset.sv;

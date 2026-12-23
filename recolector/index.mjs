@@ -20,10 +20,12 @@ try {
 
 const lanzamientos = [], senales = [], fuentes = [];
 const NOMBRES = { itunes: 'iTunes (estrenos por artista)', deezer: 'Deezer (estrenos por género)', listenbrainz: 'ListenBrainz (estrenos del mundo)', apple: 'Apple Music (qué suena)', kworb: 'Spotify (reproducciones, vía kworb)', youtube: 'YouTube (vistas)' };
-for (const [id, activa] of Object.entries(config.fuentes)) {
+for (const [id, activa] of Object.entries(config.fuentes).sort(([a], [b]) => (a === 'itunes') - (b === 'itunes'))) { // iTunes al final: sigue también a quienes aparecieron en los rankings
   if (!activa || (id === 'youtube' && !process.env.YOUTUBE_API_KEY)) continue; // YouTube es opcional
   try {
-    const r = await F[id]({ config, artistas, cache, desde, dia });
+    const extra = id === 'itunes' ? F.sumarDeRankings({ senales, artistas, cache }) : [];
+    if (extra.length) console.log(`Se siguen ${extra.length} artistas más por estar en los rankings`);
+    const r = await F[id]({ config, artistas: [...artistas, ...extra], cache, desde, dia });
     lanzamientos.push(...r.lanzamientos); senales.push(...r.senales);
     const filas = r.lanzamientos.length + r.senales.length;
     fuentes.push({ n: NOMBRES[id], ok: filas > 0, filas, dia: r.senales[0]?.dia ?? dia });
