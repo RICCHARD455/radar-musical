@@ -12,7 +12,7 @@ const cache = await leer('datos/cache.json', {}), fechas = await leer('datos/fec
 const dia = hoyAR(), desde = hoyAR(new Date(Date.now() - config.aniosDeLanzamientos * 365.25 * 864e5));
 
 // Versiones para DJ: se suman a las ya guardadas.
-if (config.fuentes.deezer) try {
+try {
   const antes = await leer('docs/data/dj.json', []), djs = await F.versionesDJ({ config, antes });
   await writeFile(new URL('docs/data/dj.json', raiz), '[\n' + djs.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
   console.log(`OK    Versiones para DJ: ${djs.length - antes.length} nuevas`);
