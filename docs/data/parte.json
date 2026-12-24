@@ -1,13 +1,21 @@
 {
- "dia": "2026-12-23",
+ "dia": "2026-12-24",
  "destacados": [
-  "170 estrenos nuevos: Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala), Quiero estar contigo (Trulala), Sabes (Trulala) y más.",
+  "220 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala), Quiero estar contigo (Trulala) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
-  "Los que más subieron: Tal Vez Un Ignorante Fui (feat. ROA) (Anuel AA) +73, M U S A E L E V Á (Omar Courtz) +69, LUNA (Feid) +63.",
-  "Clásicos que suben: Astros (Ciro y los Persas), Tan Lejos (feat. Juan Casanova) (No Te Va Gustar), Un Osito de Peluche de Taiwán (Los Auténticos Decadentes)."
+  "Los que más subieron: Otra Noche en Miami (Bad Bunny) +53, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, Otra Como Tu (Los del Fuego) +33.",
+  "Clásicos que suben: Irresponsables (Babasonicos), Bicho de Ciudad (Los Piojos), More (Zion)."
  ],
  "fallas": [],
  "estrenos": [
+  {
+   "t": "Solo Yo Sentí Amor / Mi Marciana (En Vivo)",
+   "a": "Los Herrera & Dale Q' Va",
+   "g": "Cuarteto",
+   "f": "2026-12-24",
+   "ar": 1,
+   "cba": 1
+  },
   {
    "t": "Detenedla ya / Con la música en la sangre",
    "a": "Trulala",
@@ -97,9 +105,37 @@
    "cba": 1
   },
   {
+   "t": "Los Daños No Llegan Solos",
+   "a": "Salta La Banca",
+   "g": "Rock nacional",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
+   "t": "Carnaval Decadente",
+   "a": "Los Auténticos Decadentes",
+   "g": "Rock nacional",
+   "f": "2026-12-23",
+   "ar": 1
+  },
+  {
+   "t": "El Circo de Maximo",
+   "a": "salas flaco",
+   "g": "Trap y rap",
+   "f": "2026-12-23",
+   "ar": 1
+  },
+  {
    "t": "Sinónimo de tango (Remasterizado 2026)",
    "a": "Roberto Goyeneche",
    "g": "Tango",
+   "f": "2026-12-23",
+   "ar": 1
+  },
+  {
+   "t": "Su Fiel Admirador (Remix)",
+   "a": "Bauti Mascia, Agapornis & Meri Deal",
+   "g": "Cumbia",
    "f": "2026-12-23",
    "ar": 1
   },
@@ -263,41 +299,6 @@
    "g": "Rock nacional",
    "f": "2026-12-17",
    "ar": 1
-  },
-  {
-   "t": "Hasta Que Te Conocí (En Vivo en Chascomús)",
-   "a": "Los Charros",
-   "g": "Cumbia",
-   "f": "2026-12-17",
-   "ar": 1
-  },
-  {
-   "t": "Loquero Viejo (En Vivo)",
-   "a": "El Kuelgue",
-   "g": "Rock nacional",
-   "f": "2026-12-17",
-   "ar": 1
-  },
-  {
-   "t": "Vos y la mancha (En Vivo)",
-   "a": "El Kuelgue",
-   "g": "Rock nacional",
-   "f": "2026-12-17",
-   "ar": 1
-  },
-  {
-   "t": "Vino Tinto (Sesión en vivo)",
-   "a": "Sele Vera Y Los Pampas & Sergio Torres",
-   "g": "Cumbia",
-   "f": "2026-12-16",
-   "ar": 1
-  },
-  {
-   "t": "Homenaje A Horacio Guarany",
-   "a": "Juan Bautista \"El Trovador\", Horacio Guarany & Folklore Latinoamericano",
-   "g": "Folklore",
-   "f": "2026-12-15",
-   "ar": 1
   }
  ],
  "top": [
@@ -314,8 +315,7 @@
    "a": "Anuel AA, De La Rose",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1,
-   "sube": 1
+   "ar": 1
   },
   {
    "t": "Neblina (feat. Ovy On the Drums)",
@@ -336,6 +336,13 @@
    "a": "Anuel AA, Blessd, Wisin",
    "g": "Trap y rap",
    "f": "2026-11-26",
+   "ar": 1
+  },
+  {
+   "t": "Amanece",
+   "a": "Anuel AA & Haze",
+   "g": "Trap y rap",
+   "f": "2018-12-14",
    "ar": 1,
    "sube": 1
   },
@@ -348,151 +355,183 @@
    "sube": 3
   },
   {
-   "t": "Amanece",
-   "a": "Anuel AA & Haze",
-   "g": "Trap y rap",
-   "f": "2018-12-14",
-   "ar": 1
-  },
-  {
    "t": "KOKO",
    "a": "Omar Courtz",
    "g": "Reggaetón y urbano",
    "f": "2026-02-19",
    "ar": 1,
-   "sube": 3
+   "sube": 1
   },
   {
    "t": "Los Diablos",
    "a": "Anuel AA, Cosculluela & Chris Jedi",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1,
-   "sube": 5
+   "ar": 1
   },
   {
    "t": "Se Toco El T#tito Con Mi Gl*ck",
    "a": "Anuel AA",
    "g": "Trap y rap",
    "f": "2026-11-20",
-   "ar": 1,
-   "sube": 6
+   "ar": 1
   }
  ],
  "suben": [
   {
-   "t": "Tal Vez Un Ignorante Fui (feat. ROA)",
-   "a": "Anuel AA, ROA",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
-   "ar": 1,
-   "sube": 73
-  },
-  {
-   "t": "M U S A E L E V Á",
-   "a": "Omar Courtz",
-   "g": "Reggaetón y urbano",
-   "f": "2024-09-20",
-   "ar": 1,
-   "sube": 69
-  },
-  {
-   "t": "LUNA",
-   "a": "Feid & ATL Jacob",
-   "g": "Reggaetón y urbano",
-   "f": "2023-12-01",
-   "ar": 1,
-   "sube": 63
-  },
-  {
-   "t": "TÚ SIN YO",
-   "a": "Maria Becerra, Big One",
-   "g": "Pop",
-   "f": "2026-11-05",
-   "ar": 1,
-   "sube": 60
-  },
-  {
-   "t": "WHAT U NEED? (SexPlaylist 2)",
-   "a": "Omar Courtz & Myke Towers",
-   "g": "Reggaetón y urbano",
-   "f": "2026-02-19",
-   "ar": 1,
-   "sube": 56
-  },
-  {
-   "t": "KLOuFRENS",
+   "t": "Otra Noche en Miami",
    "a": "Bad Bunny",
    "g": "Reggaetón y urbano",
-   "f": "2025-01-05",
+   "f": "2018-12-24",
    "ar": 1,
-   "sube": 52
+   "sube": 53
   },
   {
-   "t": "Bichote",
+   "t": "Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo)",
+   "a": "Ke personajes",
+   "g": "Cumbia",
+   "f": null,
+   "ar": 1,
+   "sube": 45
+  },
+  {
+   "t": "Otra Como Tu",
+   "a": "Los del Fuego",
+   "g": "Cumbia",
+   "f": "2019-08-09",
+   "ar": 1,
+   "sube": 33
+  },
+  {
+   "t": "Para La Gilada (Remix)",
+   "a": "Meta Guacha, Callejero Fino & BM",
+   "g": "Cumbia",
+   "f": "2026-06-03",
+   "ar": 1,
+   "sube": 31
+  },
+  {
+   "t": "Si No Es Muy Tarde - Versión Cumbia",
+   "a": "Luciano Pereyra, Ezequiel Y La Clave, Un Poco de Ruido & Pinky SD",
+   "g": "Cumbia",
+   "f": "2025-04-04",
+   "ar": 1,
+   "sube": 27
+  },
+  {
+   "t": "NUBES",
+   "a": "De La Rose & Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2025-03-27",
+   "ar": 1,
+   "sube": 27
+  },
+  {
+   "t": "Superestrella (En Vivo)",
+   "a": "DesaKTa2",
+   "g": "Cuarteto",
+   "f": "2026-05-05",
+   "ar": 1,
+   "cba": 1,
+   "sube": 24
+  },
+  {
+   "t": "Orion",
+   "a": "Boza & ELENA ROSE",
+   "g": "Reggaetón y urbano",
+   "f": "2024-05-16",
+   "ar": 1,
+   "sube": 24
+  },
+  {
+   "t": "Vuelve",
    "a": "Anuel AA",
    "g": "Trap y rap",
-   "f": "2026-11-26",
+   "f": "2026-10-09",
    "ar": 1,
-   "sube": 51
+   "sube": 23
   },
   {
-   "t": "SI ESTÁS CON ALGUIEN",
-   "a": "Omar Courtz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-02-19",
-   "ar": 1,
-   "sube": 51
-  },
-  {
-   "t": "Imitadora",
-   "a": "Romeo Santos",
+   "t": "Dardos",
+   "a": "Romeo Santos & Prince Royce",
    "g": "Pop",
-   "f": "2017-07-14",
+   "f": "2025-11-27",
    "ar": 1,
-   "sube": 49
-  },
-  {
-   "t": "GANAR",
-   "a": "BOM, Miranda! & Lali",
-   "g": "Pop",
-   "f": "2026-11-03",
-   "ar": 1,
-   "sube": 47
+   "sube": 23
   }
  ],
  "clasicos": [
   {
-   "t": "Astros",
+   "t": "Irresponsables",
+   "a": "Babasonicos",
+   "g": "Rock nacional",
+   "f": "2003-10-19",
+   "ar": 1,
+   "sube": 36
+  },
+  {
+   "t": "Bicho de Ciudad",
+   "a": "Los Piojos",
+   "g": "Rock nacional",
+   "f": "2007-07-31",
+   "ar": 1,
+   "sube": 35
+  },
+  {
+   "t": "More",
+   "a": "Zion, Jory Boy, Ken-Y",
+   "g": "Reggaetón y urbano",
+   "f": "2012-08-20",
+   "ar": 1,
+   "sube": 26
+  },
+  {
+   "t": "Me Gusta",
    "a": "Ciro y los Persas",
    "g": "Rock nacional",
    "f": "2012-11-19",
    "ar": 1,
-   "sube": 72
+   "sube": 24
   },
   {
-   "t": "Tan Lejos (feat. Juan Casanova)",
-   "a": "No Te Va Gustar, Juan Casanova",
-   "g": "Rock nacional",
-   "f": "2008",
+   "t": "Sola (Remix) [feat. Daddy Yankee, Wisin, Farruko & Zion & Lennox]",
+   "a": "Anuel AA, Daddy Yankee, Zion & Lennox, Farruko, Wisin",
+   "g": "Trap y rap",
+   "f": "2016-12-02",
    "ar": 1,
-   "sube": 69
+   "sube": 23
   },
   {
-   "t": "Un Osito de Peluche de Taiwán",
-   "a": "Los Auténticos Decadentes",
+   "t": "Todo un Palo",
+   "a": "Patricio Rey y sus Redonditos de Ricota",
    "g": "Rock nacional",
-   "f": "2003",
+   "f": "1988-05-09",
    "ar": 1,
-   "sube": 61
+   "sube": 23
   },
   {
-   "t": "Será",
-   "a": "Las Pelotas",
+   "t": "A las Nueve",
+   "a": "No Te Va Gustar",
    "g": "Rock nacional",
    "f": "2001",
    "ar": 1,
-   "sube": 61
+   "sube": 18
+  },
+  {
+   "t": "Fanatica Sensual",
+   "a": "Plan B",
+   "g": "Reggaetón y urbano",
+   "f": "2014-08-25",
+   "ar": 1,
+   "sube": 15
+  },
+  {
+   "t": "La Bestia Pop",
+   "a": "Patricio Rey y sus Redonditos de Ricota",
+   "g": "Rock nacional",
+   "f": "1985-04-22",
+   "ar": 1,
+   "sube": 14
   },
   {
    "t": "Había una Vez...",
@@ -500,47 +539,7 @@
    "g": "Rock nacional",
    "f": "2013",
    "ar": 1,
-   "sube": 59
-  },
-  {
-   "t": "Esa Estrella Era Mi Lujo",
-   "a": "Patricio Rey y sus Redonditos de Ricota",
-   "g": "Rock nacional",
-   "f": "1989-07-04",
-   "ar": 1,
-   "sube": 57
-  },
-  {
-   "t": "Antes y Después",
-   "a": "Ciro y los Persas",
-   "g": "Rock nacional",
-   "f": "2009",
-   "ar": 1,
-   "sube": 51
-  },
-  {
-   "t": "9 de Julio",
-   "a": "Callejeros",
-   "g": "Rock nacional",
-   "f": "2006-03-21",
-   "ar": 1,
-   "sube": 48
-  },
-  {
-   "t": "Campanas en la Noche",
-   "a": "Los Tipitos & No Te Va Gustar",
-   "g": "Rock nacional",
-   "f": "2001",
-   "ar": 1,
-   "sube": 48
-  },
-  {
-   "t": "Mujer Amante",
-   "a": "Rata Blanca",
-   "g": "Rock nacional",
-   "f": "1986",
-   "ar": 1,
-   "sube": 47
+   "sube": 13
   }
  ]
 }
