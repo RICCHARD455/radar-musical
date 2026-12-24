@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-24",
  "destacados": [
-  "220 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala), Quiero estar contigo (Trulala) y más.",
+  "253 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), No Podrás (Arena Buenos Aires 2026) (La K'onga), Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
   "Los que más subieron: Otra Noche en Miami (Bad Bunny) +53, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, Otra Como Tu (Los del Fuego) +33.",
   "Clásicos que suben: Irresponsables (Babasonicos), Bicho de Ciudad (Los Piojos), More (Zion)."
@@ -13,6 +13,14 @@
    "a": "Los Herrera & Dale Q' Va",
    "g": "Cuarteto",
    "f": "2026-12-24",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "No Podrás (Arena Buenos Aires 2026)",
+   "a": "La K'onga & Valentino Merlo",
+   "g": "Cuarteto",
+   "f": "2026-12-23",
    "ar": 1,
    "cba": 1
   },
@@ -103,6 +111,20 @@
    "f": "2026-12-10",
    "ar": 1,
    "cba": 1
+  },
+  {
+   "t": "After Pary",
+   "a": "El Sobrino",
+   "g": "RKT y turreo",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
+   "t": "Cuéntale (En Vivo en Chascomús)",
+   "a": "Los Charros",
+   "g": "Cumbia",
+   "f": "2026-12-24",
+   "ar": 1
   },
   {
    "t": "Los Daños No Llegan Solos",
@@ -278,27 +300,6 @@
    "g": "Rock nacional",
    "f": "2026-12-17",
    "ar": 1
-  },
-  {
-   "t": "Barry Lindo (En Vivo)",
-   "a": "El Kuelgue",
-   "g": "Rock nacional",
-   "f": "2026-12-17",
-   "ar": 1
-  },
-  {
-   "t": "Bossa & People (En Vivo)",
-   "a": "El Kuelgue",
-   "g": "Rock nacional",
-   "f": "2026-12-17",
-   "ar": 1
-  },
-  {
-   "t": "Buena tela (En Vivo)",
-   "a": "El Kuelgue",
-   "g": "Rock nacional",
-   "f": "2026-12-17",
-   "ar": 1
   }
  ],
  "top": [
@@ -325,6 +326,14 @@
    "ar": 1
   },
   {
+   "t": "BbY WOW",
+   "a": "KAROL G, Judeline & rusowsky",
+   "g": "Reggaetón y urbano",
+   "f": "2026-08-05",
+   "ar": 1,
+   "sube": 3
+  },
+  {
    "t": "Las mas bonitas son p#tas",
    "a": "Anuel AA",
    "g": "Trap y rap",
@@ -345,14 +354,6 @@
    "f": "2018-12-14",
    "ar": 1,
    "sube": 1
-  },
-  {
-   "t": "BbY WOW",
-   "a": "KAROL G, Judeline & rusowsky",
-   "g": "Reggaetón y urbano",
-   "f": "2026-08-05",
-   "ar": 1,
-   "sube": 3
   },
   {
    "t": "KOKO",
