@@ -1,8 +1,8 @@
 {
  "dia": "2026-12-25",
  "destacados": [
-  "180 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), No Podrás (Arena Buenos Aires 2026) (La K'onga), HOMELESS (STILLZ), La expresión máxima del tango (Remasterizado 2026) (Roberto Goyeneche) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), BbY WOW (KAROL G).",
+  "217 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), No Podrás (Arena Buenos Aires 2026) (La K'onga), HOMELESS (STILLZ), La expresión máxima del tango (Remasterizado 2026) (Roberto Goyeneche) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: Otra Noche en Miami (Bad Bunny) +53, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, Otra Como Tu (Los del Fuego) +33.",
   "Clásicos que suben: Irresponsables (Babasonicos), Bicho de Ciudad (Los Piojos), More (Zion)."
  ],
@@ -129,6 +129,12 @@
    "f": "2026-12-25"
   },
   {
+   "t": "Badmasshi",
+   "a": "Hommie Dilliwala & Yo Yo Honey Singh",
+   "g": "Trap y rap",
+   "f": "2026-12-25"
+  },
+  {
    "t": "El Padrino",
    "a": "Myke Towers",
    "g": "Reggaetón y urbano",
@@ -148,7 +154,7 @@
   },
   {
    "t": "POBRES DIABLOS",
-   "a": "Sharapova, Anmi & Came Beats",
+   "a": "SHARAPOVA, ANMI & Came Beats",
    "g": "Reggaetón y urbano",
    "f": "2026-12-25"
   },
@@ -165,10 +171,22 @@
    "f": "2026-12-25"
   },
   {
+   "t": "Theeraadhey (From \"Gladiators\")",
+   "a": "G. V. Prakash Kumar, Anirudh Ravichander & Madhan Karky",
+   "g": "Otros",
+   "f": "2026-12-25"
+  },
+  {
    "t": "Tudo Vai Dar Certo",
    "a": "Alok & Natiruts",
    "g": "Electrónica",
    "f": "2026-12-25"
+  },
+  {
+   "t": "Asot 1309 - A State of Trance Episode 1309 (DJ Mix) [Top 50 of 2026]",
+   "a": "Armin van Buuren",
+   "g": "Trance",
+   "f": "2026-12-24"
   },
   {
    "t": "Baahon Ke Darmiyan (From \"Khamoshi - The Musical\" / Progressive House)",
@@ -207,6 +225,12 @@
    "f": "2026-12-24"
   },
   {
+   "t": "Hold on Tight (Zac Power Soundtrack)",
+   "a": "Tones And I",
+   "g": "Pop",
+   "f": "2026-12-24"
+  },
+  {
    "t": "Kehna Hi Kya (From \"Bombay\" / Remix)",
    "a": "Chitra, A. R. Rahman, Mehboob & Sachin Gupta",
    "g": "Árabe, India y Turquía",
@@ -216,6 +240,18 @@
    "t": "Me Patina El Coco",
    "a": "Cheluis & Luis R Conriquez",
    "g": "Regional mexicano",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Medley Passar de Foguetão",
+   "a": "Mc Don Juan & Perera DJ",
+   "g": "Brasileña",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "mi favorita cosa (ISA) [feat. Carlos Vives]",
+   "a": "Yera, Maisak & Komadre Bullerengue",
+   "g": "Latina",
    "f": "2026-12-24"
   },
   {
@@ -229,42 +265,6 @@
    "a": "Shreya Ghoshal, Ismail Darbar, Nusrat Badr & Sachin Gupta",
    "g": "Árabe, India y Turquía",
    "f": "2026-12-24"
-  },
-  {
-   "t": "Sinceramente, No",
-   "a": "Grupo Firme",
-   "g": "Regional mexicano",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "The Sun Will Never Settle (Piano Version)",
-   "a": "Kingfishr",
-   "g": "Indie y alternativo",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Velicha Poove (Rendition)",
-   "a": "Sanah Moidutty, Anirudh Ravichander & Vaalee",
-   "g": "Pop",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Cuckoo (From \"Inji Vellam\")",
-   "a": "A. R. Rahman & Isai",
-   "g": "Otros",
-   "f": "2026-12-23"
-  },
-  {
-   "t": "Donos da Noite Paulista (feat. Mc IG, Mc Lele JP, DJ Vilão Original & TrapLaudo)",
-   "a": "Mc Paiva ZS, Gabb MC & Mc Tato",
-   "g": "Funk brasileño",
-   "f": "2026-12-23"
-  },
-  {
-   "t": "El Pajarillo (En Vivo)",
-   "a": "Calle 24",
-   "g": "Latina",
-   "f": "2026-12-23"
   }
  ],
  "top": [
@@ -275,6 +275,13 @@
    "f": "2026-10-09",
    "ar": 1,
    "sube": 23
+  },
+  {
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1
   },
   {
    "t": "Sexo Nama (feat. De La Rose)",
@@ -290,13 +297,6 @@
    "f": "2026-08-05",
    "ar": 1,
    "sube": 3
-  },
-  {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
-   "ar": 1
   },
   {
    "t": "Las mas bonitas son p#tas",
@@ -336,11 +336,12 @@
    "ar": 1
   },
   {
-   "t": "EN ITALIA",
-   "a": "BOM, Miranda! & Lali",
-   "g": "Pop",
-   "f": "2026-11-03",
-   "ar": 1
+   "t": "De Lejitos - Remix",
+   "a": "Jay Wheeler & Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-05-28",
+   "ar": 1,
+   "sube": 1
   }
  ],
  "suben": [
