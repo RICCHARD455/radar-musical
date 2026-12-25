@@ -1,8 +1,8 @@
 {
- "dia": "2026-12-24",
+ "dia": "2026-12-25",
  "destacados": [
-  "253 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), No Podrás (Arena Buenos Aires 2026) (La K'onga), Detenedla ya / Con la música en la sangre (Trulala), En aquel rincón (Trulala) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
+  "180 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), No Podrás (Arena Buenos Aires 2026) (La K'onga), HOMELESS (STILLZ), La expresión máxima del tango (Remasterizado 2026) (Roberto Goyeneche) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), BbY WOW (KAROL G).",
   "Los que más subieron: Otra Noche en Miami (Bad Bunny) +53, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, Otra Como Tu (Los del Fuego) +33.",
   "Clásicos que suben: Irresponsables (Babasonicos), Bicho de Ciudad (Los Piojos), More (Zion)."
  ],
@@ -25,97 +25,37 @@
    "cba": 1
   },
   {
-   "t": "Detenedla ya / Con la música en la sangre",
-   "a": "Trulala",
-   "g": "Cuarteto",
-   "f": "2026-12-11",
-   "ar": 1,
-   "cba": 1
+   "t": "HOMELESS",
+   "a": "STILLZ",
+   "g": "Latina",
+   "f": "2026-12-25",
+   "ar": 1
   },
   {
-   "t": "En aquel rincón",
-   "a": "Trulala",
-   "g": "Cuarteto",
-   "f": "2026-12-11",
-   "ar": 1,
-   "cba": 1
+   "t": "La expresión máxima del tango (Remasterizado 2026)",
+   "a": "Roberto Goyeneche",
+   "g": "Tango",
+   "f": "2026-12-25",
+   "ar": 1
   },
   {
-   "t": "Quiero estar contigo",
-   "a": "Trulala",
-   "g": "Cuarteto",
-   "f": "2026-12-11",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Sabes",
-   "a": "Trulala",
-   "g": "Cuarteto",
-   "f": "2026-12-11",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Sacala a bailar",
-   "a": "Trulala",
-   "g": "Cuarteto",
-   "f": "2026-12-11",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Solo por maldad",
-   "a": "Trulala",
-   "g": "Cuarteto",
-   "f": "2026-12-11",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Y ahora te vas",
-   "a": "Trulala",
-   "g": "Cuarteto",
-   "f": "2026-12-11",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Cuarteteros de Corazón",
-   "a": "Los Caligaris",
-   "g": "Rock nacional",
-   "f": "2026-12-10",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Hielo / E.E.A. (Cuarteto)",
-   "a": "Los Caligaris",
-   "g": "Rock nacional",
-   "f": "2026-12-10",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Hoy Tengo Ganas De Ti",
-   "a": "Jean Carlos & Meli Gimenez",
-   "g": "Cuarteto",
-   "f": "2026-12-10",
-   "ar": 1,
-   "cba": 1
-  },
-  {
-   "t": "Trilogía: Mi Gran Amor / Chiquilina / Te He Prometido",
-   "a": "Los de Alberdi & Jean Carlos",
-   "g": "Cuarteto",
-   "f": "2026-12-10",
-   "ar": 1,
-   "cba": 1
+   "t": "PERREO NAVIDEÑO",
+   "a": "Lezcano Alan",
+   "g": "Cumbia",
+   "f": "2026-12-25",
+   "ar": 1
   },
   {
    "t": "After Pary",
    "a": "El Sobrino",
    "g": "RKT y turreo",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
+   "t": "Ángel",
+   "a": "Coty Hernández",
+   "g": "Cumbia",
    "f": "2026-12-24",
    "ar": 1
   },
@@ -134,6 +74,27 @@
    "ar": 1
   },
   {
+   "t": "Nada Que Perder",
+   "a": "Tiago PZK, Little Boogie & Stereo",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
+   "t": "Porque te Amo / Tu Con El",
+   "a": "La Repandilla & Marcos Castelló Kaniche",
+   "g": "Cumbia",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
+   "t": "Sesión Sedienta 2",
+   "a": "Sergio Torres",
+   "g": "Cumbia",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
    "t": "Carnaval Decadente",
    "a": "Los Auténticos Decadentes",
    "g": "Rock nacional",
@@ -148,13 +109,6 @@
    "ar": 1
   },
   {
-   "t": "Sinónimo de tango (Remasterizado 2026)",
-   "a": "Roberto Goyeneche",
-   "g": "Tango",
-   "f": "2026-12-23",
-   "ar": 1
-  },
-  {
    "t": "Su Fiel Admirador (Remix)",
    "a": "Bauti Mascia, Agapornis & Meri Deal",
    "g": "Cumbia",
@@ -162,144 +116,155 @@
    "ar": 1
   },
   {
-   "t": "Oh Che Gente Cuera (feat. Ofelia Leiva) [En Vivo]",
-   "a": "Mario Bofill",
-   "g": "Folklore",
-   "f": "2026-12-22",
-   "ar": 1
-  },
-  {
-   "t": "¡Por Siempre...!",
-   "a": "Los Fronterizos & Folklore Latinoamericano",
-   "g": "Folklore",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Adoro",
-   "a": "Adrián y Los Dados Negros",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Canción A Gualeguay",
-   "a": "Los Fronterizos & Folklore Latinoamericano",
-   "g": "Folklore",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Chiquitita",
-   "a": "Adrián y Los Dados Negros",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "El cachamay charro",
-   "a": "Los Charros",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "El Rastro en Tu Corazón",
-   "a": "Irene Cadario, Peteco Carabajal, Bárbara Mendoza & Ensamblistas",
-   "g": "Folklore",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "El Venao",
-   "a": "Adrián y Los Dados Negros",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Go (feat. HANA) [Mixed]",
-   "a": "Ezequiel Arias",
-   "g": "Electrónica",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Hola Amigo - En Vivo Estadio Cubierto Malvinas Argentinas",
-   "a": "Sebastian Mendoza",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Las 50 Mejores Canciones de Adrián y los Dados Negros",
-   "a": "Adrián y Los Dados Negros & Leader Music",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "No Volveré",
-   "a": "Adrián y Los Dados Negros",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Pareidolia (Nicholas Van Orton Remix) [Mixed]",
-   "a": "Nicolas Rada",
-   "g": "Electrónica",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Que Llueva Vino",
-   "a": "Los Pibes Chorros",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Santo Cachón",
-   "a": "Adrián y Los Dados Negros",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Soul Seek (ABGT708) [Mixed]",
-   "a": "Emi Galvan",
-   "g": "Electrónica",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Soy",
-   "a": "Armando Studio Digital, Sombras Nada Mas, Gastón y su Grupo Santa Fe & Grupo Sombras",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Te Quiero Bien Mi Donosa",
-   "a": "Los Fronterizos & Folklore Latinoamericano",
-   "g": "Folklore",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Un Osito de Peluche de Taiwán",
-   "a": "La Chicana",
-   "g": "Tango",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Bailo cuando llega la comida (En Vivo)",
-   "a": "El Kuelgue",
-   "g": "Rock nacional",
+   "t": "EL TRAP DE LA CITY II",
+   "a": "Lucho SSJ",
+   "g": "Latina",
    "f": "2026-12-17",
    "ar": 1
+  },
+  {
+   "t": "AK47",
+   "a": "Meek Mill",
+   "g": "Trap y rap",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "El Padrino",
+   "a": "Myke Towers",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "JUSTIN QUILES | Espacio Sonoro",
+   "a": "Justin Quiles & Espacio Sonoro",
+   "g": "Latina",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Paso Firme",
+   "a": "Armando Hernandez",
+   "g": "Pop latino",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "POBRES DIABLOS",
+   "a": "Sharapova, Anmi & Came Beats",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Pra Chamar a Atenção (feat. Fepache)",
+   "a": "Marchi, Mc GP, Brenninho VJ & DJ GR",
+   "g": "Brasileña",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Sobre la roca",
+   "a": "Armando Hernandez",
+   "g": "Pop latino",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Tudo Vai Dar Certo",
+   "a": "Alok & Natiruts",
+   "g": "Electrónica",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Baahon Ke Darmiyan (From \"Khamoshi - The Musical\" / Progressive House)",
+   "a": "Alka Yagnik, Hariharan, Jatin - Lalit & Sachin Gupta",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Casi Siempre Estoy Pensando en Ti",
+   "a": "Oscar Maydon & Canelos Jrs",
+   "g": "Regional mexicano",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "COMPA COLETO (con_el_cole)",
+   "a": "ARIA VEGA & Beéle",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Dil Ka Rishta (Trending Version)",
+   "a": "Alka Yagnik, Udit Narayan, Kumar Sanu & Nadeem - Shravan",
+   "g": "Pop",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Gloria in Excelsis Deo",
+   "a": "Chance the Rapper",
+   "g": "Trap y rap",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Hamsafar Ke Liye (From \"Jaal: The Trap\" / Remix)",
+   "a": "Alka Yagnik, Anand Raj Anand, Sameer & Sachin Gupta",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Kehna Hi Kya (From \"Bombay\" / Remix)",
+   "a": "Chitra, A. R. Rahman, Mehboob & Sachin Gupta",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Me Patina El Coco",
+   "a": "Cheluis & Luis R Conriquez",
+   "g": "Regional mexicano",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Resenha 071 (feat. Dlima7, Netto Brito, Sofia Reis, Camila Miranda, Davi Motta, Ana Liz, Du Love, Psirico, Gaab, MC Kevinho, J. Eskine, Iguzin, MC Jvila, MC Dricka & Milsinho Toque Dez)",
+   "a": "DG e Batidão Stronda, Léo Santana, Mc Don Juan & MC PH",
+   "g": "Brasileña",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Silsila Ye Chahat Ka (From \"Devdas\" / Remix)",
+   "a": "Shreya Ghoshal, Ismail Darbar, Nusrat Badr & Sachin Gupta",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Sinceramente, No",
+   "a": "Grupo Firme",
+   "g": "Regional mexicano",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "The Sun Will Never Settle (Piano Version)",
+   "a": "Kingfishr",
+   "g": "Indie y alternativo",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Velicha Poove (Rendition)",
+   "a": "Sanah Moidutty, Anirudh Ravichander & Vaalee",
+   "g": "Pop",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Cuckoo (From \"Inji Vellam\")",
+   "a": "A. R. Rahman & Isai",
+   "g": "Otros",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "Donos da Noite Paulista (feat. Mc IG, Mc Lele JP, DJ Vilão Original & TrapLaudo)",
+   "a": "Mc Paiva ZS, Gabb MC & Mc Tato",
+   "g": "Funk brasileño",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "El Pajarillo (En Vivo)",
+   "a": "Calle 24",
+   "g": "Latina",
+   "f": "2026-12-23"
   }
  ],
  "top": [
@@ -319,19 +284,19 @@
    "ar": 1
   },
   {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
-   "ar": 1
-  },
-  {
    "t": "BbY WOW",
    "a": "KAROL G, Judeline & rusowsky",
    "g": "Reggaetón y urbano",
    "f": "2026-08-05",
    "ar": 1,
    "sube": 3
+  },
+  {
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1
   },
   {
    "t": "Las mas bonitas son p#tas",
@@ -371,10 +336,10 @@
    "ar": 1
   },
   {
-   "t": "Se Toco El T#tito Con Mi Gl*ck",
-   "a": "Anuel AA",
-   "g": "Trap y rap",
-   "f": "2026-11-20",
+   "t": "EN ITALIA",
+   "a": "BOM, Miranda! & Lali",
+   "g": "Pop",
+   "f": "2026-11-03",
    "ar": 1
   }
  ],
@@ -383,7 +348,7 @@
    "t": "Otra Noche en Miami",
    "a": "Bad Bunny",
    "g": "Reggaetón y urbano",
-   "f": "2018-12-24",
+   "f": "2018",
    "ar": 1,
    "sube": 53
   },
