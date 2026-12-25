@@ -1,0 +1,43 @@
+name: Crear el ejecutable para Windows
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 5 3 * *' # una vez por mes, para sumar los arreglos de seguridad del navegador interno
+permissions: {}
+concurrency: ejecutable
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    defaults:
+      run:
+        working-directory: escritorio
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm update electron --no-audit
+      - run: npm test
+      - run: npm version "1.0.${{ github.run_number }}" --no-git-tag-version
+      - run: npm run armar
+      - name: Huella del archivo
+        run: cd dist && sha256sum Radar-musical-Windows.exe | tee Radar-musical-Windows.exe.sha256
+      - name: Certificado de origen (prueba que salió de este repositorio)
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: escritorio/dist/Radar-musical-Windows.exe
+      - name: Publicar para descargar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "v1.0.${{ github.run_number }}" dist/Radar-musical-Windows.exe dist/Radar-musical-Windows.exe.sha256 --target main --latest --title "Radar musical 1.0.${{ github.run_number }} para Windows" --notes "Instalador para Windows 10 y 11 de 64 bits. La huella SHA-256 está en el archivo .sha256."
