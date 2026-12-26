@@ -40,4 +40,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "v1.0.${{ github.run_number }}" dist/Radar-musical-Windows.exe dist/Radar-musical-Windows.exe.sha256 --target main --latest --title "Radar musical 1.0.${{ github.run_number }} para Windows" --notes "Instalador para Windows 10 y 11 de 64 bits. La huella SHA-256 está en el archivo .sha256."
+        run: gh release create "v1.0.${{ github.run_number }}" dist/Radar-musical-Windows.exe dist/Radar-musical-Windows.exe.sha256 dist/Radar-musical-Windows.exe.blockmap dist/latest.yml --target main --latest --title "Radar musical 1.0.${{ github.run_number }} para Windows" --notes "Instalador para Windows 10 y 11 de 64 bits. La huella SHA-256 está en el archivo .sha256."
