@@ -1,0 +1,62 @@
+{
+  "name": "radar-musical",
+  "productName": "Radar musical",
+  "version": "1.0.0",
+  "description": "Radar musical para Windows",
+  "author": "Mateo Moyano",
+  "private": true,
+  "main": "app/main.js",
+  "repository": "github:RICCHARD455/radar-musical",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "armar": "electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.ricchard455.radarmusical",
+    "productName": "Radar musical",
+    "directories": {
+      "output": "dist",
+      "buildResources": "recursos"
+    },
+    "files": [
+      "app/**/*"
+    ],
+    "electronLanguages": [
+      "es",
+      "es-419",
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "recursos/icon.png"
+    },
+    "nsis": {
+      "artifactName": "Radar-musical-Windows.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Radar musical",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "RICCHARD455",
+        "repo": "radar-musical"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "semver": "^7.8.6"
+  }
+}

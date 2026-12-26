@@ -33,10 +33,10 @@ const Buscador = (() => {
   /* iTunes: 1) canciones más conocidas del género; 2) toda la discografía de esos artistas en la fecha pedida. Avisa a medida que encuentra. */
   const semillas = new Map(), pedirI = async u => { for (let i = 0; i < 3; i++) { const r = await fetch('https://itunes.apple.com/' + u); if (r.ok) return (await r.json()).results; await espera(4000 * (i + 1)) } throw { red: true } };
   const tapa = u => u?.replace(/\/\d+x\d+[a-z]*\./, '/160x160bb.');
-  async function itunes({ g, desde, hasta, pais, sigue, avance = () => {} }) {
+  async function itunes({ g, desde, hasta, pais, tienda, sigue, avance = () => {} }) {
     const [et, propio] = etiquetas(g); if (pais || propio) return []; // iTunes no dice de qué país es el artista
     if (!semillas.has(g)) {
-      const r = await Promise.allSettled(['US', 'AR', 'ES'].map((t, i) => pedirI(`search?term=${encodeURIComponent(et[i === 2 && et[1] ? 1 : 0])}&country=${t}&media=music&entity=song&attribute=genreIndex&limit=200`)));
+      const r = await Promise.allSettled(['US', tienda || 'AR', 'ES'].map((t, i) => pedirI(`search?term=${encodeURIComponent(et[i === 2 && et[1] ? 1 : 0])}&country=${t}&media=music&entity=song&attribute=genreIndex&limit=200`)));
       const l = r.flatMap(x => x.value ?? []).filter(x => x.kind === 'song' && x.releaseDate); if (!l.length && r.some(x => x.status === 'rejected')) throw { red: true };
       semillas.set(g, l);
     }
@@ -59,5 +59,12 @@ const Buscador = (() => {
     if (mal === grupos.length && mal) throw { red: true };
     return sal;
   }
-  return { itunes, musicbrainz, etiquetas };
+  /* Artistas que MusicBrainz ubica en una provincia o estado (dónde se formaron o dónde trabajan). */
+  const EN = { Inglaterra: 'England', Escocia: 'Scotland', Gales: 'Wales', 'Irlanda del Norte': 'Northern Ireland' };
+  async function locales({ pais, prov, sigue }) {
+    const z = limpio(EN[prov] || prov.replace(/^(Comunidad Foral de|Comunidad de|Comunidad|Principado de|Región Metropolitana de|Región de|Ciudad Autónoma de|Distrito Capital de) /, '')), l = [];
+    for (let o = 0; o < 400; o += 100) { const r = await mb(`artist?fmt=json&limit=100&offset=${o}&query=` + encodeURIComponent(`(area:"${z}" OR beginarea:"${z}") AND country:${pais}`), sigue); l.push(...r.artists.map(a => String(a.name))); if (r.count <= o + 100) break }
+    return l;
+  }
+  return { itunes, musicbrainz, etiquetas, locales };
 })();

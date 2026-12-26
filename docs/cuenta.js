@@ -30,7 +30,16 @@ const Cuenta = (() => {
     crear: (email, password) => pedir('/auth/v1/signup' + vuelta(), { b: { email, password } }),
     recuperar: email => pedir('/auth/v1/recover' + vuelta(), { b: { email } }),
     cambiar: (password, t) => pedir('/auth/v1/user', { m: 'PUT', b: { password }, t }),
-    async salir() { const s = leer(); olvidar(); if (s) await pedir('/auth/v1/logout?scope=local', { t: s.a }).catch(() => {}) },
+    async salir(todas) { if (todas) { await pedir('/auth/v1/logout?scope=global', { t: await llave() }); olvidar(); return } const s = leer(); olvidar(); if (s) await pedir('/auth/v1/logout?scope=local', { t: s.a }).catch(() => {}) },
+    async borrar() { await datos('rpc/borrar_mi_cuenta', { b: {} }); olvidar() },
+    // ¿Esa contraseña ya apareció en una filtración? Solo salen 5 letras de su huella, nunca la contraseña (haveibeenpwned.com).
+    async filtrada(clave) {
+      try {
+        const h = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(clave)))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        const r = await fetch('https://api.pwnedpasswords.com/range/' + h.slice(0, 5), { headers: { 'Add-Padding': 'true' }, signal: AbortSignal.timeout(5000) }); if (!r.ok) return false;
+        return (await r.text()).split('\n').some(l => { const [x, n] = l.trim().split(':'); return x === h.slice(5) && +n > 0 });
+      } catch { return false }
+    },
     // Misma forma que usa la sincronización: doc(k).set y onSnapshot. Relee al volver a la página y cada minuto.
     coleccion() {
       let esc = 0;
@@ -53,7 +62,7 @@ const Cuenta = (() => {
     },
     texto(e) {
       if (e?.red) return 'No hay conexión con el servidor. Probá de nuevo en un momento.';
-      return { invalid_credentials: 'El email o la contraseña no coinciden.', email_not_confirmed: 'Falta confirmar tu email. Abrí el enlace que te llegó por correo.', weak_password: 'Esa contraseña es muy fácil. Usá 10 caracteres o más.', same_password: 'Esa ya es tu contraseña actual. Elegí otra.', email_address_not_authorized: 'Ese email no está habilitado. Usá el mismo de tu cuenta de Supabase.', over_email_send_rate_limit: 'Ya se mandaron los correos permitidos por ahora. Esperá una hora y probá de nuevo.', over_request_rate_limit: 'Demasiados intentos. Esperá unos minutos.', email_address_invalid: 'Revisá el email: no parece válido.', validation_failed: 'Revisá el email: no parece válido.', signup_disabled: 'No se aceptan cuentas nuevas.', user_already_exists: 'Ya hay una cuenta con ese email. Entrá con tu contraseña.' }[e?.c] || 'No se pudo completar. Probá de nuevo en un momento.';
+      return { filtrada: 'Esa contraseña ya apareció en una filtración de otro sitio. Elegí otra.', invalid_credentials: 'El email o la contraseña no coinciden.', email_not_confirmed: 'Falta confirmar tu email. Abrí el enlace que te llegó por correo.', weak_password: 'Esa contraseña es muy fácil. Usá 10 caracteres o más.', same_password: 'Esa ya es tu contraseña actual. Elegí otra.', email_address_not_authorized: 'Por ahora no podemos mandar correos a esa dirección. Podés usar la app sin cuenta.', over_email_send_rate_limit: 'Ya se mandaron los correos permitidos por ahora. Esperá una hora y probá de nuevo.', over_request_rate_limit: 'Demasiados intentos. Esperá unos minutos.', email_address_invalid: 'Revisá el email: no parece válido.', validation_failed: 'Revisá el email: no parece válido.', signup_disabled: 'No se aceptan cuentas nuevas.', user_already_exists: 'Ya hay una cuenta con ese email. Entrá con tu contraseña.' }[e?.c] || 'No se pudo completar. Probá de nuevo en un momento.';
     }
   };
 })();
