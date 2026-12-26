@@ -26,6 +26,7 @@ const Cuenta = (() => {
   const vuelta = () => '?redirect_to=' + encodeURIComponent(location.origin + location.pathname);
   return {
     sesion: leer,
+    avisos: (f, b) => pedir('/rest/v1/rpc/' + f, { b }),
     entrar: async (email, password) => poner(await pedir('/auth/v1/token?grant_type=password', { b: { email, password } })),
     crear: (email, password) => pedir('/auth/v1/signup' + vuelta(), { b: { email, password } }),
     recuperar: email => pedir('/auth/v1/recover' + vuelta(), { b: { email } }),

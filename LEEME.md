@@ -52,6 +52,13 @@ Creá una clave gratis de "YouTube Data API v3" en Google Cloud y guardala en **
 - **Actualizaciones:** al cambiar la página, subí el número en `docs/version.json` y en `VERSION` de `docs/actualizar.js` (tienen que coincidir): todos ven el aviso “Hay una versión nueva”. El programa de Windows avisa solo cuando GitHub publica otro ejecutable.
 - **Pantalla:** se arma entera en JavaScript (`docs/interfaz.js`, `docs/rueda.js`, `docs/app.js`).
 
+## El motor
+
+Agentes automáticos (`recolector/motor.mjs`), cada uno con una tarea: estrenos, rankings, catálogo, fechas, BPM y tonalidad, perfil, electrónica, Billboard, versiones para DJ, países y avisos. La corrida completa va dos veces por día (`diario.yml`) y la vuelta corta cada 2 horas (`motor.yml`). No usan inteligencia artificial paga. Lo que hizo cada uno queda en `docs/data/motor.json` y se ve en la app, en "El motor y las fuentes".
+
+- **Fechas:** `recolector/fechas.mjs` compara iTunes con MusicBrainz y, si no coinciden, con Deezer. Las verificadas a mano están en `docs/data/fechas.json`.
+- **Avisos al celular:** en Supabase, pegá `supabase/avisos.sql` en SQL Editor. Después, en GitHub, guardá la llave secreta de Supabase en **Settings > Secrets and variables > Actions** con el nombre `SUPABASE_SECRETA`. No la escribas en ningún archivo.
+
 ## Límites
 
 - `docs/data/radar.json` trae datos reales del 23/12/2026, leídos una vez. La primera actualización los reemplaza.

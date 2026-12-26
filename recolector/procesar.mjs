@@ -86,7 +86,8 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
     if (esNavidad(o.t)) o.nav = 1;
 
     const extra = fechas[o.id];
-    if (extra?.fecha && !(extra.aprox && o.f)) { fecha(o, extra.fecha); if (extra.aprox) o.fa = 1; }
+    if (extra?.fecha && extra.mb) { o.f = extra.fecha.replace(/-01-01$/, ''); delete o.fa; if (o.f.length === 4) o.fv = 1; } // verificada: manda sobre cualquier otra
+    else if (extra?.fecha && !(extra.aprox && o.f)) { fecha(o, extra.fecha); if (extra.aprox) o.fa = 1; }
     if (bpm[o.id]) o.b = bpm[o.id];
     if (extra?.antesDe && !(o.f && o.f < extra.antesDe + '-01-01')) { o.f = null; o.antesDe = extra.antesDe; }
 
