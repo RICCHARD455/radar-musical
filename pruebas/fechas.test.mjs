@@ -16,3 +16,22 @@ test('verifica una vez, y lo verificado manda en la corrida siguiente', async ()
   const r = procesar({ config: { aniosDeLanzamientos: 30, aniosParaSerClasico: 10 }, artistas: [], dia: '2026-12-27', senales: [], fechas, lanzamientos: [{ titulo: 'Limbo', artista: 'Daddy Yankee', fecha: '2005-01-01', tipo: 'tema', fuente: 'iTunes', cat: 1 }] });
   assert.equal(r.temas[0].f, '2012-10-19');
 });
+
+test('un dúo o una banda con coma en el nombre es un solo artista', () => {
+  const c = (n, j = '') => ({ name: n, joinphrase: j }), g = (title, d, cr) => ({ title, 'first-release-date': d, 'artist-credit': cr });
+  assert.equal(primera([g("Let's Groove", '1981-09-30', [c('Earth, Wind & Fire')]), g("Let's Groove", '1970', [c('Otra banda')])], "Let's Groove", 'Earth, Wind & Fire'), '1981-09-30');
+  assert.equal(primera([g('Os Anjos Cantam', '2015-03-16', [c('Jorge e Mateus')])], 'Os Anjos Cantam', 'Jorge & Mateus'), '2015-03-16');
+  assert.equal(primera([g('Tu', '2010', [c('Wisin', ' & '), c('Yandel')])], 'Tu', 'Wisin & Yandel'), '2010');
+});
+
+test('una fecha completa pero equivocada también se corrige si las referencias acompañan', () => {
+  assert.equal(corregir('2005-09-15', '2023-06-23', null, ['2023-08-26']), '2023-06-23');
+  assert.equal(corregir('2013-03-22', '2014-09-09', null, []), null);
+  assert.equal(corregir('2008-08-30', '2009-01-01', null, ['2016-02-06']), null); // llegó tarde al ranking: no prueba nada
+});
+
+test('un año suelto de MusicBrainz no desmiente una fecha completa', () => {
+  assert.equal(corregir('2003-09-23', '2001', null, ['2005-02-12']), null); // demo de Mr. Brightside
+  assert.equal(corregir('2012-10-08', '2013-01-01', null, ['2014-03-29']), null);
+  assert.equal(corregir('2017-08-25', '2016-06-06'), '2016-06-06');
+});

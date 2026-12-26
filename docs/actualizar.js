@@ -1,6 +1,6 @@
 // Aviso de actualización. En la app de Windows maneja la descarga y el reinicio; en el navegador y el celular, la versión nueva de la página.
 const Actualizar = (() => {
-  const VERSION = '1.4.0', PC = window.radarPC, propia = /github\.io$|^localhost$/.test(location.hostname);
+  const VERSION = '1.5.0', PC = window.radarPC, propia = /github\.io$|^localhost$/.test(location.hostname);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   let pc = null, web = null, tarde = '', oyente = () => {}, recargando = false;
   const caja = document.createElement('section'); caja.id = 'act'; caja.hidden = true; caja.setAttribute('role', 'status'); caja.setAttribute('aria-label', 'Actualización'); document.body.append(caja);

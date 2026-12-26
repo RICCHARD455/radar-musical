@@ -5,7 +5,7 @@ const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[
 const guardar = (k, v) => { try { localStorage.setItem('radar-' + k, JSON.stringify(v)) } catch {} if (SINC.includes(k)) subir(k) };
 const SINC = ['pref', 'lista', 'listas', 'oidas'];
 const traer = (k, d) => { try { return JSON.parse(localStorage.getItem('radar-' + k)) ?? d } catch { return d } };
-const E = Object.assign({ z: 'pais', pais: '', prov: '', gen: [], ord: 'z', top: 'top', inte: '', est: '', fix: {}, app: 'sp', apps: null, tema: '', spw: 'app', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true, ta: '', pr: 'grammy|grabacion', div: '' }, traer('pref', {}));
+const E = Object.assign({ z: 'pais', pais: '', prov: '', gen: [], ord: 'z', top: 'top', inte: '', est: '', fix: {}, app: 'sp', apps: null, tema: '', spw: 'app', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true, ta: '', act: '', pr: 'grammy|grabacion', div: '' }, traer('pref', {}));
 for (const k of ['an', 'me']) if (!/^(\d{2,4}|antes)?$/.test(E[k])) E[k] = '';
 if (!E.v2 || E.ord === 'r') { E.ord = 'z'; E.v2 = 1 } // la zona pasó a ordenar por lo que se escucha, no por origen
 /* El lugar lo elige cada persona: nunca se pide la ubicación del dispositivo. */
@@ -25,14 +25,26 @@ function revisarLugar() {
 }
 revisarLugar();
 let oidas = new Set(traer('oidas', []));
-let mia = traer('lista', []), guardadas = traer('listas', {});
+// Las listas: cada una es una pestaña con nombre, y “mia” es siempre la que está abierta. Las portadas viajan junto con las listas, en '#tapas'.
+let mia = traer('lista', []), { '#tapas': tapas = {}, ...guardadas } = traer('listas', {}) || {};
+const libre = n => { n = String(n).replace(/\s+/g, ' ').trim().slice(0, 56) || 'Lista'; if (n[0] === '#') n = n.slice(1) || 'Lista'; let x = n; for (let i = 2; Object.hasOwn(guardadas, x) || x === '__proto__'; i++) x = n + ' ' + i; return x };
+function acomodarListas() {
+  const N0 = Object.keys(guardadas);
+  if (!N0.length) guardadas['Mi lista'] = mia; else if (!E.act && mia.length && !N0.some(k => guardadas[k].map(x => x.k).join() === mia.map(x => x.k).join())) { const k = libre('Mi lista'); guardadas[k] = mia; E.act = k }
+  if (!Object.hasOwn(guardadas, E.act)) E.act = Object.keys(guardadas)[0];
+  mia = guardadas[E.act]; for (const k of Object.keys(tapas)) if (!Object.hasOwn(guardadas, k)) delete tapas[k];
+}
+const crearLista = (n, l = []) => { const k = libre(n); guardadas[k] = l; E.act = k; mia = l; return k };
 let D = null, DJ = [], n = 100, ancla = null, nuevos = [], filas = [], msj = '';
 const N = x => Number(x).toLocaleString('es-AR');
+acomodarListas();
 const VISTAS = ['lugar', 'descargar', 'cuenta', 'novedades', 'canciones', 'ranking', 'vuelven', 'dj', 'fuentes', 'ajustes'];
 const vista = () => VISTAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : VISTAS.includes(E.ini) ? E.ini : 'novedades';
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const dias = f => Math.round((Date.parse(D.dia) - Date.parse(f)) / 864e5);
 const dia = t => t.f?.length === 10;
+// Año que dio iTunes sin día ni mes y que nadie confirmó: no entra en las listas por año hasta verificarlo.
+let verDud = false; const dudosa = t => t.f?.length === 4 && !t.fv;
 const fechaCorta = f => { const [, m, d] = f.split('-'); return [+d, MES[m - 1].slice(0, 3)] };
 const plano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const APPS = { sp: ['Spotify', q => 'https://open.spotify.com/search/' + q], ym: ['YT Music', q => 'https://music.youtube.com/search?q=' + q], yt: ['YouTube', q => 'https://www.youtube.com/results?search_query=' + q], am: ['Apple', q => 'https://music.apple.com/ar/search?term=' + q], dz: ['Deezer', q => 'https://www.deezer.com/search/' + q], sc: ['SoundCloud', q => 'https://soundcloud.com/search?q=' + q], td: ['TIDAL', q => 'https://tidal.com/search?q=' + q], az: ['Amazon Music', q => 'https://music.amazon.com/search/' + q] };
@@ -92,7 +104,7 @@ const urlFoto = (t, px = 160) => { const u = t.c ? (/^https:/.test(t.c) ? t.c.re
 const foto = (t, px) => { const u = urlFoto(t, px); return `<div class="tapa" aria-hidden="true">♪${u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" width="64" height="64">` : ''}</div>` };
 const senales = t => t.s.filter(deZona).map(s => esc(s.n) + ' <b>n.º ' + s.p + '</b>' + (s.c > 0 ? ' <b>▲' + s.c + '</b>' : s.c < 0 ? ' ▼' + -s.c : '')).join(' · ');
 const fechaTexto = t => t.f?.length === 4 && !t.fv ? `${t.f}, año sin confirmar` : !t.f ? (t.antesDe ? 'Anterior a ' + (t.antesDe + 1) : 'Fecha sin confirmar') : dia(t) ? (([d, m]) => `Salió el ${d} ${m} ${t.f.slice(0, 4)}`)(fechaCorta(t.f)) : t.f.length === 7 ? `Salió en ${MES[t.f.slice(5) - 1]} de ${t.f.slice(0, 4)}` : `Salió en ${t.f}${t.fa ? ' (aprox.)' : ''}`;
-const acciones = t => { const i = filas.push(t) - 1, o = t.id && oidas.has(t.id), e = mia.some(x => x.k === cl(t)); return `<div class="ac">${E.apps.length > 1 ? '' : `<a href="${esc(enlace(t, E.apps[0]))}" ${enApp(E.apps[0]) ? '' : 'target="_blank" rel="noopener"'} aria-label="Abrir ${esc(t.t)} en ${APPS[E.apps[0]][0]}">${APPS[E.apps[0]][0]}</a>`}<button data-mas="${i}" aria-pressed="${e}" aria-label="${e ? 'Sacar' : 'Sumar'} ${esc(t.t)} ${e ? 'de' : 'a'} mi lista" title="Mi lista para DJ">${e ? '−' : '+'}</button>${t.id ? `<button data-o="${esc(t.id)}" aria-pressed="${!!o}" aria-label="Marcar ${esc(t.t)} como escuchada" title="Ya la escuché">✓</button>` : ''}</div>` };
+const acciones = t => { const i = filas.push(t) - 1, o = t.id && oidas.has(t.id), e = mia.some(x => x.k === cl(t)); return `<div class="ac">${E.apps.length > 1 ? '' : `<a href="${esc(enlace(t, E.apps[0]))}" ${enApp(E.apps[0]) ? '' : 'target="_blank" rel="noopener"'} aria-label="Abrir ${esc(t.t)} en ${APPS[E.apps[0]][0]}">${APPS[E.apps[0]][0]}</a>`}<button data-mas="${i}" aria-pressed="${e}" aria-label="${e ? 'Sacar' : 'Sumar'} ${esc(t.t)} ${e ? 'de' : 'a'} ${esc(E.act)}" title="${e ? 'Sacar de' : 'Sumar a'} “${esc(E.act)}”">${e ? '−' : '+'}</button>${t.id ? `<button data-o="${esc(t.id)}" aria-pressed="${!!o}" aria-label="Marcar ${esc(t.t)} como escuchada" title="Ya la escuché">✓</button>` : ''}</div>` };
 const cl = t => plano(t.t + '|' + t.a);
 const chip = c => `<b class="tn" style="background:${Rueda.color(c)}">${c}</b>`;
 const medidas = t => { const b = bpm(conQ(t)) || bpm(t); return `<div class="med">${estrellas(t)}${b ? `<span class="bpm"><b>${b}</b> BPM</span>` : ''}</div>` };
@@ -103,7 +115,7 @@ const cifra = t => { const d = porDia(t), x = enTotal(t); return d ? `<b>${corto
 const corto = x => x >= 1e9 ? (x / 1e9).toLocaleString('es-AR', { maximumFractionDigits: 1 }) + ' mil M' : x >= 1e6 ? (x / 1e6).toLocaleString('es-AR', { maximumFractionDigits: 1 }) + ' M' : x >= 1e4 ? Math.round(x / 1e3) + ' mil' : N(x);
 function fila(t, pos, extra = '', bajo = '', podio = false) {
   const i = filas.length, bot = acciones(t);
-  return `<li class="tema ${podio ? 'pod' : ''} ${oidas.has(t.id) ? 'oida' : ''} ${elegido === cl(t) ? 'sel' : ''}"><div class="pos ${pos > 9999 ? 'lar' : ''}">${N(pos)}${bajo ? `<small>${bajo}</small>` : ''}</div>${foto(t, podio ? 480 : 160)}<div class="t2"><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div><div class="d">${extra}${enProv() && deAca(t) ? '<mark>De ' + esc(nomProv()) + '</mark> ' : ''}${[t.f || t.antesDe ? fechaTexto(t) : '', t.tipo === 'disco' ? 'Álbum' : '', t.g === 'Otros' ? '' : esc(t.g), cifra(t)].filter(Boolean).join(' · ')}</div></div>${medidas(t)}${botonMix(t, i) || '<span></span>'}${bot}${servicios(t)}</li>`;
+  return `<li class="tema ${podio ? 'pod' : ''} ${oidas.has(t.id) ? 'oida' : ''} ${elegido === cl(t) ? 'sel' : ''}"><div class="pos ${pos > 9999 ? 'lar' : ''}">${N(pos)}${bajo ? `<small>${bajo}</small>` : ''}</div>${foto(t, podio ? 480 : 160)}<div class="t2"><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div><div class="d">${extra}${enProv() && deAca(t) ? '<mark>De ' + esc(nomProv()) + '</mark> ' : ''}${[t.f || t.antesDe ? `<span data-fe>${fechaTexto(t)}</span>` : '', t.tipo === 'disco' ? 'Álbum' : '', t.g === 'Otros' ? '' : esc(t.g), cifra(t)].filter(Boolean).join(' · ')}</div></div>${medidas(t)}${botonMix(t, i) || '<span></span>'}${bot}${servicios(t)}</li>`;
 }
 /* Ficha para DJ. q = [Camelot, energía, baile, ánimo], de 0 a 100. La intensidad va de 1 (verde, tranquila) a 6 (roja, muy intensa). */
 const CORTES = [40, 52, 62, 71, 80], nivel = p => 1 + CORTES.filter(c => p >= c).length;
@@ -116,7 +128,7 @@ const conQ = t => { if (t.q) return t; const x = tonos[t.id] || tonos[t.k]; if (
 // Lo que midió la app escuchando la muestra: tonalidad si faltaba, y BPM.
 let medidas0 = {}, fechas0 = {};
 // Fechas verificadas: reemplazan a las que iTunes da mal.
-const ponerFechas = l => { for (const t of l) { const f = fechas0[t.id]; if (f && t.tipo !== 'disco') { t.f = f; t.fv = 1; delete t.fa } } };
+const ponerFechas = l => { for (const t of l) { const f = fechas0[t.id]; if (f && t.tipo !== 'disco') { t.f = f; t.fv = 1; delete t.fa } } ponerMiradas(l) };
 const ponerFix = t => { const x = E.fix[cl(t)]; if (x) { if (x.b) { t.b = x.b; t.bm = 1 } if (x.c) t.q = [x.c, ...(t.q ? t.q.slice(1) : [0, 0, 0, 1])]; if (x.y) { t.f0 ??= t.f; t.f = x.y; t.fv = 1; delete t.fa } } return t };
 const ponerMedida = t => { const m = medidas0[t.id]; if (!m) return; if (m[1]) { t.b = m[1]; t.bm = m[0] ? 1 : undefined } if (m[0] && !conQ(t).q) t.q = [m[0], 0, 0, 0, 1] };
 const ponerTonos = () => { const f = Object.keys(E.fix).length; for (const t of D.temas) { if (!t.q && tonos[t.id]) conQ(t); if (medidas0[t.id]) ponerMedida(t); if (f) ponerFix(t) } if (f) DJ.forEach(ponerFix); mediaG = porSp = null };
@@ -180,6 +192,19 @@ async function medirTanda() {
   }
   if (tanda === yo) { tanda = null; avanceTanda(); mesa() }
 }
+/* Verifica sola los años dudosos de lo que se está viendo, y corrige el renglón en el momento. */
+let vuelta = 0; const miradasF = traer('fechasv', {});
+const ponerMiradas = l => { for (const t of l) { const f = miradasF[t.id]; if (typeof f === 'string' && FECHA.test(f) && t.tipo !== 'disco' && !t.fv) { t.f = f; t.fv = 1 } } };
+async function verificarVista() {
+  const yo = ++vuelta; if (!propia || typeof Fechas !== 'object') return; await Fechas.espera(1500); if (yo !== vuelta || !cola) return;
+  for (let v = 0; v < 60; v++) {
+    const t = cola?.l.slice(0, n).map(x => x.t0 || x).find(t => dudosa(t) && t.id && t.tipo !== 'disco' && !t.lst && !(miradasF[t.id] > Date.now() - 20 * 864e5)); if (!t) return;
+    let d = null, mal = false; try { d = await Fechas.verificar(t) } catch { mal = true } if (mal) { await Fechas.espera(8000); if (yo !== vuelta) return; miradasF[t.id] ??= Date.now() - 19.9 * 864e5; continue }
+    miradasF[t.id] = d || Date.now(); if (d) { t.f = d; t.fv = 1; ponerFix(t); document.querySelectorAll('.tema .mix').forEach(b => { const y = filas[b.dataset.mix]; if (y && y.id === t.id) { const e = b.closest('.tema').querySelector('[data-fe]'); if (e) e.textContent = fechaTexto(t) } }) }
+    try { localStorage.setItem('radar-fechasv', JSON.stringify(Object.fromEntries(Object.entries(miradasF).slice(-4000)))) } catch {}
+    await Fechas.espera(1100); if (yo !== vuelta) return;
+  }
+}
 // Cambia solo la rueda de ese renglón, sin mover la lista.
 function refrescar(t) { document.querySelectorAll('.tema .mix').forEach(b => { if (filas[b.dataset.mix] && cl(filas[b.dataset.mix]) === cl(t)) { const m = b.closest('.tema').querySelector('.med'); if (m) m.outerHTML = medidas(t); b.outerHTML = botonMix(t, b.dataset.mix) } }) }
 function anotarTono(t, r) { const k = t.id || t.k, g = traer('tonos', {}); if (r.c && !conQ(t).q) t.q = [r.c, 0, 0, 0, 1]; if (r.b) { t.b = r.b; t.bm = 1 } medidas0[k] = [r.c || null, r.b || 0]; delete g[k]; g[k] = medidas0[k]; ponerFix(t); try { localStorage.setItem('radar-tonos', JSON.stringify(Object.fromEntries(Object.entries(g).slice(-3000)))) } catch {} }
@@ -209,14 +234,14 @@ $('mesa').addEventListener('keydown', e => { const g = e.target.closest?.('[data
 function corregir(t, x) {
   const k = cl(t); fixAbierto = false; if (x && (x.b || x.c || x.y)) E.fix = { ...E.fix, [k]: x }; else { const { [k]: _, ...o } = E.fix; E.fix = o; t.bm = undefined }
   if (!x?.y && t.f0 !== undefined) { t.f = t.f0; delete t.f0; delete t.fv }
-  ponerFix(t); ponerTonos(); for (const y of mia) if (y.k === k) { y.b = bpm(t) || null; y.q = conQ(t).q; y.f = t.f?.slice(0, 4) } guardar('lista', mia); guardar('pref', E); pintar();
+  ponerFix(t); ponerTonos(); for (const y of mia) if (y.k === k) { y.b = bpm(t) || null; y.q = conQ(t).q; y.f = t.f?.slice(0, 4) } guardar('lista', mia); guardar('listas', local('listas')); guardar('pref', E); pintar();
 }
 $('mesa').addEventListener('toggle', e => { if (e.target.id === 'fix') fixAbierto = e.target.open }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape' && temaSel) $('mesa').querySelector('#cerrar')?.click() });
 function filtrarTono(c) { tonoF = c; $('ton').value = c; if (matchMedia('(max-width:1179px)').matches) { temaSel = null; elegido = '' } n = 100; pintar() }
 // Para vos: parte de lo elegido y de lo marcado como escuchado, y busca parecidos que todavía no tenés.
 function paraVos(T) {
-  const base = [...mia, ...Object.values(guardadas).flat()], ya = new Set(base.map(x => x.k)), G = {}, A = {}, H = {}; if (!base.length) return masAMenos(T.filter(t => suenaAca(t) && !oidas.has(t.id)), peso);
+  const base = Object.values(guardadas).flat(), ya = new Set(base.map(x => x.k)), G = {}, A = {}, H = {}; if (!base.length) return masAMenos(T.filter(t => suenaAca(t) && !oidas.has(t.id)), peso);
   const m = new Map(D.temas.map(t => [cl(t), t])); let ni = 0, si = 0;
   for (const x of base) { G[x.g] = (G[x.g] || 0) + 1; for (const y of x.a.split(/,|&/).map(nomArt)) A[y] = (A[y] || 0) + 1; for (const y of m.get(x.k)?.h || []) H[y] = (H[y] || 0) + 1; const i = intensidad(m.get(x.k) || x); if (i) { si += i.n; ni++ } }
   const N0 = base.length, med = ni ? si / ni : 0;
@@ -252,7 +277,7 @@ let enRanking = [], tituloRanking = '', cuantas = 25;
 const listaTop = (k, T) => k === 'top' ? masAMenos(T.filter(suenaAca), peso) : k === 'son' ? masAMenos(T.filter(suenaAca)) : k === 'bus' ? T.filter(puestoBuscada).sort((x, y) => puestoBuscada(x) - puestoBuscada(y)) : k === 'vos' ? paraVos(T) : elegidas();
 // Canciones que la persona eligió: las de su lista y las de sus listas guardadas.
 function elegidas() {
-  const c = new Map(); for (const l of [mia, ...Object.values(guardadas)]) for (const [k, x] of new Map(l.map(x => [x.k, x]))) { const y = c.get(k) || { x, v: 0 }; y.v++; c.set(k, y) }
+  const c = new Map(); for (const l of Object.values(guardadas)) for (const [k, x] of new Map(l.map(x => [x.k, x]))) { const y = c.get(k) || { x, v: 0 }; y.v++; c.set(k, y) }
   if (!c.size) return []; const m = new Map(); for (const t of D.temas) { const k = cl(t); if (c.has(k) && (!m.has(k) || t.s.length > m.get(k).s.length)) m.set(k, t) }
   return [...c].map(([k, { x, v }]) => [v, m.get(k) || { ...x, s: [], i: {}, f: null }]).filter(x => pasa(x[1])).sort((a, b) => b[0] - a[0] || cuanto(b[1]) - cuanto(a[1])).map(x => x[1]);
 }
@@ -277,9 +302,9 @@ function titPer(k, p) {
   return 'Año ' + k;
 }
 function novedades(T) {
-  const p = E.pd, F = p === 'todas' ? [] : T.filter(t => t.f && t.f <= D.dia && !t.fa && (dia(t) || p === 'anio')), hoy = p === 'todas' ? '' : clavePer(D.dia, p);
+  const p = E.pd, F = p === 'todas' ? [] : T.filter(t => t.f && t.f <= D.dia && !t.fa && !dudosa(t) && (dia(t) || p === 'anio')), hoy = p === 'todas' ? '' : clavePer(D.dia, p);
   const per = [...new Set(F.map(t => clavePer(t.f, p)))].sort();
-  const hay = q => q === 'todas' ? T.filter(t => t.f && t.f <= D.dia).length : T.filter(t => t.f && !t.fa && t.f <= D.dia && (dia(t) || q === 'anio') && clavePer(t.f, q) === clavePer(D.dia, q)).length;
+  const hay = q => q === 'todas' ? T.filter(t => t.f && t.f <= D.dia).length : T.filter(t => t.f && !t.fa && !dudosa(t) && t.f <= D.dia && (dia(t) || q === 'anio') && clavePer(t.f, q) === clavePer(D.dia, q)).length;
   let k = ancla && per.includes(ancla) ? ancla : per.at(-1);
   const i = per.indexOf(k), l = masAMenos(F.filter(t => clavePer(t.f, p) === k));
   let h = '';
@@ -312,23 +337,61 @@ function armar() {
   sumar(mez(mitad(deV), () => 1), total); sumar(mez(mitad(deT), gana), total);
   return sal.sort((a, b) => bpm(a) - bpm(b)).map(item);
 }
-const item = t => ({ k: cl(t), t: t.t, a: t.a, b: bpm(t) || null, u: t.u, g: t.g, sp: idSp(t), f: t.f?.slice(0, 4), q: conQ(t).q, n: intensidad(t)?.n, p: popularidad(t) || undefined, d: t.tipo === 'disco' ? 1 : undefined });
-function dj() {
-  const l = DJ.filter(t => pasa(t) && (!E.tv || t.y === E.tv)).sort((a, b) => (b.rt || 0) - (a.rt || 0) || a.g.localeCompare(b.g) || bpm(a) - bpm(b));
-  const op = (o, v) => o.map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${x}</option>`).join('');
-  const min = mia.filter(x => x.b).map(x => x.b);
-  return `<section class="arm"><h2>Mi lista</h2><p class="nota">Elegí géneros y lugar arriba, y la armo de menor a mayor BPM con lo que más suena. También podés sumar temas con el botón +.</p>
-  <div class="ctl"><label>Momento <select id="mom">${op([['toda', 'Toda la noche'], ['previa', 'Previa, más lentos'], ['pista', 'Pista, más rápidos']], E.mom)}</select></label><label>Temas <select id="cant">${op([['15', '15'], ['25', '25'], ['40', '40']], E.cant)}</select></label><label><input type="checkbox" id="conV" ${E.conV ? 'checked' : ''}> Mezclar con remixes</label></div>
-  <div class="seg"><button class="bt p" data-x="armar">${mia.length ? 'Armar otra' : 'Armar lista'}</button>${mia.length ? '<button data-x="copiar">Copiar</button><button data-x="mezcla">Ordenar para mezclar</button><button data-x="orden">Ordenar por BPM</button><button data-x="vaciar">Vaciar</button>' : ''}</div>
-  ${mia.length ? `<div class="ctl"><input type="text" id="nom" maxlength="60" placeholder="Nombre de la lista" aria-label="Nombre de la lista"><button class="bt" data-x="guardar">Guardar</button>${propia ? '' : `<button class="bt p" data-x="spotify" ${creando ? 'disabled' : ''}>${creando ? 'Creando…' : E.div ? 'Crear las playlists en Spotify' : 'Crear playlist en Spotify'}</button>`}</div>` : ''}
-  ${Object.keys(guardadas).length ? `<div class="ctl"><label>Guardadas <select id="gua"><option value="">Elegir…</option>${op(Object.keys(guardadas).map(k => [esc(k), esc(k)]))}</select></label><button class="bt" data-x="abrir">Abrir</button><button class="bt" data-x="borrar">Borrar</button></div>` : ''}
+const item = t => ({ k: cl(t), t: t.t, a: t.a, b: bpm(t) || null, u: t.u, g: t.g, sp: idSp(t), f: t.f?.slice(0, 4), q: conQ(t).q, n: intensidad(t)?.n, p: popularidad(t) || undefined, yt: t.yt, d: t.tipo === 'disco' ? 1 : undefined });
+let subDJ = 'listas', serv = '', borraL = '', destino = '';
+// Portada propia: se dibuja con los colores de las tonalidades de la lista. Si la persona sube una foto, va esa.
+const autoT = new Map();
+function tapaAuto(n, l, px = 300) {
+  const cs = l.map(x => conQ(x).q?.[0]).filter(Boolean), k = [n, px, cs.slice(0, 12).join()].join('|'); if (autoT.has(k)) return autoT.get(k);
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = px; let h = 0; for (const x of n) h = (h * 31 + x.codePointAt(0)) >>> 0;
+  const col = i => Rueda.color(cs.length ? cs[(i * 5) % cs.length] : Rueda.TODAS[(h + i * 7) % 24]); g.fillStyle = '#12141b'; g.fillRect(0, 0, px, px);
+  for (let i = 0; i < 5; i++) { g.strokeStyle = col(i); g.lineWidth = px * .062; g.beginPath(); const a = (h % 360 + i * 67) * Math.PI / 180; g.arc(px * .78, px * .2, px * (.2 + i * .115), a, a + 3.4 + (h >> i) % 3 * .7); g.stroke() }
+  g.fillStyle = '#eef0f7'; g.textBaseline = 'bottom'; let z = px * .13; const partir = () => { g.font = `600 ${z}px Unbounded, sans-serif`; const o = []; let r = ''; for (const w of n.split(' ')) { const t = r ? r + ' ' + w : w; if (g.measureText(t).width > px * .86 && r) { o.push(r); r = w } else r = t } o.push(r); return o };
+  let L = partir(); while ((L.length > 3 || L.some(x => g.measureText(x).width > px * .86)) && z > px * .05) { z *= .9; L = partir() }
+  const alto = z * 1.12 * L.length, gr = g.createLinearGradient(0, px - alto - px * .22, 0, px); gr.addColorStop(0, '#12141b00'); gr.addColorStop(.45, '#12141bee'); gr.addColorStop(1, '#12141b'); g.fillStyle = gr; g.fillRect(0, px - alto - px * .22, px, px); g.fillStyle = '#eef0f7'; L.forEach((x, i) => g.fillText(x, px * .07, px * .94 - (L.length - 1 - i) * z * 1.12));
+  const u = c.toDataURL('image/jpeg', .86); if (autoT.size > 80) autoT.clear(); autoT.set(k, u); return u;
+}
+document.fonts?.load('600 20px Unbounded').then(() => { autoT.clear(); if (D && vista() === 'dj') pintar() }).catch(() => {});
+const tapaDe = (n, px) => tapas[n] || tapaAuto(n, guardadas[n] || [], px);
+async function leerFoto(f) {
+  if (!f || !/^image\//.test(f.type) || f.size > 3e7) throw 0; const b = await createImageBitmap(f, { imageOrientation: 'from-image' }), m = Math.min(b.width, b.height), c = document.createElement('canvas'); c.width = c.height = 500;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 500, 500); g.drawImage(b, (b.width - m) / 2, (b.height - m) / 2, m, m, 0, 0, 500, 500); b.close(); let q = .85, u; do { u = c.toDataURL('image/jpeg', q); q -= .1 } while (u.length > 65000 && q > .15); if (u.length > 69000) throw 0; return u;
+}
+/* A dónde se puede pasar una lista. TuneMyMusic recibe el texto y crea la playlist en cualquiera de estos. */
+const DEST = { sp: ['Spotify', 'spotify'], ym: ['YouTube Music', 'youtube-music'], yt: ['YouTube', 'youtube'], am: ['Apple Music', 'apple-music'], dz: ['Deezer', 'deezer'], td: ['TIDAL', 'tidal'], az: ['Amazon Music', 'amazon-music'] };
+let porCl = null; const conIds = x => { if (x.sp && x.yt) return x; if (!porCl || porCl.n !== D.temas.length) { porCl = new Map(); for (const t of D.temas) if (t.sp || t.yt) porCl.set(cl(t), t); porCl.n = D.temas.length } const t = porCl.get(x.k); return t ? { ...x, sp: x.sp || t.sp, yt: x.yt || t.yt } : x };
+const nomG = g => E.act + (g ? ' · ' + g : '');
+function pasarA() {
+  if (!mia.length) return '';
+  const gs = dividir(mia, E.div).map(([g, l]) => [g, l.filter(x => !x.d).map(conIds)]), [nom, slug] = DEST[serv] || [];
+  const tmm = gs.map(([g, l], i) => `<li><a class="bt" data-copia="${i}" href="https://www.tunemymusic.com/transfer/freetext-to-${slug}" target="_blank" rel="noopener">Copiar y abrir</a><span><b>${esc(nomG(g))}</b><br>${plural(l.length, 'tema', 'temas')}</span></li>`).join('');
+  const otro = `<ol class="pasos"><li>Tocá “Copiar y abrir”: copio los temas y se abre TuneMyMusic.</li><li>Pegá la lista ahí y entrá con tu cuenta de ${nom}.</li><li>Ponele el nombre, y listo: aparece en tu ${nom}.</li></ol><ul class="gr">${tmm}</ul><p class="nota">TuneMyMusic es de otra empresa. Su versión gratis puede tener un límite de temas.</p>`;
+  let como = '';
+  if (serv === 'sp' && !propia) como = `<p class="nota">La creo directo en tu Spotify, con ${E.div ? 'una playlist por grupo' : 'este nombre'}.</p><button class="bt p" data-x="spotify" ${creando ? 'disabled' : ''}>${creando ? 'Creando…' : E.div ? `Crear ${gs.length} playlists` : 'Crear la playlist'}</button>`;
+  else if (serv === 'sp' && PC) { const faltan = gs.reduce((s, [, l]) => s + l.filter(x => !idSp(x)).length, 0); como = `<ol class="pasos"><li>Tocá “Copiar” y abrí Spotify en la computadora.</li><li>Creá una playlist nueva, ponele el nombre y la portada.</li><li>Con la playlist abierta, hacé clic en un espacio vacío y apretá <b>Ctrl + V</b>.</li></ol><ul class="gr">${gs.map(([g, l], i) => { const n = l.filter(idSp).length; return `<li><button class="bt p" data-uri="${i}" ${n ? '' : 'disabled'}>Copiar</button><span><b>${esc(nomG(g))}</b><br>${n} de ${plural(l.length, 'tema', 'temas')}</span></li>` }).join('')}</ul>${faltan ? `<p class="nota">De ${plural(faltan, 'tema', 'temas')} no tengo el enlace de Spotify: con el otro camino van todos.</p>` : ''}<details class="ver"><summary>¿Tu Spotify no deja pegar? Hacelo con TuneMyMusic</summary>${otro}</details>`; }
+  else if (serv === 'yt' || serv === 'ym') { const v = gs.flatMap(([g, l]) => { const y = [...new Set(l.map(x => x.yt).filter(Boolean))], o = []; for (let i = 0; i < y.length; i += 50) o.push([nomG(g) + (y.length > 50 ? ` (${i / 50 + 1})` : ''), y.slice(i, i + 50)]); return o }), tot = mia.filter(x => !x.d).length, con = v.reduce((s, x) => s + x[1].length, 0);
+    como = `${con && serv === 'yt' ? `<p class="nota">Se abre como lista en YouTube y la guardás con “Guardar”. Tengo el video de ${con} de ${plural(tot, 'tema', 'temas')}.</p><ul class="gr">${v.map(([n, y]) => `<li><a class="bt p" href="https://www.youtube.com/watch_videos?video_ids=${y.map(encodeURIComponent).join(',')}" target="_blank" rel="noopener">Abrir</a><span><b>${esc(n)}</b><br>${plural(y.length, 'video', 'videos')}</span></li>`).join('')}</ul><p class="nota">Para pasar todos los temas:</p>` : ''}${otro}`; }
+  else if (serv) como = otro;
+  return `<section class="arm"><h2>Pasar esta lista a…</h2><div class="serv" role="group" aria-label="Servicio">${Object.entries(DEST).map(([k, [n]]) => `<button data-serv="${k}" aria-pressed="${serv === k}">${n}</button>`).join('')}</div>
+  <div class="ctl"><label>Pasarla como <select id="div">${DIV.map(([k, x]) => `<option value="${k}" ${E.div === k ? 'selected' : ''}>${x}</option>`).join('')}</select></label>${E.div ? `<span class="d">Quedan ${plural(gs.length, 'lista', 'listas')}</span>` : ''}</div>${como}
+  <div class="seg" style="margin-top:14px"><b>Archivos</b>${propia ? `<button data-x="portada">Portada (.jpg)</button><button data-x="csv">${E.div ? 'Listas (.zip)' : 'Lista (.csv)'}</button>` : ''}<button data-x="texto">Copiar como texto</button></div></section>`;
+}
+function misListas() {
+  const op = (o, v) => o.map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${x}</option>`).join(''), K = Object.keys(guardadas), i0 = K.indexOf(E.act), min = mia.filter(x => x.b).map(x => x.b);
+  return `<div class="pest" role="tablist" aria-label="Mis listas">${K.map((k, i) => `<button role="tab" data-lista="${i}" aria-selected="${i === i0}"><img src="${tapaDe(k, 120)}" alt="" width="40" height="40"><span><b>${esc(k)}</b><small>${plural(guardadas[k].length, 'tema', 'temas')}</small></span></button>`).join('')}<button data-x="nueva" class="mas1">+ Nueva</button></div>
+  <section class="arm lis"><div class="cabl"><label class="tapl" title="Cambiar la foto"><img src="${tapaDe(E.act, 500)}" alt="Portada de ${esc(E.act)}"><span>Cambiar foto</span><input type="file" id="foto" accept="image/*" aria-label="Elegir foto de portada"></label><div><input type="text" id="nom" maxlength="56" value="${esc(E.act)}" aria-label="Título de la lista"><p class="nota">${plural(mia.length, 'tema', 'temas')}${min.length ? ` · ${Math.min(...min)} a ${Math.max(...min)} BPM` : ''}</p><div class="seg">${mia.length ? '<button data-x="mezcla">Ordenar para mezclar</button><button data-x="orden">Ordenar por BPM</button>' : ''}<button data-x="duplicar">Duplicar</button>${tapas[E.act] ? '<button data-x="sinfoto">Quitar foto</button>' : ''}<button data-x="borrarl" class="peligro">${borraL === E.act ? 'Tocá otra vez para borrarla' : 'Borrar lista'}</button></div></div></div>
   <p class="nota" role="status" id="msj">${esc(msj)}</p>${plUrl ? `<p><a class="bt p" href="${esc(plUrl)}" target="_blank" rel="noopener">Abrir la playlist en Spotify</a></p>` : ''}
-  ${mia.length ? `<p class="nota">${plural(mia.length, 'tema', 'temas')}${min.length ? `, de ${Math.min(...min)} a ${Math.max(...min)} BPM` : ''}.</p><ol class="mia">${mia.map((x, i) => `<li><span>${i + 1}</span><span class="num">${x.b || '–'}</span>${Rueda.chica(conQ(x).q?.[0])}<span><b>${esc(x.t)}</b><br>${esc(x.a)}<span class="med mm">${estrellas(x)}</span></span><span><button data-sube="${i}" aria-label="Subir ${esc(x.t)}" ${i ? '' : 'disabled'}>↑</button><button data-saca="${i}" aria-label="Sacar ${esc(x.t)}">×</button></span></li>`).join('')}</ol>` : ''}</section>${llevar()}
-  <h2>Remixes, extended y mashups</h2><p class="nota">${plural(l.length, 'versión', 'versiones')} con enlace directo a Spotify; en los otros servicios abre la búsqueda.</p>
+  ${mia.length ? `<ol class="mia">${mia.map((x, i) => `<li><span>${i + 1}</span><span class="num">${x.b || '–'}</span>${Rueda.chica(conQ(x).q?.[0])}<span><b>${esc(x.t)}</b><br>${esc(x.a)}<span class="med mm">${estrellas(x)}</span></span><span><button data-sube="${i}" aria-label="Subir ${esc(x.t)}" ${i ? '' : 'disabled'}>↑</button><button data-saca="${i}" aria-label="Sacar ${esc(x.t)}">×</button></span></li>`).join('')}</ol>` : '<p class="vacio">Esta lista está vacía. Con esta pestaña abierta, tocá + en cualquier canción de la app y se suma acá.</p>'}</section>${pasarA()}
+  <details class="arm" id="auto"><summary>Armar una lista automática</summary><p class="nota">Elegí géneros en Filtros y tu lugar, y armo una pestaña nueva de menor a mayor BPM con lo que más suena.</p><div class="ctl"><label>Momento <select id="mom">${op([['toda', 'Toda la noche'], ['previa', 'Previa, más lentos'], ['pista', 'Pista, más rápidos']], E.mom)}</select></label><label>Temas <select id="cant">${op([['15', '15'], ['25', '25'], ['40', '40']], E.cant)}</select></label><label><input type="checkbox" id="conV" ${E.conV ? 'checked' : ''}> Mezclar con remixes</label></div><button class="bt p" data-x="armar">Armar lista</button></details>${serato()}`;
+}
+function dj() {
+  const sub = `<div class="tops"><button data-sub="listas" aria-pressed="${subDJ === 'listas'}">Mis listas</button><button data-sub="vers" aria-pressed="${subDJ === 'vers'}">Remixes y versiones</button></div>`;
+  if (subDJ === 'listas') return sub + misListas();
+  const l = DJ.filter(t => pasa(t) && (!E.tv || t.y === E.tv)).sort((a, b) => (b.rt || 0) - (a.rt || 0) || a.g.localeCompare(b.g) || bpm(a) - bpm(b));
+  return `${sub}<h2>Remixes, extended y mashups</h2><p class="nota">${plural(l.length, 'versión', 'versiones')} con enlace directo a Spotify; en los otros servicios abre la búsqueda.</p>
   <div class="seg" role="group" aria-label="Tipo de versión">${[['', 'Todas'], ...TIPOS.map(x => [x, x])].map(([k, x]) => `<button data-tv="${k}" aria-pressed="${E.tv === k}">${x}</button>`).join('')}</div>`
   + (l.length ? cortar(l, (t, i) => fila({ ...t, s: [], i: {}, tipo: 'tema' }, i + 1, `<mark>${esc(t.y)}</mark> `)) : vacio('No hay versiones con estos filtros. Probá con otro género.'));
 }
-
 // Encadena la lista: arranca por la más tranquila y sigue siempre con la que mejor se mezcla.
 function paraMezcla(l0) {
   const sin = l0.filter(x => !x.b && !conQ(x).q?.[0]), l = l0.filter(x => !sin.includes(x)); // lo que no tiene BPM ni tonalidad va al final
@@ -348,18 +411,15 @@ const dividir = (l, k) => { if (!k) return [['', l]]; const o = {}; for (const x
 
 /* Pasar las listas a otras apps y a Serato */
 let rutas = [], carpeta = '', queSerato = 'lista', faltan = [], msjS = '';
-function llevar() {
-  if (typeof Llevar !== 'object') return '';
-  const gr = dividir(mia, E.div), csv = mia.length ? `<section class="arm"><h2>Pasar la lista a tu streaming</h2><div class="ctl"><label>Dividir en <select id="div">${DIV.map(([k, x]) => `<option value="${k}" ${E.div === k ? 'selected' : ''}>${x}</option>`).join('')}</select></label>${E.div ? `<span class="d">Quedan ${plural(gr.length, 'lista', 'listas')}: ${gr.slice(0, 8).map(g => `${esc(g[0])} (${g[1].length})`).join(', ')}${gr.length > 8 ? '…' : ''}</span>` : ''}</div><p class="nota">Bajá el archivo o copiá el texto y pegalo en TuneMyMusic o Soundiiz: son servicios de otras empresas que crean la playlist en Spotify, Apple Music, YouTube Music, Deezer, TIDAL o Amazon Music. Sus planes gratis tienen un límite de temas.</p><div class="seg">${propia ? `<button class="bt p" data-x="csv">${E.div ? 'Bajar las listas (.zip)' : 'Bajar archivo (.csv)'}</button>` : ''}<button data-x="texto">Copiar como texto</button></div></section>` : '';
-  if (!propia) return csv + '<p class="nota">Las carpetas para Serato se arman desde la versión pública o desde la app de Windows.</p>';
-  if (!('webkitdirectory' in document.createElement('input')) || !PC) return csv + '<p class="nota">Las carpetas para Serato se arman desde la PC, donde tenés la música.</p>';
-  return csv + `<section class="arm"><h2>Carpetas para Serato</h2><p class="nota">Busco en tu música los temas de la app y armo las carpetas con los que ya tenés. Solo se leen los nombres de los archivos, y no salen de tu PC. La app no descarga canciones.</p>
+function serato() {
+  if (typeof Llevar !== 'object' || !propia || !('webkitdirectory' in document.createElement('input')) || !PC) return '<p class="nota">Las carpetas para Serato se arman desde la PC, en la app de Windows o en la versión pública.</p>';
+  return `<details class="arm" ${rutas.length || msjS ? 'open' : ''}><summary>Carpetas para Serato</summary><p class="nota">Busco en tu música los temas de la app y armo las carpetas con los que ya tenés. Solo se leen los nombres de los archivos, y no salen de tu PC. La app no descarga canciones.</p>
   <div class="ctl"><label>Organizar <select id="queS"><option value="lista" ${queSerato === 'lista' ? 'selected' : ''}>Mi lista, por género</option><option value="anio" ${queSerato === 'anio' ? 'selected' : ''}>Mi lista, por año</option><option value="int" ${queSerato === 'int' ? 'selected' : ''}>Mi lista, por intensidad</option><option value="est" ${queSerato === 'est' ? 'selected' : ''}>Mi lista, por estrellas</option><option value="cam" ${queSerato === 'cam' ? 'selected' : ''}>Mi lista, por tonalidad Camelot</option><option value="rank" ${queSerato === 'rank' ? 'selected' : ''}>Los rankings del lugar elegido</option></select></label></div>
   <div class="ctl"><label>1. Tu carpeta de música <input type="file" id="mus" webkitdirectory multiple></label></div>${rutas.length ? `<p class="nota">${plural(rutas.length, 'archivo leído', 'archivos leídos')} de “${esc(rutas[0].split('/')[0])}”.</p>` : ''}
   <div class="ctl"><label>2. Dónde está esa carpeta <input type="text" id="dondeS" value="${esc(carpeta)}" placeholder="C:\\Users\\Mateo\\Music" spellcheck="false" autocomplete="off"></label></div><p class="nota">En el Explorador de Windows, entrá a la carpeta, tocá la barra de dirección y copiá lo que dice.</p>
   <button class="bt p" data-x="serato">Armar carpetas</button><p class="nota" role="status">${esc(msjS)}</p>
   ${faltan.length ? `<details class="ver"><summary>Ver los ${N(faltan.length)} que no encontré en tu música</summary><button class="bt" data-x="faltan">Copiar esta lista</button><ol>${faltan.slice(0, 300).map(x => `<li>${esc(x.a)} - ${esc(x.t)}</li>`).join('')}</ol></details>` : ''}
-  <details class="ver"><summary>Cómo pasarlas a Serato</summary><p class="nota">Cerrá Serato y hacé una copia de la carpeta “_Serato_”. Descomprimí el archivo y copiá lo que trae en “_Serato_\\Subcrates”: está en Música si tus temas están en el disco C, o en la raíz del disco si están en otro. Al abrir Serato aparece la carpeta “Radar”.</p></details></section>`;
+  <details class="ver"><summary>Cómo pasarlas a Serato</summary><p class="nota">Cerrá Serato y hacé una copia de la carpeta “_Serato_”. Descomprimí el archivo y copiá lo que trae en “_Serato_\\Subcrates”: está en Música si tus temas están en el disco C, o en la raíz del disco si están en otro. Al abrir Serato aparece la carpeta “Radar”.</p></details></details>`;
 }
 function bajarArchivo(datos, nombre, tipo) { const u = URL.createObjectURL(new Blob([datos], { type: tipo })), a = document.createElement('a'); a.href = u; a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000) }
 function armarSerato() {
@@ -536,8 +596,8 @@ function ajustes() {
   const est = { si: 'Conectado: tus listas y ajustes se guardan en tu cuenta.', buscando: 'Conectando con tu cuenta…', no: 'Sin conexión con tu cuenta: por ahora se guarda solo en este dispositivo.' }[nube];
   return `<div class="aju"><section class="lug"><h2>Dónde vivís</h2>${camposLugar()}</section>${propia && !ENPC ? '<section><h2>Descargar la app</h2><p class="nota">Para Windows, Android y iPhone.</p><a class="bt" href="#descargar">Ver cómo descargarla</a></section>' : ''}${propia ? `<section><h2>Mi cuenta</h2>${ses() ? `<p class="nota">Entraste como ${esc(ses().mail)}.</p><p class="est">${est}</p>` : '<p class="nota">Entrá para tener tus listas, ajustes y canciones escuchadas en la PC y en el celular.</p>'}<a class="bt" href="#cuenta">${ses() ? 'Ver mi cuenta' : 'Entrar o crear cuenta'}</a></section>` : ''}<section><h2>Servicios de música</h2><p class="nota">Elegí dónde querés escuchar. Cada canción muestra un botón por servicio.</p><label><input type="checkbox" data-sv="todos" ${E.apps.length === COD.length ? 'checked' : ''}> Todos</label><div class="dos">${COD.map(k => `<label><input type="checkbox" data-sv="${k}" ${E.apps.includes(k) ? 'checked' : ''}> ${APPS[k][0]}</label>`).join('')}</div>${PC ? `<label>Abrir Spotify en <select id="spw">${op([['app', 'La aplicación de la PC'], ['web', 'El navegador']], E.spw)}</select></label><p class="nota">La primera vez el navegador pregunta si puede abrir Spotify: marcá “Permitir siempre”.</p>` : ''}</section>
   <section><h2>Usarla en el celular</h2>${qr(DIR)}${propia ? '<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>En iPhone, desde Safari: Compartir y Agregar a inicio.</li></ol><p class="nota">El código solo abre la página: después entrá con tu email y tu contraseña.</p>' : `<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>Entrá con tu misma cuenta de Claude.</li><li>Tus listas y ajustes aparecen solos.</li></ol><p class="nota">El código solo abre la página: no contiene tu contraseña ni inicia sesión por vos.</p><p class="est">${est}</p>`}</section>
-  ${seccionAvisos()}${Actualizar.propia ? `<section><h2>Actualizaciones</h2><p class="nota">Radar musical ${Actualizar.VERSION}${Actualizar.programa() ? `. Programa para Windows ${esc(Actualizar.programa())}` : ''}.</p><button class="bt" data-x="actualizar">Buscar actualizaciones</button><p class="nota" id="eact" role="status" style="margin-top:10px">${esc(Actualizar.estado())}</p></section>` : ''}<section><h2>Pantalla</h2><label>Apariencia <select id="tema">${op([['', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], E.tema)}</select></label><label>Empezar en <select id="ini">${op([['novedades', 'Novedades'], ['canciones', 'Canciones'], ['ranking', 'Tops'], ['vuelven', 'Vuelven'], ['dj', 'Mi lista']], E.ini)}</select></label></section>
-  <section><h2>Mis datos</h2><p class="nota">${plural(Object.keys(guardadas).length, 'lista guardada', 'listas guardadas')}, ${plural(mia.length, 'tema', 'temas')} en la lista actual y ${plural(oidas.size, 'canción escuchada', 'canciones escuchadas')}.</p>${propia ? '<label for="cod">Pasar mis datos a otro dispositivo</label><textarea id="cod" placeholder="Pegá acá lo que copiaste en el otro dispositivo"></textarea><div class="seg"><button data-x="exportar">Copiar mis datos</button><button data-x="importar">Cargar lo pegado</button></div>' : ''}<div class="seg"><button data-x="oidas0">${borrar ? 'Tocá otra vez para confirmar' : 'Desmarcar todas las escuchadas'}</button></div><p class="nota" role="status" id="msj">${esc(msj)}</p></section></div>`;
+  ${seccionAvisos()}${Actualizar.propia ? `<section><h2>Actualizaciones</h2><p class="nota">Radar musical ${Actualizar.VERSION}${Actualizar.programa() ? `. Programa para Windows ${esc(Actualizar.programa())}` : ''}.</p><button class="bt" data-x="actualizar">Buscar actualizaciones</button><p class="nota" id="eact" role="status" style="margin-top:10px">${esc(Actualizar.estado())}</p></section>` : ''}<section><h2>Pantalla</h2><label>Apariencia <select id="tema">${op([['', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], E.tema)}</select></label><label>Empezar en <select id="ini">${op([['novedades', 'Novedades'], ['canciones', 'Canciones'], ['ranking', 'Tops'], ['vuelven', 'Vuelven'], ['dj', 'Mis listas']], E.ini)}</select></label></section>
+  <section><h2>Mis datos</h2><p class="nota">${plural(Object.keys(guardadas).length, 'lista guardada', 'listas guardadas')}, ${plural(mia.length, 'tema', 'temas')} en la lista abierta y ${plural(oidas.size, 'canción escuchada', 'canciones escuchadas')}.</p>${propia ? '<label for="cod">Pasar mis datos a otro dispositivo</label><textarea id="cod" placeholder="Pegá acá lo que copiaste en el otro dispositivo"></textarea><div class="seg"><button data-x="exportar">Copiar mis datos</button><button data-x="importar">Cargar lo pegado</button></div>' : ''}<div class="seg"><button data-x="oidas0">${borrar ? 'Tocá otra vez para confirmar' : 'Desmarcar todas las escuchadas'}</button></div><p class="nota" role="status" id="msj">${esc(msj)}</p></section></div>`;
 }
 const hayCuenta = propia && typeof Cuenta === 'object', ses = () => hayCuenta ? Cuenta.sesion() : null;
 let matar = false, modo = 'entrar', aviso = '', correo = '', permiso = '', ocupado = false, forzar = false;
@@ -574,10 +634,11 @@ let borrar = false, calAbierto = true;
 /* Lo que llega de la cuenta o se pega a mano se reconstruye campo por campo: nada desconocido pasa. */
 const txt = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
 const qOk = q => Array.isArray(q) && q.length >= 4 && q.length <= 5 && (q[0] === null || Rueda.ok(q[0])) && q.slice(1).every(x => x >= 0 && x <= 100);
-const temaOk = x => x && typeof x === 'object' && txt(x.t, 300) ? { k: txt(x.k, 400) || cl({ t: txt(x.t, 300), a: txt(x.a, 300) }), t: txt(x.t, 300), a: txt(x.a, 300), b: x.b > 0 && x.b < 400 ? Math.round(x.b) : null, u: /^https:\/\//.test(x.u) ? txt(x.u, 300) : undefined, g: txt(x.g, 60), sp: /^[A-Za-z0-9]{22}$/.test(x.sp) ? x.sp : undefined, f: /^\d{4}$/.test(x.f) ? x.f : undefined, q: qOk(x.q) ? x.q : undefined, n: x.n >= 1 && x.n <= 6 ? Math.round(x.n) : undefined, p: x.p >= 1 && x.p <= 6 ? Math.round(x.p) : undefined, d: x.d ? 1 : undefined } : null;
+const temaOk = x => x && typeof x === 'object' && txt(x.t, 300) ? { k: txt(x.k, 400) || cl({ t: txt(x.t, 300), a: txt(x.a, 300) }), t: txt(x.t, 300), a: txt(x.a, 300), b: x.b > 0 && x.b < 400 ? Math.round(x.b) : null, u: /^https:\/\//.test(x.u) ? txt(x.u, 300) : undefined, g: txt(x.g, 60), sp: /^[A-Za-z0-9]{22}$/.test(x.sp) ? x.sp : undefined, f: /^\d{4}$/.test(x.f) ? x.f : undefined, q: qOk(x.q) ? x.q : undefined, n: x.n >= 1 && x.n <= 6 ? Math.round(x.n) : undefined, p: x.p >= 1 && x.p <= 6 ? Math.round(x.p) : undefined, yt: /^[\w-]{11}$/.test(x.yt) ? x.yt : undefined, d: x.d ? 1 : undefined } : null;
+const TAPA = /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/;
 const listaOk = v => Array.isArray(v) ? v.slice(0, 500).map(temaOk).filter(Boolean) : [];
 const fixOk = v => Object.fromEntries(Object.entries(v).filter(([k, x]) => k !== '__proto__' && k.length < 400 && x && typeof x === 'object').slice(-400).map(([k, x]) => [k, { b: x.b >= 40 && x.b <= 250 ? Math.round(x.b * 10) / 10 : undefined, c: Rueda.ok(x.c) ? x.c : undefined, y: /^(19|20)\d\d$/.test(x.y) ? x.y : undefined }]));
-const PREF = { z: /^(global|pais|prov|argentina|cordoba)$/, pais: /^([A-Z]{2})?$/, prov: /^[A-Z0-9]{0,4}$/, ord: /^(z|ac|f|r)$/, top: /^(top|son|bus|ele|vos|hot|dis|can|alb|pre)$/, ta: /^(\d{4}|todos)?$/, pr: /^(grammy|latin)\|(grabacion|cancion|album)$/, div: /^(|anio|int|est|cam|gen)$/, est: /^[1-6]?$/, inte: /^[1-6]?$/, app: /^[a-z]{2}$/, tema: /^(light|dark)?$/, spw: /^(app|web)$/, ini: /^(novedades|canciones|ranking|vuelven|dj)$/, an: /^(\d{4}|antes)?$/, me: /^(0[1-9]|1[0-2])?$/, pd: /^(dia|semana|mes|anio|todas)$/, tv: /^(Remix|Extended|Mashup|Enganchado|Otra versión)?$/, mom: /^(toda|previa|pista)$/, cant: /^(15|25|40)$/ };
+const PREF = { act: /^[^#].{0,59}$/, z: /^(global|pais|prov|argentina|cordoba)$/, pais: /^([A-Z]{2})?$/, prov: /^[A-Z0-9]{0,4}$/, ord: /^(z|ac|f|r)$/, top: /^(top|son|bus|ele|vos|hot|dis|can|alb|pre)$/, ta: /^(\d{4}|todos)?$/, pr: /^(grammy|latin)\|(grabacion|cancion|album)$/, div: /^(|anio|int|est|cam|gen)$/, est: /^[1-6]?$/, inte: /^[1-6]?$/, app: /^[a-z]{2}$/, tema: /^(light|dark)?$/, spw: /^(app|web)$/, ini: /^(novedades|canciones|ranking|vuelven|dj)$/, an: /^(\d{4}|antes)?$/, me: /^(0[1-9]|1[0-2])?$/, pd: /^(dia|semana|mes|anio|todas)$/, tv: /^(Remix|Extended|Mashup|Enganchado|Otra versión)?$/, mom: /^(toda|previa|pista)$/, cant: /^(15|25|40)$/ };
 function prefOk(v) {
   const o = {}; for (const k in PREF) if (typeof v[k] === 'string' && PREF[k].test(v[k])) o[k] = v[k];
   for (const k of ['oc', 'conV']) if (typeof v[k] === 'boolean') o[k] = v[k];
@@ -588,11 +649,11 @@ function prefOk(v) {
 }
 function aplicar(k, v) {
   if (k === 'pref' && v && typeof v === 'object') { const antes = E.pais + E.prov; Object.assign(E, prefOk(v)); if (E.ord === 'r') E.ord = 'z'; revisarApps(); revisarLugar(); if (D && antes !== E.pais + E.prov) traerLugar() }
-  if (k === 'lista') mia = listaOk(v);
-  if (k === 'listas' && v && typeof v === 'object') guardadas = Object.fromEntries(Object.entries(v).filter(([n]) => n && n !== '__proto__').slice(0, 200).map(([n, l]) => [n.slice(0, 60), listaOk(l)]));
+  if (k === 'lista' && !Object.keys(guardadas).length) mia = listaOk(v);
+  if (k === 'listas' && v && typeof v === 'object') { const tp = v['#tapas']; tapas = tp && typeof tp === 'object' ? Object.fromEntries(Object.entries(tp).filter(([n, x]) => n !== '__proto__' && TAPA.test(x) && x.length < 70000)) : {}; guardadas = Object.fromEntries(Object.entries(v).filter(([n]) => n && n !== '__proto__' && n !== '#tapas').slice(0, 200).map(([n, l]) => [n.slice(0, 60), listaOk(l)])); if (Object.keys(guardadas).length > 1 && guardadas['Mi lista'] && !guardadas['Mi lista'].length) delete guardadas['Mi lista']; acomodarListas() }
   if (k === 'oidas' && Array.isArray(v)) oidas = new Set(v.filter(x => typeof x === 'string').slice(0, 20000));
 }
-const local = k => ({ pref: E, lista: mia, listas: guardadas, oidas: [...oidas] })[k];
+const local = k => ({ pref: E, lista: mia, listas: { ...guardadas, '#tapas': tapas }, oidas: [...oidas] })[k];
 
 /* Cuenta: guarda en el espacio privado de quien abre la página. Una escritura por vez y solo si algo cambió. */
 let col = null, listo = false; const visto = {}, sucio = new Set(traer('sucio', [])), reloj = {}, enCurso = {};
@@ -627,7 +688,7 @@ async function conectar() {
         for (const k of SINC) {
           visto[k] = k in R ? JSON.stringify(R[k]) : undefined;
           if (k in R) {
-            if (primera) aplicar(k, k === 'oidas' ? [...new Set([...R[k], ...oidas])] : k === 'listas' ? { ...guardadas, ...R[k] } : k === 'lista' && !R[k].length ? mia : R[k]);
+            if (primera) aplicar(k, k === 'oidas' ? [...new Set([...R[k], ...oidas])] : k === 'listas' ? { ...guardadas, ...R[k], '#tapas': { ...tapas, ...R[k]['#tapas'] } } : k === 'lista' && !R[k].length ? mia : R[k]);
             else if (!sucio.has(k)) aplicar(k, R[k]);
           }
         }
@@ -661,8 +722,8 @@ function pintar() {
   const T = D.temas.filter(pasa);
   if (v === 'novedades') h = novedades(T);
   else if (v === 'canciones') {
-    const CORTE = +D.dia.slice(0, 4) - 29, B = T, cy = {}, cm = {};
-    B.forEach(t => { if (t.f) { const y = +t.f.slice(0, 4) < CORTE ? 'antes' : t.f.slice(0, 4); cy[y] = (cy[y] || 0) + 1 } });
+    const CORTE = +D.dia.slice(0, 4) - 29, dud = E.an ? T.filter(t => dudosa(t) && (E.an === 'antes' ? +t.f < CORTE : t.f === E.an)).length : 0, B = verDud ? T : T.filter(t => !E.an ? true : !dudosa(t)), cy = {}, cm = {};
+    B.forEach(t => { if (t.f && (verDud || !dudosa(t))) { const y = +t.f.slice(0, 4) < CORTE ? 'antes' : t.f.slice(0, 4); cy[y] = (cy[y] || 0) + 1 } });
     const enA = !E.an ? B : B.filter(t => E.an === 'antes' ? t.f && +t.f.slice(0, 4) < CORTE : t.f?.startsWith(E.an));
     if (E.an) enA.forEach(t => { if (t.f?.length > 6) cm[t.f.slice(5, 7)] = (cm[t.f.slice(5, 7)] || 0) + 1 });
     const P = E.an && E.an !== 'antes' && E.me ? enA.filter(t => t.f?.slice(5, 7) === E.me) : enA;
@@ -681,6 +742,7 @@ function pintar() {
       if (s.length && l.length <= n) h += `<h2>${N(s.length)} sin fecha exacta</h2><p class="nota">Suenan ahora, pero ninguna fuente informó todavía cuándo salieron.</p><ol class="l">${s.map(filaF).join('')}</ol>`;
       else if (s.length) h += `<p class="nota">Al final de la lista hay ${N(s.length)} más sin fecha exacta.</p>`;
     }
+    if (dud) h = `<p class="nota">${verDud ? `Se ven también ${N(dud)} con el año sin confirmar.` : `Hay ${N(dud)} más que podrían ser de esta fecha, pero todavía no pude confirmar el año.`} <button class="lk1" data-x="dudosas">${verDud ? 'Ocultarlas' : 'Verlas y verificarlas'}</button></p>` + h;
     h = cal + (completo ? '' : '<p class="nota">Cargando el resto del catálogo…</p>') + h;
   } else if (v === 'ranking') {
     const donde = fuera ? 'afuera de ' + nomPais() : 'en ' + LUGAR(), est = enProv() ? ' (estimado)' : '', pocos = 'Nada con estos filtros. Probá con otro género o con Global.';
@@ -696,7 +758,7 @@ function pintar() {
     enRanking = L ? l.map(x => x.t0) : l; tituloRanking = tit;
     const bt = ([k, x]) => `<button data-top="${k}" aria-pressed="${E.top === k}">${x}</button>`;
     const GT = [['Tu lugar', [['top', 'Top general'], ['son', 'Más escuchadas'], ['bus', 'Más buscadas']]], ['Billboard', [['hot', 'Billboard Hot 100'], ['dis', 'Billboard 200'], ['can', 'Canciones por año'], ['alb', 'Álbumes por año']]], ['Y además', [['pre', 'Premios Grammy'], ['ele', 'Elegidas'], ['vos', 'Para vos']]]];
-    h = `<select id="topsel" aria-label="Qué top ver">${GT.map(([g, l]) => `<optgroup label="${g}">${op(l, E.top)}</optgroup>`).join('')}</select><div class="tops">${GT.map(([g, l]) => `<div role="group" aria-label="${g}">${l.map(bt).join('')}</div>`).join('')}</div>${L ? L[4] : ''}<div class="tit"><h2>${esc(tit)}</h2><details class="como"><summary>Cómo se calcula</summary><p class="nota">${nota}</p></details></div>${enRanking.some(t => t.tipo !== 'disco') ? `<div class="ctl"><label>Pasar a mi lista <select id="cuantas">${[10, 25, 50, 100, 200].map(x => `<option ${x === cuantas ? 'selected' : ''} value="${x}">las primeras ${x}</option>`).join('')}</select></label><button class="bt p" data-x="pasar">Pasar</button><a class="bt" href="#dj">Ver mi lista (${N(mia.length)})</a></div><p class="nota" role="status">${esc(msj)}</p>` : ''}`
+    h = `<select id="topsel" aria-label="Qué top ver">${GT.map(([g, l]) => `<optgroup label="${g}">${op(l, E.top)}</optgroup>`).join('')}</select><div class="tops">${GT.map(([g, l]) => `<div role="group" aria-label="${g}">${l.map(bt).join('')}</div>`).join('')}</div>${L ? L[4] : ''}<div class="tit"><h2>${esc(tit)}</h2><details class="como"><summary>Cómo se calcula</summary><p class="nota">${nota}</p></details></div>${enRanking.some(t => t.tipo !== 'disco') ? `<div class="ctl"><label>Guardar <select id="cuantas">${[10, 25, 50, 100, 200].map(x => `<option ${x === cuantas ? 'selected' : ''} value="${x}">las primeras ${x}</option>`).join('')}</select></label><label>en <select id="dest"><option value="">Una lista nueva</option>${Object.keys(guardadas).map((k, i) => `<option value="${i}" ${destino === String(i) ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></label><button class="bt p" data-x="pasar">Guardar</button><a class="bt" href="#dj">Ver mis listas</a></div><p class="nota" role="status">${esc(msj)}</p>` : ''}`
       + (!l.length ? vacio(nada) : L ? cortar(l, (x, i) => fila(x.t0, x.p, x.m, x.b, i < 3 && l.length > 5)) : cortar(l, (t, i) => fila(t, E.top === 'bus' ? puestoBuscada(t) : i + 1, (dia(t) && dias(t.f) <= 30 ? '<mark>Estreno</mark> ' : '') + (fuera && !enMiPais(t) && E.top !== 'ele' ? `<mark>Todavía no suena en ${esc(nomPais())}</mark> ` : ''), '', i < 3 && l.length > 5)));
   } else if (v === 'vuelven') {
     const M = { volvio: 'Volvió', sube: 'Está subiendo', buscada: 'La están buscando', suena: 'Sigue sonando' };
@@ -710,9 +772,7 @@ function pintar() {
   else if (v === 'descargar') h = descargar();
   else h = `${seccionMotor()}<h2>De dónde salen los datos</h2><p class="nota">Ninguna playlist entra en los rankings: se leen fechas de lanzamiento, posiciones y reproducciones.</p><table><tr><th>Fuente</th><th>Datos del</th><th>Filas</th></tr>${D.fuentes.map(f => `<tr><td>${esc(f.n)}${f.nota ? `<div class="d">${esc(f.nota)}</div>` : ''}</td><td>${f.ok ? (f.dia ? fechaCorta(f.dia).join(' ') : 'sin fecha') : 'falló'}</td><td>${N(f.filas)}</td></tr>`).join('')}</table>
     <h2>Lo que hay que saber</h2><p class="nota">Las reproducciones son de Spotify: las del último día publicado y el total acumulado mientras el tema estuvo en el ranking de esa zona. Por eso el total puede ser menor al que muestra Spotify.</p><p class="nota">“Año sin confirmar” es el año que da iTunes, que a veces está mal. Las fechas se verifican de a poco con MusicBrainz, que guarda la primera edición; si ves una mal, la corregís en la mesa de mezcla. “Aprox.” es un año cargado a mano, sin verificar. La tonalidad, la energía, el baile y el ánimo salen de ReccoBeats y de archivos públicos con mediciones de Spotify, que no tienen todos los temas. En la app podés pedir que calcule la que falta con la muestra de 30 segundos: lleva ≈ y puede errar. Las estrellas son la popularidad: 1 a 6 según lo escuchado en total (6 es más de 1.000 millones) o el puesto de hoy, lo que dé más. El color es la intensidad. Si falta la medición, la intensidad se estima por el promedio del género y lleva ≈. Billboard sale de un archivo público con todas las semanas (utdata/rwd-billboard-data); el top de cada año es una cuenta propia con esas semanas. Los premios se cargaron desde Wikipedia en diciembre de 2026. “Habla de” sale de contar palabras en la letra, que se lee en LRCLIB y no se guarda: es aproximado. El BPM sale de ReccoBeats, de Spotify o de escuchar la muestra; si viene al doble o a la mitad, la app lo acomoda según el género. Si algo está mal, lo corregís en la mesa de mezcla.</p><p class="nota">Shazam mide canciones que la gente quiere identificar: tiene su propio ranking, “Más buscadas”, y no suma al top general. TikTok, Amazon Music, TIDAL y SoundCloud no están incluidas como fuente.</p>`;
-  const nom = $('nom'), ant = nom?.value, foco = nom && document.activeElement === nom;
-  $('lista').innerHTML = h; vigia.disconnect(); if ($('sigue')) vigia.observe($('sigue')); mesa();
-  if (ant && $('nom')) { $('nom').value = ant; if (foco) $('nom').focus() }
+  $('lista').innerHTML = h; verificarVista(); vigia.disconnect(); if ($('sigue')) vigia.observe($('sigue')); mesa();
   queueMicrotask(buscarAfuera.bind(null, false));
 }
 for (const x of ['lista', 'mesa']) $(x).addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove() }, true);
@@ -722,7 +782,7 @@ function tocarFila(d) {
   const x = item(filas[d.mas]), j = mia.findIndex(y => y.k === x.k); j < 0 ? mia.push(x) : mia.splice(j, 1); cambiaLista();
 }
 const cambia = () => { n = 100; guardar('pref', E); pintar() };
-const cambiaLista = m => { msj = m || ''; plUrl = ''; guardar('lista', mia); guardar('listas', guardadas); pintar(); };
+const cambiaLista = m => { msj = m || ''; plUrl = ''; guardar('lista', mia); guardadas[E.act] = mia; guardar('listas', local('listas')); guardar('pref', E); pintar(); };
 $('fuera').onclick = () => { fuera = !fuera; ancla = null; n = 100; pintar() };
 $('zona').onchange = e => elegirLugar(e.target.id === 'hp' ? 'pais' : 'prov', e.target.value);
 $('gen').onchange = () => { const g = $('gen').value; $('gen').value = ''; if (g === '*') E.gen = []; else if (g && !E.gen.includes(g)) E.gen = [...E.gen, g]; ancla = null; cambia() };
@@ -747,10 +807,14 @@ $('lista').onchange = e => { const i = e.target.id, sv = e.target.dataset.sv;
   if (i === 'dondeS') { carpeta = e.target.value.slice(0, 400); return }
   if (i === 'queS') { queSerato = e.target.value; return }
   if (i === 'topsel') { E.top = e.target.value; if (E.top !== 'pre' && E.ta === 'todos') E.ta = ''; cambia(); $('topsel')?.focus(); return }
+  if (i === 'foto') { const f = e.target.files[0]; if (f) leerFoto(f).then(u => { tapas[E.act] = u; cambiaLista('Foto cambiada.') }, () => { msj = 'No pude leer esa imagen. Probá con un JPG o PNG.'; pintar() }); return }
+  if (i === 'nom') { const v = E.act, k0 = e.target.value.replace(/\s+/g, ' ').trim(); if (!k0 || k0 === v) { e.target.value = v; return } const k = libre(k0), O = Object.entries(guardadas); guardadas = Object.fromEntries(O.map(([a, l]) => [a === v ? k : a, l])); if (tapas[v]) { tapas[k] = tapas[v]; delete tapas[v] } E.act = k; mia = guardadas[k]; return cambiaLista() }
+  if (i === 'dest') { destino = e.target.value; return }
   if (i === 'ta' || i === 'pr' || i === 'div') { E[i] = e.target.value; cambia(); $(i)?.focus(); return }
   if (i === 'cuantas') { cuantas = +e.target.value; return }
   if (i === 'mom' || i === 'cant') E[i] = e.target.value; else if (i === 'conV') E.conV = e.target.checked; else return; guardar('pref', E) };
 $('lista').onclick = async e => {
+  const cp = e.target.closest('a[data-copia]'); if (cp) { navigator.clipboard?.writeText(Llevar.texto(dividir(mia, E.div)[cp.dataset.copia][1].filter(x => !x.d))).then(() => avisar('Lista copiada. Pegala en TuneMyMusic.'), () => avisar('El navegador no dejó copiar: usá “Copiar como texto”.')); return }
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.c) return botonCuenta(d.c);
   if (d.mix) { const t = filas[d.mix]; document.querySelector('.tema.sel')?.classList.remove('sel'); temaSel = t; elegido = cl(t); b.closest('.tema').classList.add('sel'); mesa(); $('mesa').scrollTop = 0; return }
@@ -764,20 +828,21 @@ $('lista').onclick = async e => {
   if (d.o || d.mas) return tocarFila(d);
   if (d.saca) { mia.splice(d.saca, 1); return cambiaLista() }
   if (d.sube) { const i = +d.sube; [mia[i - 1], mia[i]] = [mia[i], mia[i - 1]]; return cambiaLista() }
-  const g = $('gua')?.value;
   if (d.x === 'lugar') { if (!E.pais) { $('pais').focus(); return } return seguirInicio() }
   if (d.x === 'sinlugar') { E.z = 'global'; guardar('sinlugar', true); guardar('pref', E); return seguirInicio() }
-  if (d.x === 'pasar') { const ya = new Set(mia.map(x => x.k)), l = enRanking.slice(0, cuantas).filter(t => t.tipo !== 'disco').map(item).filter(x => !ya.has(x.k) && ya.add(x.k)), cabe = Math.max(0, 500 - mia.length); mia.push(...l.slice(0, cabe)); return cambiaLista(l.length > cabe ? 'La lista llegó al máximo de 500 temas.' : l.length ? `Sumé ${plural(l.length, 'tema', 'temas')} de “${tituloRanking}”.` : 'Esos temas ya estaban en tu lista.') }
+  if (d.x === 'pasar') { const k = Object.keys(guardadas)[destino], nueva = destino === '' || k === undefined; if (nueva) crearLista(tituloRanking.replace(/ \(estimado\)$/, '')); else { E.act = k; mia = guardadas[k] } destino = nueva ? '' : destino;
+    const ya = new Set(mia.map(x => x.k)), l = enRanking.slice(0, cuantas).filter(t => t.tipo !== 'disco').map(item).filter(x => !ya.has(x.k) && ya.add(x.k)), cabe = Math.max(0, 500 - mia.length); mia.push(...l.slice(0, cabe)); return cambiaLista(l.length ? `Guardé ${plural(Math.min(l.length, cabe), 'tema', 'temas')} en “${E.act}”.` : 'Esos temas ya estaban en esa lista.') }
   if (d.x === 'csv' && E.div) return bajarArchivo(Llevar.zip(dividir(mia, E.div).map(([n, l]) => [n.replace(/[^\p{L}\p{N} -]+/gu, ' ').trim() + '.csv', new TextEncoder().encode(Llevar.csv(paraCsv(l)))])), 'Listas de Radar.zip', 'application/zip');
-  if (d.x === 'csv') return bajarArchivo(Llevar.csv(paraCsv(mia)), 'Radar musical.csv', 'text/csv;charset=utf-8');
+  if (d.x === 'csv') return bajarArchivo(Llevar.csv(paraCsv(mia)), E.act.replace(/[^\p{L}\p{N} -]+/gu, ' ').trim() + '.csv', 'text/csv;charset=utf-8');
   if (d.x === 'texto' || d.x === 'faltan') { let ok = true; try { await navigator.clipboard.writeText(d.x === 'texto' ? dividir(mia, E.div).map(([g, l]) => (g ? g + '\n' : '') + Llevar.texto(l)).join('\n\n') : Llevar.texto(faltan)) } catch { ok = false } const m = ok ? 'Lista copiada.' : 'El navegador no dejó copiar.'; d.x === 'texto' ? msj = m : msjS = m; return pintar() }
   if (d.x === 'serato') { carpeta = $('dondeS').value.slice(0, 400); queSerato = $('queS').value; return armarSerato() }
   if (d.x === 'instalar') { instalar?.prompt(); instalar = null; return }
-  if (d.x === 'armar') { const l = armar(); if (l.length) mia = l; cambiaLista(l.length ? (l.length < +E.cant ? `Encontré ${l.length} temas con BPM para estos filtros.` : '') : 'No hay temas con BPM para estos filtros. Probá con más géneros o con “Global” arriba.') }
+  if (d.x === 'armar') { const l = armar(); if (l.length) crearLista(`Lista ${E.gen.join(' y ') || 'automática'}`, l); return cambiaLista(l.length ? (l.length < +E.cant ? `Encontré ${l.length} temas con BPM para estos filtros.` : 'Lista armada.') : 'No hay temas con BPM para estos filtros. Probá con más géneros o con “Global”.') }
   if (d.x === 'oidas0') { if (!borrar) { borrar = true; pintar(); return } borrar = false; oidas = new Set(); guardar('oidas', []); msj = 'Listo, no queda ninguna marcada.'; pintar() }
   if (d.x === 'exportar') { const x = JSON.stringify(Object.fromEntries(SINC.map(k => [k, local(k)]))); try { await navigator.clipboard.writeText(x); $('msj').textContent = 'Datos copiados. Pegalos en el otro dispositivo.' } catch { $('cod').value = x; $('cod').select(); $('msj').textContent = 'Copiá el texto del cuadro.' } }
   if (d.x === 'importar') { try { if ($('cod').value.length > 3e6) throw 0; const x = JSON.parse($('cod').value); if (!SINC.some(k => k in x)) throw 0; SINC.forEach(k => { if (k in x) { aplicar(k, x[k]); guardar(k, local(k)) } }); msj = 'Datos cargados.'; pintar() } catch { $('msj').textContent = 'Ese texto no es una copia de Radar musical. Copialo de nuevo desde el otro dispositivo.' } }
-  if (d.x === 'vaciar') { mia = []; cambiaLista() }
+
+  if (d.x === 'dudosas') { verDud = !verDud; n = 100; return pintar() }
   if (d.x === 'tanda') return medirTanda();
   if (d.x === 'actualizar') return Actualizar.buscar();
   if (d.x === 'avisos') return activarAvisos();
@@ -785,11 +850,19 @@ $('lista').onclick = async e => {
   if (d.x === 'aart') { const y = $('aart').value.split(',').map(x => x.trim()).filter(Boolean), s = new Set(y.map(nomArt)); for (const x of mia) { const a = x.a.split(/,|&/)[0].trim(); if (!s.has(nomArt(a))) { s.add(nomArt(a)); y.push(a) } } $('aart').value = y.slice(0, 60).join(', '); return }
   if (d.x === 'mezcla') { mia = paraMezcla(mia); return cambiaLista('Ordenada para mezclar: cada tema va con el anterior por tonalidad, BPM e intensidad.') }
   if (d.x === 'orden') { mia.sort((a, b) => (a.b || 999) - (b.b || 999)); cambiaLista() }
-  if (d.x === 'guardar') { const k = $('nom').value.trim(); if (!k) { msj = 'Escribí un nombre para guardarla.'; $('msj').textContent = msj; $('nom').focus(); return } guardadas[k] = mia.map(x => ({ ...x })); cambiaLista('Guardada como “' + k + '” en este dispositivo.') }
-  if (d.x === 'spotify') { if (creando) return; const k = $('nom').value.trim() || 'Radar musical ' + fechaCorta(D.dia).join(' '); const gs = dividir(mia, E.div); if (!E.div) return aSpotify(k); if (gs.length > 12) return avisar(`Quedarían ${gs.length} playlists. Hago hasta 12 por vez: dividila de otra forma o sacá temas.`); const r = []; for (const [g, l] of gs) { await aSpotify(k + ' · ' + g, l.slice()); r.push(msj); if (!/^Playlist/.test(msj)) break } msj = r.join(' '); return pintar() }
-  if (d.x === 'abrir' && g) { mia = guardadas[g].map(x => ({ ...x })); cambiaLista() }
-  if (d.x === 'borrar' && g) { delete guardadas[g]; cambiaLista('Lista borrada.') }
-  if (d.x === 'copiar') { try { await navigator.clipboard.writeText(mia.map((x, i) => `${i + 1}. ${x.a} - ${x.t}${x.b ? ` (${x.b} BPM)` : ''}`).join('\n')); $('msj').textContent = 'Lista copiada.' } catch { $('msj').textContent = 'El navegador no dejó copiar. Seleccioná la lista y copiala a mano.' } }
+  if (d.sub) { subDJ = d.sub; n = 100; msj = ''; return pintar() }
+  if (d.lista !== undefined) { E.act = Object.keys(guardadas)[d.lista]; mia = guardadas[E.act]; borraL = ''; return cambiaLista() }
+  if (d.serv) { serv = serv === d.serv ? '' : d.serv; return pintar() }
+  if (d.x === 'nueva') { crearLista('Lista nueva'); cambiaLista(); $('nom').focus(); $('nom').select(); return }
+  if (d.x === 'duplicar') { const v = E.act, k = crearLista(v, mia.map(x => ({ ...x }))); if (tapas[v]) tapas[k] = tapas[v]; return cambiaLista('Lista duplicada.') }
+  if (d.x === 'borrarl') { if (borraL !== E.act) { borraL = E.act; return pintar() } borraL = ''; const v = E.act; delete guardadas[v]; delete tapas[v]; mia = []; E.act = ''; acomodarListas(); return cambiaLista(`Borré “${v}”.`) }
+  if (d.x === 'sinfoto') { delete tapas[E.act]; return cambiaLista() }
+  if (d.x === 'portada') { const j = Uint8Array.from(atob(tapaDe(E.act, 640).split(',')[1]), c => c.charCodeAt(0)), nf = 'Portada ' + (E.act.replace(/[^\p{L}\p{N} -]+/gu, ' ').trim() || 'lista'); return ENPC ? bajarArchivo(Llevar.zip([[nf + '.jpg', j]]), nf + '.zip', 'application/zip') : bajarArchivo(j, nf + '.jpg', 'image/jpeg') }
+  if (d.uri !== undefined) { const l = dividir(mia, E.div)[d.uri][1].map(conIds).filter(x => !x.d && idSp(x)), u = [...new Set(l.map(x => 'spotify:track:' + idSp(x)))]; let ok = true; try { await navigator.clipboard.writeText(u.join('\n')) } catch { ok = false } return avisar(ok ? `Copié ${plural(u.length, 'tema', 'temas')}. Ahora pegalos en Spotify con Ctrl + V.` : 'El navegador no dejó copiar.') }
+  if (d.x === 'spotify') { if (creando) return; const k = E.act, gs = dividir(mia, E.div); if (!E.div) return aSpotify(k); if (gs.length > 12) return avisar(`Quedarían ${gs.length} playlists. Hago hasta 12 por vez: dividila de otra forma o sacá temas.`); const r = []; for (const [g, l] of gs) { await aSpotify(k + ' · ' + g, l.slice()); r.push(msj); if (!/^Playlist/.test(msj)) break } msj = r.join(' '); return pintar() }
+
+
+
 };
 const suave = f => document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches && !document.hidden ? document.startViewTransition(f) : f();
 addEventListener('hashchange', () => suave(() => { n = 100; temaSel = null; elegido = ''; ancla = null; msj = ''; borrar = forzar = matar = false; pintar(); scrollTo(0, 0) }));
