@@ -1,8 +1,9 @@
 // Radar musical para Windows. Muestra la página publicada: cada cambio de la web llega solo, sin reinstalar.
-// El programa en sí también se actualiza solo, desde las versiones de GitHub.
-const { app, BrowserWindow, Menu, session, shell } = require('electron');
+// El programa en sí se actualiza desde las versiones de GitHub: avisa, y la persona decide cuándo descargar y reiniciar.
+const { app, BrowserWindow, Menu, ipcMain, session, shell } = require('electron');
 const path = require('node:path');
 const { INICIO, esPropia, vaAfuera, descargaPropia } = require('./reglas.js');
+const crearActualizador = require('./actualizador.js');
 const HORA = 36e5;
 const PRUEBA = process.argv.includes('--prueba'); // la usa GitHub: instala, abre y comprueba antes de publicar
 let win = null, cargada = 0;
@@ -13,7 +14,7 @@ const abrir = () => win.loadURL(INICIO).catch(() => {}); // el fallo se atiende 
 function crear() {
   win = new BrowserWindow({
     width: 1200, height: 820, minWidth: 380, minHeight: 500, backgroundColor: '#12141b', title: 'Radar musical', autoHideMenuBar: true,
-    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, devTools: !app.isPackaged }
+    webPreferences: { preload: path.join(__dirname, 'puente.js'), nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, devTools: !app.isPackaged }
   });
   const w = win.webContents;
   w.setUserAgent(w.getUserAgent() + ' RadarMusicalPC/' + app.getVersion());
@@ -28,14 +29,17 @@ function crear() {
   abrir();
 }
 
+let act = null;
 function actualizar() {
   if (!app.isPackaged) return;
   const { autoUpdater } = require('electron-updater');
-  autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = true;
-  autoUpdater.on('error', () => {}); // sin internet o sin versiones nuevas: se prueba más tarde
-  const ver = () => autoUpdater.checkForUpdatesAndNotify({ title: 'Radar musical', body: 'Hay una versión nueva. Se instala sola cuando cierres la app.' }).catch(() => {});
-  ver(); setInterval(ver, 6 * HORA);
+  act = crearActualizador({ updater: autoUpdater, version: app.getVersion(), avisar: e => { if (win && esPropia(win.webContents.getURL())) win.webContents.send('act:cambio', e) } });
+  act.arrancar();
 }
+// Solo responde a la página propia, y solo a su marco principal.
+const permitido = e => !!win && e.senderFrame === win.webContents.mainFrame && esPropia(e.senderFrame.url);
+ipcMain.handle('act:estado', e => permitido(e) ? act?.estado() ?? null : null);
+for (const k of ['buscar', 'descargar', 'instalar']) ipcMain.handle('act:' + k, e => { if (permitido(e)) act?.[k](true) });
 
 function probar() {
   setTimeout(() => app.exit(4), 60000);
@@ -61,6 +65,7 @@ else {
     Menu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'Radar musical', submenu: [
       { label: 'Volver al inicio', accelerator: 'Alt+Home', click: () => win && abrir() },
       { label: 'Actualizar', accelerator: 'F5', click: () => win && abrir() },
+      { label: 'Buscar actualizaciones', click: () => act?.buscar(true) },
       { role: 'zoomIn', label: 'Agrandar', accelerator: 'CmdOrCtrl+=' }, { role: 'zoomOut', label: 'Achicar' }, { role: 'resetZoom', label: 'Tamaño normal' },
       { role: 'togglefullscreen', label: 'Pantalla completa' }, { type: 'separator' }, { role: 'quit', label: 'Salir' }] },
       { label: 'Editar', submenu: [{ role: 'undo', label: 'Deshacer' }, { role: 'cut', label: 'Cortar' }, { role: 'copy', label: 'Copiar' }, { role: 'paste', label: 'Pegar' }, { role: 'selectAll', label: 'Seleccionar todo' }] }]));

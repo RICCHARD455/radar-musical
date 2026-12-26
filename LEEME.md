@@ -49,6 +49,7 @@ Creá una clave gratis de "YouTube Data API v3" en Google Cloud y guardala en **
 - **Tonalidad:** `docs/data/tonos.json` completa las que faltan con archivos públicos. `docs/tono.js` calcula en el dispositivo las que nadie midió, con la muestra de iTunes.
 - **BPM y tonalidad que faltan:** `recolector/medir.mjs` escucha la muestra de 30 segundos (iTunes o Deezer) y guarda los números en `docs/data/medidas.json`. Necesita `ffmpeg`: en GitHub lo instala solo.
 - **Electrónica:** `docs/data/electronica.json` tiene los artistas de cada subgénero. Para sumar uno, agregá `["Nombre",0]`: el número se completa solo. Con un tercer valor `1` se marca como argentino.
+- **Actualizaciones:** al cambiar la página, subí el número en `docs/version.json` y en `VERSION` de `docs/actualizar.js` (tienen que coincidir): todos ven el aviso “Hay una versión nueva”. El programa de Windows avisa solo cuando GitHub publica otro ejecutable.
 - **Pantalla:** se arma entera en JavaScript (`docs/interfaz.js`, `docs/rueda.js`, `docs/app.js`).
 
 ## Límites
