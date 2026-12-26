@@ -5,7 +5,7 @@ const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[
 const guardar = (k, v) => { try { localStorage.setItem('radar-' + k, JSON.stringify(v)) } catch {} if (SINC.includes(k)) subir(k) };
 const SINC = ['pref', 'lista', 'listas', 'oidas'];
 const traer = (k, d) => { try { return JSON.parse(localStorage.getItem('radar-' + k)) ?? d } catch { return d } };
-const E = Object.assign({ z: 'pais', pais: '', prov: '', gen: [], ord: 'z', app: 'sp', apps: null, tema: '', spw: 'app', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true }, traer('pref', {}));
+const E = Object.assign({ z: 'pais', pais: '', prov: '', gen: [], ord: 'z', top: 'top', inte: '', app: 'sp', apps: null, tema: '', spw: 'app', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true }, traer('pref', {}));
 for (const k of ['an', 'me']) if (!/^(\d{2,4}|antes)?$/.test(E[k])) E[k] = '';
 if (!E.v2 || E.ord === 'r') { E.ord = 'z'; E.v2 = 1 } // la zona pasó a ordenar por lo que se escucha, no por origen
 /* El lugar lo elige cada persona: nunca se pide la ubicación del dispositivo. */
@@ -21,6 +21,7 @@ function revisarLugar() {
   if (!Object.hasOwn(provs(), E.prov)) E.prov = '';
   zonaSegunLugar();
   if (!E.an || E.an === 'antes') E.me = '';
+  if (!['top', 'son', 'bus', 'ele', 'vos'].includes(E.top)) E.top = 'top';
 }
 revisarLugar();
 let oidas = new Set(traer('oidas', []));
@@ -46,23 +47,28 @@ const enApp = k => k === 'sp' && PC && E.spw === 'app';
 const enlace = (t, k) => enApp(k) ? (idSp(t) ? 'spotify:track:' + idSp(t) : 'spotify:search:' + busca(t)) : k === 'sp' && t.sp ? 'https://open.spotify.com/track/' + t.sp : t.u && k === 'sp' && t.u.startsWith('https://open.spotify.com/') ? t.u : t.yt && k === 'yt' ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(t.yt) : APPS[k][1](busca(t));
 const servicios = t => E.apps.length < 2 ? '' : `<div class="sv">${E.apps.map(k => `<a href="${esc(enlace(t, k))}" ${enApp(k) ? '' : 'target="_blank" rel="noopener"'} aria-label="${esc(t.t)} en ${APPS[k][0]}">${APPS[k][0]}</a>`).join('')}</div>`;
 // La zona dice dónde se escucha. s.x marca lo que vino del archivo de un país: no cuenta para el ranking global.
-const zonaMundo = () => E.z === 'global' || !E.pais;
-const deZona = s => zonaMundo() ? !s.x : s.k.endsWith('_' + cc());
-const suenaAca = t => t.s.some(s => !s.parcial && deZona(s));
+let fuera = false; // "Ver afuera": muestra el mundo sin perder el lugar elegido; no se guarda
+const zonaMundo = () => E.z === 'global' || !E.pais || fuera, enProv = () => E.z === 'prov' && !fuera;
+const deZona = s => zonaMundo() ? !s.x && !(fuera && s.k.endsWith('_' + cc())) : s.k.endsWith('_' + cc());
+// Shazam mide lo que la gente busca, no lo que escucha: va en su propio ranking.
+const esBusqueda = s => s.k.startsWith('shazam');
+const suenaAca = t => t.s.some(s => !s.parcial && !esBusqueda(s) && deZona(s));
+const puestoBuscada = t => t.s.find(s => s.k === 'shazam_' + (zonaMundo() ? 'global' : cc()))?.p || 0;
+const enMiPais = t => t.s.some(s => !s.parcial && s.k.endsWith('_' + cc()));
 const nomPais = () => E.pais ? PAIS(E.pais) : 'tu país';
-const LUGAR = () => zonaMundo() ? 'el mundo' : E.z === 'prov' ? nomProv() : nomPais();
+const LUGAR = () => zonaMundo() ? 'el mundo' : enProv() ? nomProv() : nomPais();
 // Artistas de la provincia elegida: la lista propia de Córdoba y los que MusicBrainz ubica ahí.
 let locales = new Set();
 const nomArt = a => plano(a).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const deAca = t => !!E.prov && ((E.pais === 'AR' && E.prov === 'X' && !!t.cba) || (locales.size > 0 && t.a.split(/,|&/).some(a => locales.has(nomArt(a)))));
 const empuje = t => E.z === 'prov' && !zonaMundo() && deAca(t) ? 1.5 : 1;
 const pasaTexto = t => (!t.nav || $('q').value.trim()) && (!E.gen.length || E.gen.includes(t.g) || t.gs?.some(g => E.gen.includes(g))) && !(E.oc && oidas.has(t.id)) && (!$('q').value.trim() || plano(t.t + ' ' + t.a).includes(plano($('q').value.trim())));
-const pasa = pasaTexto;
+const pasa = t => pasaTexto(t) && (!E.inte || intensidad(t)?.n === +E.inte);
 // Ninguna provincia tiene ranking público: se estima con el de su país, dándole 50 % más de peso a los artistas de ahí.
 const indice = t => (t.i?.[zonaMundo() ? 'global' : E.pais === 'AR' ? 'argentina' : cc()] || 0) * empuje(t);
 // Hay temas medidos al doble o a la mitad: se llevan al pulso con el que se mezclan.
 const bpm = t => !t.b ? 0 : /RKT|Cumbia|Cachengue|Trap|Regga/.test(t.g) && t.b >= 140 ? Math.round(t.b / 2) : t.g === 'Cuarteto' && t.b < 100 ? t.b * 2 : t.b;
-const peso = t => t.s ? Math.max(indice(t), ...t.s.filter(s => !s.parcial && deZona(s)).map(s => 100 * (1 - Math.log(s.p) / Math.log(s.tot + 1)) / 3)) : 0;
+const peso = t => t.s ? Math.max(indice(t), ...t.s.filter(s => !s.parcial && !esBusqueda(s) && deZona(s)).map(s => 100 * (1 - Math.log(s.p) / Math.log(s.tot + 1)) / 3)) : 0;
 
 // Reproducciones por día en la zona (ranking de Spotify). En Global sirve también el dato mundial del catálogo.
 const porDia = t => (zonaMundo() ? t.s.find(s => s.k === 'spotify_global')?.r || t.r : t.s.find(s => s.k === 'spotify_' + cc())?.r) || 0;
@@ -75,7 +81,7 @@ function repro(t) {
   const x = [], aca = E.pais && t.s.find(s => s.k === 'spotify_' + cc())?.r, gl = t.s.find(s => s.k === 'spotify_global')?.r || t.r, tot = enTotal(t), sem = E.pais === 'AR' && t.s.find(s => s.v);
   const local = `▶ <b>${N(aca)}</b> por día en ${esc(nomPais())}`;
   if (aca && !zonaMundo()) x.push(local);
-  if (gl) x.push(`▶ <b>${N(gl)}</b> por día en el mundo`); else if (aca && zonaMundo()) x.push(local);
+  if (gl) x.push(`▶ <b>${N(gl)}</b> por día en el mundo`); else if (aca && zonaMundo() && !fuera) x.push(local);
   if (tot) x.push(`▶ <b>${N(tot)}</b> en total en Spotify`);
   if (vistasYT(t)) x.push(`👁 <b>${N(t.vt)}</b> vistas en YouTube`);
   if (sem) x.push(`👁 <b>${N(sem.v)}</b> vistas en YouTube Argentina (semana al ${fechaCorta(sem.dd || D.dia).join(' ')})`);
@@ -87,10 +93,64 @@ const izqFecha = t => { if (!t.f) return `<div class="num y"><small>${t.antesDe 
 const fechaTexto = t => !t.f ? (t.antesDe ? 'Anterior a ' + (t.antesDe + 1) : 'Fecha sin confirmar') : dia(t) ? (([d, m]) => `Salió el ${d} ${m} ${t.f.slice(0, 4)}`)(fechaCorta(t.f)) : t.f.length === 7 ? `Salió en ${MES[t.f.slice(5) - 1]} de ${t.f.slice(0, 4)}` : `Salió en ${t.f}${t.fa ? ' (aprox.)' : ''}`;
 const acciones = t => { const i = filas.push(t) - 1, o = t.id && oidas.has(t.id), e = mia.some(x => x.k === cl(t)); return `<div class="ac">${E.apps.length > 1 ? '' : `<a href="${esc(enlace(t, E.apps[0]))}" ${enApp(E.apps[0]) ? '' : 'target="_blank" rel="noopener"'} aria-label="Abrir ${esc(t.t)} en ${APPS[E.apps[0]][0]}">${APPS[E.apps[0]][0]}</a>`}<button data-mas="${i}" aria-pressed="${e}" aria-label="${e ? 'Sacar' : 'Sumar'} ${esc(t.t)} ${e ? 'de' : 'a'} mi lista" title="Mi lista para DJ">${e ? '−' : '+'}</button>${t.id ? `<button data-o="${esc(t.id)}" aria-pressed="${!!o}" aria-label="Marcar ${esc(t.t)} como escuchada" title="Ya la escuché">✓</button>` : ''}</div>` };
 const cl = t => plano(t.t + '|' + t.a);
+let paraMezclar = [];
+const combina = t => bpm(conQ(t)) || bpm(t) ? `<details class="ver mez" data-mez="${paraMezclar.push(t) - 1}"><summary>Combina con…</summary><div></div></details>` : '';
 const versiones = t => { const q = busca(t), a = (x, u) => `<a href="${u}" target="_blank" rel="noopener">${x}</a>`; return `<details class="ver"><summary>Buscar versiones para DJ</summary>${['Remix', 'Extended', 'Mashup'].map(v => a(v + ' en SoundCloud', 'https://soundcloud.com/search/sounds?q=' + q + '%20' + v.toLowerCase()) + a(v + ' en YouTube', 'https://www.youtube.com/results?search_query=' + q + '%20' + v.toLowerCase())).join('')}</details>` };
 function fila(t, izq, extra = '', conFecha = true) {
   const s = senales(t);
-  return `<li class="tema ${oidas.has(t.id) ? 'oida' : ''}"><div class="izq">${foto(t)}${izq}</div><div><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div>${repro(t)}<div class="d">${extra}${E.z === 'prov' && deAca(t) ? '<mark class="aca">De ' + esc(nomProv()) + '</mark> ' : ''}${conFecha ? '<b>' + fechaTexto(t) + '</b> · ' : ''}${t.tipo === 'disco' ? 'Disco · ' : ''}${esc(t.g)}${t.b ? ' · ' + bpm(t) + ' BPM' : ''}${s ? ' · ' + s : ''}</div>${servicios(t)}${t.tipo === 'disco' ? '' : versiones(t)}</div>${acciones(t)}</li>`;
+  return `<li class="tema ${oidas.has(t.id) ? 'oida' : ''}"><div class="izq">${foto(t)}${izq}</div><div><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div>${ficha(t)}${repro(t)}<div class="d">${extra}${enProv() && deAca(t) ? '<mark class="aca">De ' + esc(nomProv()) + '</mark> ' : ''}${conFecha ? '<b>' + fechaTexto(t) + '</b> · ' : ''}${t.tipo === 'disco' ? 'Disco · ' : ''}${esc(t.g)}${t.b ? ' · ' + bpm(t) + ' BPM' : ''}${s ? ' · ' + s : ''}</div>${servicios(t)}${t.tipo === 'disco' ? '' : combina(t) + versiones(t)}</div>${acciones(t)}</li>`;
+}
+/* Ficha para DJ. q = [Camelot, energía, baile, ánimo], de 0 a 100. La intensidad va de 1 (verde, tranquila) a 6 (roja, muy intensa). */
+const CORTES = [40, 52, 62, 71, 80], nivel = p => 1 + CORTES.filter(c => p >= c).length;
+let mediaG = null, porSp = null;
+function medias() {
+  if (mediaG) return mediaG; const o = {}; for (const t of [...D.temas, ...DJ]) if (t.q) { const x = o[t.g] ||= [0, 0]; x[0] += .6 * t.q[1] + .4 * t.q[2]; x[1]++ }
+  return mediaG = Object.fromEntries(Object.entries(o).filter(x => x[1][1] >= 8).map(([g, x]) => [g, x[0] / x[1]]));
+}
+const conQ = t => { if (t.q || !t.sp) return t; porSp ||= new Map([...DJ, ...D.temas].filter(x => x.q && idSp(x)).map(x => [idSp(x), x])); return porSp.get(t.sp) || t };
+// Si no hay medición, la intensidad se estima con el promedio del género y se marca con ≈. La tonalidad nunca se estima.
+function intensidad(t) { t = conQ(t); if (t.q) return { n: nivel(.6 * t.q[1] + .4 * t.q[2]) }; const m = medias()[t.g]; return m ? { n: nivel(m), e: 1 } : null }
+const animo = q => q[3] >= 60 ? (q[1] >= 65 ? 'Eufórica' : 'Buena onda') : q[3] < 40 ? (q[1] >= 65 ? 'Oscura e intensa' : 'Melancólica') : q[1] >= 65 ? 'Con fuerza' : 'Tranquila';
+const momento = (n, q) => n <= 3 && q && q[3] < 40 ? 'Cierre tranquilo' : ['', 'Arranque o cierre', 'Arranque', 'Previa', 'Para levantar la pista', 'Pista llena', 'Pico de la noche'][n];
+const estrellas = i => `<span class="est6 n${i.n}" role="img" aria-label="Intensidad ${i.n} de 6${i.e ? ', estimada por género' : ''}">${i.e ? '≈ ' : ''}${'★'.repeat(i.n)}${'☆'.repeat(6 - i.n)}</span>`;
+function ficha(t) {
+  const x = conQ(t), i = intensidad(t), q = x.q; if (!i && !t.h) return '';
+  return `<div class="fic">${i ? estrellas(i) : ''}${q?.[0] ? `<span class="cam" title="Tonalidad Camelot">${esc(q[0])}</span>` : ''}${i ? `<span>${momento(i.n, q)}</span>` : ''}${q ? `<span>${animo(q)}</span><span>Bailable ${q[2]} %</span>` : ''}${t.h?.length ? `<span>Habla de: ${t.h.map(esc).join(' y ').toLowerCase()}</span>` : ''}</div>`;
+}
+// Mezcla armónica: misma tonalidad, una vecina en la rueda Camelot, o el mismo número con la otra letra.
+function tono(a, b) { if (!a || !b) return null; const n = parseInt(a), m = parseInt(b), l = a.slice(-1) === b.slice(-1), d = Math.min((n - m + 12) % 12, (m - n + 12) % 12); return l && !d ? 'misma tonalidad' : l && d === 1 ? 'tonalidad vecina' : !l && !d ? 'cambia el ánimo, mismo tono' : null }
+const saltoBpm = (a, b) => Math.min(...[1, 2, .5].map(k => Math.abs(b * k / a - 1)));
+function mezclas(t0, max = 6) {
+  const t = conQ(t0), b = bpm(t0) || bpm(t), i = intensidad(t0), sal = [], ya = new Set([cl(t0)]); if (!b) return [];
+  for (const x of [...D.temas.filter(x => x.s.length && x.tipo !== 'disco' && !x.nav), ...DJ]) {
+    const c = bpm(x), k = cl(x); if (!c || ya.has(k)) continue; const s = saltoBpm(b, c); if (s > .06) continue;
+    const to = tono(t.q?.[0], x.q?.[0]); if (t.q?.[0] && x.q?.[0] && !to) continue;
+    const j = intensidad(x), h = (t0.h || t.h || []).filter(y => x.h?.includes(y)), por = [`${c} BPM`]; let p = 30 - s * 300;
+    if (to) { p += to === 'misma tonalidad' ? 40 : 34; por.unshift(`${x.q[0]}, ${to}`) }
+    if (i && j) { const d = Math.abs(i.n - j.n); p += d > 2 ? -10 : 15 - 6 * d; if (!d) por.push('misma intensidad') }
+    if (h.length) { p += 12; por.push('también habla de ' + h[0].toLowerCase()) }
+    if (x.g === t0.g) { p += 10; por.push('mismo género') }
+    p += Math.min(8, peso(x) / 12); ya.add(k); sal.push([p, x, por]);
+  }
+  return sal.sort((a, b) => b[0] - a[0]).slice(0, max);
+}
+const htmlMezclas = t => { const l = mezclas(t); return l.length ? `<ul>${l.map(([, x, por]) => `<li><div><b>${esc(x.t)}</b> · ${esc(x.a)}<br><span class="d">${esc(por.join(' · '))}</span></div>${acciones(x)}</li>`).join('')}</ul>${conQ(t).q ? '' : '<p class="nota">De este tema no tengo la tonalidad: comparo BPM, intensidad, género y de qué habla.</p>'}` : '<p class="nota">No sé el BPM de este tema, así que no puedo recomendar mezclas.</p>' };
+// Para vos: parte de lo elegido y de lo marcado como escuchado, y busca parecidos que todavía no tenés.
+function paraVos(T) {
+  const base = [...mia, ...Object.values(guardadas).flat()], ya = new Set(base.map(x => x.k)), G = {}, A = {}, H = {}; if (!base.length) return masAMenos(T.filter(t => suenaAca(t) && !oidas.has(t.id)), peso);
+  const m = new Map(D.temas.map(t => [cl(t), t])); let ni = 0, si = 0;
+  for (const x of base) { G[x.g] = (G[x.g] || 0) + 1; for (const y of x.a.split(/,|&/).map(nomArt)) A[y] = (A[y] || 0) + 1; for (const y of m.get(x.k)?.h || []) H[y] = (H[y] || 0) + 1; const i = intensidad(m.get(x.k) || x); if (i) { si += i.n; ni++ } }
+  const N0 = base.length, med = ni ? si / ni : 0;
+  return T.filter(t => t.tipo !== 'disco' && !t.nav && !ya.has(cl(t)) && !oidas.has(t.id) && (t.s.length || (t.f && dia(t) && dias(t.f) <= 60))).map(t => {
+    const i = intensidad(t); return [60 * (G[t.g] || 0) / N0 + Math.min(30, 15 * Math.max(0, ...t.a.split(/,|&/).map(y => A[nomArt(y)] || 0))) + (t.h || []).reduce((s, y) => s + 10 * (H[y] || 0) / N0, 0) + (i && med ? 10 - 4 * Math.abs(i.n - med) : 0) + peso(t) / 4 + (dia(t) && dias(t.f) <= 14 ? 8 : 0), t] }).filter(x => x[0] > 12).sort((a, b) => b[0] - a[0]).slice(0, 200).map(x => x[1]);
+}
+let enRanking = [], tituloRanking = '', cuantas = 25;
+const listaTop = (k, T) => k === 'top' ? masAMenos(T.filter(suenaAca), peso) : k === 'son' ? masAMenos(T.filter(suenaAca)) : k === 'bus' ? T.filter(puestoBuscada).sort((x, y) => puestoBuscada(x) - puestoBuscada(y)) : k === 'vos' ? paraVos(T) : elegidas();
+// Canciones que la persona eligió: las de su lista y las de sus listas guardadas.
+function elegidas() {
+  const c = new Map(); for (const l of [mia, ...Object.values(guardadas)]) for (const [k, x] of new Map(l.map(x => [x.k, x]))) { const y = c.get(k) || { x, v: 0 }; y.v++; c.set(k, y) }
+  if (!c.size) return []; const m = new Map(); for (const t of D.temas) { const k = cl(t); if (c.has(k) && (!m.has(k) || t.s.length > m.get(k).s.length)) m.set(k, t) }
+  return [...c].map(([k, { x, v }]) => [v, m.get(k) || { ...x, s: [], i: {}, f: null }]).filter(x => pasa(x[1])).sort((a, b) => b[0] - a[0] || cuanto(b[1]) - cuanto(a[1])).map(x => x[1]);
 }
 const filaF = t => fila(t, izqFecha(t), dia(t) && dias(t.f) <= 7 && dias(t.f) >= 0 ? '<mark>Esta semana</mark> ' : '', false);
 const vacio = m => `<p class="vacio">${m}</p>`;
@@ -135,14 +195,14 @@ function armar() {
   const mitad = l => { if (E.mom === 'toda' || l.length < 4) return l; const o = [...l].sort((a, b) => bpm(a) - bpm(b)), m = o.length >> 1; return E.mom === 'previa' ? o.slice(0, m) : o.slice(m) };
   const sumar = (l, max) => { for (const t of l) { if (sal.length >= max) return; const k = plano(t.t).split(/ - |\(/)[0].trim(), a = plano(t.a.split(/,|&/)[0]); if (usados.has(k) || (porA[a] || 0) >= 2) continue; usados.add(k); porA[a] = (porA[a] || 0) + 1; sal.push(t) } };
   const mez = (l, f) => l.map(t => [f(t) * (.6 + Math.random() * .8), t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-  const gana = t => peso(t) + 4 + (empuje(t) > 1 ? 12 : E.z === 'pais' && E.pais === 'AR' && t.na ? 4 : 0);
+  const gana = t => peso(t) + 4 + (empuje(t) > 1 ? 12 : E.z === 'pais' && !fuera && E.pais === 'AR' && t.na ? 4 : 0);
   sumar(mez(mitad(deT), gana), deV.length ? Math.ceil(total * .65) : total);
   sumar(mez(mitad(deV), () => 1), total); sumar(mez(mitad(deT), gana), total);
   return sal.sort((a, b) => bpm(a) - bpm(b)).map(item);
 }
 const item = t => ({ k: cl(t), t: t.t, a: t.a, b: bpm(t) || null, u: t.u, g: t.g, sp: idSp(t), d: t.tipo === 'disco' ? 1 : undefined });
 function dj() {
-  const l = DJ.filter(t => pasaTexto(t) && (!E.tv || t.y === E.tv)).sort((a, b) => (b.rt || 0) - (a.rt || 0) || a.g.localeCompare(b.g) || bpm(a) - bpm(b));
+  const l = DJ.filter(t => pasa(t) && (!E.tv || t.y === E.tv)).sort((a, b) => (b.rt || 0) - (a.rt || 0) || a.g.localeCompare(b.g) || bpm(a) - bpm(b));
   const op = (o, v) => o.map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${x}</option>`).join('');
   const min = mia.filter(x => x.b).map(x => x.b);
   return `<section class="arm"><h2>Mi lista</h2><p class="nota">Elegí géneros y lugar arriba, y la armo de menor a mayor BPM con lo que más suena. También podés sumar temas con el botón +.</p>
@@ -151,10 +211,41 @@ function dj() {
   ${mia.length ? `<div class="ctl"><input type="text" id="nom" maxlength="60" placeholder="Nombre de la lista" aria-label="Nombre de la lista"><button class="bt" data-x="guardar">Guardar</button>${propia ? '' : `<button class="bt p" data-x="spotify" ${creando ? 'disabled' : ''}>${creando ? 'Creando…' : 'Crear playlist en Spotify'}</button>`}</div>` : ''}
   ${Object.keys(guardadas).length ? `<div class="ctl"><label>Guardadas <select id="gua"><option value="">Elegir…</option>${op(Object.keys(guardadas).map(k => [esc(k), esc(k)]))}</select></label><button class="bt" data-x="abrir">Abrir</button><button class="bt" data-x="borrar">Borrar</button></div>` : ''}
   <p class="nota" role="status" id="msj">${esc(msj)}</p>${plUrl ? `<p><a class="bt p" style="display:inline-block;text-decoration:none;padding-top:9px" href="${esc(plUrl)}" target="_blank" rel="noopener">Abrir la playlist en Spotify</a></p>` : ''}
-  ${mia.length ? `<p class="nota">${plural(mia.length, 'tema', 'temas')}${min.length ? `, de ${Math.min(...min)} a ${Math.max(...min)} BPM` : ''}.</p><ol class="mia">${mia.map((x, i) => `<li><span>${i + 1}</span><span class="num">${x.b || '–'}</span><span><b>${esc(x.t)}</b><br>${esc(x.a)}</span><span><button data-sube="${i}" aria-label="Subir ${esc(x.t)}" ${i ? '' : 'disabled'}>↑</button><button data-saca="${i}" aria-label="Sacar ${esc(x.t)}">×</button></span></li>`).join('')}</ol>` : ''}</section>
+  ${mia.length ? `<p class="nota">${plural(mia.length, 'tema', 'temas')}${min.length ? `, de ${Math.min(...min)} a ${Math.max(...min)} BPM` : ''}.</p><ol class="mia">${mia.map((x, i) => `<li><span>${i + 1}</span><span class="num">${x.b || '–'}</span><span><b>${esc(x.t)}</b><br>${esc(x.a)}${ficha(x)}</span><span><button data-sube="${i}" aria-label="Subir ${esc(x.t)}" ${i ? '' : 'disabled'}>↑</button><button data-saca="${i}" aria-label="Sacar ${esc(x.t)}">×</button></span></li>`).join('')}</ol>` : ''}</section>${llevar()}
   <h2>Remixes, extended y mashups</h2><p class="nota">${plural(l.length, 'versión', 'versiones')} con enlace directo a Spotify; en los otros servicios abre la búsqueda. El número grande es el BPM.</p>
   <div class="seg" role="group" aria-label="Tipo de versión">${[['', 'Todas'], ...TIPOS.map(x => [x, x])].map(([k, x]) => `<button data-tv="${k}" aria-pressed="${E.tv === k}">${x}</button>`).join('')}</div>`
-  + (l.length ? cortar(l, t => `<li class="tema"><div class="izq">${foto(t)}<div class="num">${bpm(t) || '–'}<small>BPM</small></div></div><div><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div>${t.rt ? `<div class="rep">▶ <b>${N(t.rt)}</b> en total en Spotify</div>` : ''}<div class="d"><mark>${esc(t.y)}</mark> ${esc(t.g)}${t.f ? ' · Salió el ' + esc(t.f.split('-').reverse().join('/')) : ''}</div>${servicios(t)}</div>${acciones(t)}</li>`) : vacio('No hay versiones con estos filtros. Probá con otro género.'));
+  + (l.length ? cortar(l, t => `<li class="tema"><div class="izq">${foto(t)}<div class="num">${bpm(t) || '–'}<small>BPM</small></div></div><div><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div>${ficha(t)}${t.rt ? `<div class="rep">▶ <b>${N(t.rt)}</b> en total en Spotify</div>` : ''}<div class="d"><mark>${esc(t.y)}</mark> ${esc(t.g)}${t.f ? ' · Salió el ' + esc(t.f.split('-').reverse().join('/')) : ''}</div>${servicios(t)}${combina(t)}</div>${acciones(t)}</li>`) : vacio('No hay versiones con estos filtros. Probá con otro género.'));
+}
+
+/* Pasar las listas a otras apps y a Serato */
+let rutas = [], carpeta = '', queSerato = 'lista', faltan = [], msjS = '';
+function llevar() {
+  if (typeof Llevar !== 'object') return '';
+  const csv = mia.length ? `<section class="arm"><h2>Pasar la lista a cualquier streaming</h2><p class="nota">Bajá el archivo o copiá el texto y pegalo en TuneMyMusic o Soundiiz: son servicios de otras empresas que crean la playlist en Spotify, Apple Music, YouTube Music, Deezer, TIDAL o Amazon Music. Sus planes gratis tienen un límite de temas.</p><div class="seg">${propia ? '<button class="bt p" data-x="csv">Bajar archivo (.csv)</button>' : ''}<button data-x="texto">Copiar como texto</button></div></section>` : '';
+  if (!propia) return csv + '<p class="nota">Las carpetas para Serato se arman desde la versión pública o desde la app de Windows.</p>';
+  if (!('webkitdirectory' in document.createElement('input')) || !PC) return csv + '<p class="nota">Las carpetas para Serato se arman desde la PC, donde tenés la música.</p>';
+  return csv + `<section class="arm"><h2>Carpetas para Serato</h2><p class="nota">Busco en tu música los temas de la app y armo las carpetas con los que ya tenés. Solo se leen los nombres de los archivos, y no salen de tu PC. La app no descarga canciones.</p>
+  <div class="ctl"><label>Organizar <select id="queS"><option value="lista" ${queSerato === 'lista' ? 'selected' : ''}>Mi lista, por género</option><option value="int" ${queSerato === 'int' ? 'selected' : ''}>Mi lista, por intensidad</option><option value="cam" ${queSerato === 'cam' ? 'selected' : ''}>Mi lista, por tonalidad Camelot</option><option value="rank" ${queSerato === 'rank' ? 'selected' : ''}>Los rankings del lugar elegido</option></select></label></div>
+  <div class="ctl"><label>1. Tu carpeta de música <input type="file" id="mus" webkitdirectory multiple></label></div>${rutas.length ? `<p class="nota">${plural(rutas.length, 'archivo leído', 'archivos leídos')} de “${esc(rutas[0].split('/')[0])}”.</p>` : ''}
+  <div class="ctl"><label>2. Dónde está esa carpeta <input type="text" id="dondeS" value="${esc(carpeta)}" placeholder="C:\\Users\\Mateo\\Music" spellcheck="false" autocomplete="off"></label></div><p class="nota">En el Explorador de Windows, entrá a la carpeta, tocá la barra de dirección y copiá lo que dice.</p>
+  <button class="bt p" data-x="serato">Armar carpetas</button><p class="nota" role="status">${esc(msjS)}</p>
+  ${faltan.length ? `<details class="ver"><summary>Ver los ${N(faltan.length)} que no encontré en tu música</summary><button class="bt" data-x="faltan">Copiar esta lista</button><ol>${faltan.slice(0, 300).map(x => `<li>${esc(x.a)} - ${esc(x.t)}</li>`).join('')}</ol></details>` : ''}
+  <details class="ver"><summary>Cómo pasarlas a Serato</summary><p class="nota">Cerrá Serato y hacé una copia de la carpeta “_Serato_”. Descomprimí el archivo y copiá lo que trae en “_Serato_\\Subcrates”: está en Música si tus temas están en el disco C, o en la raíz del disco si están en otro. Al abrir Serato aparece la carpeta “Radar”.</p></details></section>`;
+}
+function bajarArchivo(datos, nombre, tipo) { const u = URL.createObjectURL(new Blob([datos], { type: tipo })), a = document.createElement('a'); a.href = u; a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000) }
+function armarSerato() {
+  const fin = m => { msjS = m; pintar() }; faltan = [];
+  if (!rutas.length) return fin('Primero elegí tu carpeta de música.');
+  if (!Llevar.rutaSerato(carpeta, rutas[0])) return fin(`Escribí la ruta completa de la carpeta “${rutas[0].split('/')[0]}”, por ejemplo C:\\Users\\Mateo\\${rutas[0].split('/')[0]}.`);
+  const T = D.temas.filter(t => t.tipo !== 'disco' && !t.nav), grupo = x => { if (queSerato === 'int') { const i = intensidad(x); return i ? `Intensidad ${i.n}` : 'Sin intensidad' } if (queSerato === 'cam') { const c = conQ(x).q?.[0]; return c ? c.padStart(3, '0') : 'Sin tonalidad' } return x.g || 'Otros' },
+    gr = queSerato !== 'rank' ? Object.entries(mia.filter(x => !x.d).reduce((o, x) => { (o[grupo(x)] ??= []).push(x); return o }, {})).sort((a, b) => a[0].localeCompare(b[0], 'es'))
+    : [['top', '1 Top general'], ['son', '2 Más sonadas'], ['bus', '3 Más buscadas'], ['ele', '4 Elegidas']].map(([k, n]) => [n, listaTop(k, T).filter(t => t.tipo !== 'disco').slice(0, 200).map(item)]);
+  const todos = [...new Map(gr.flatMap(g => g[1]).map(x => [x.k, x])).values()];
+  if (!todos.length) return fin(queSerato !== 'rank' ? 'Tu lista está vacía. Armala acá arriba o pasá temas desde Ranking.' : 'No hay rankings de este lugar todavía.');
+  const { si, no, archivos } = Llevar.juntar(todos, rutas), m = new Map(si.map(x => [x.t.k, Llevar.rutaSerato(carpeta, x.r)])); faltan = no;
+  if (!si.length) return fin(`Miré ${plural(archivos, 'archivo de música', 'archivos de música')} y no encontré ninguno de estos temas.`);
+  bajarArchivo(Llevar.carpetas('Radar', gr.map(([n, l]) => [n, l.map(x => m.get(x.k)).filter(Boolean)])), 'Radar para Serato.zip', 'application/zip');
+  fin(`Encontré ${N(si.length)} de ${N(todos.length)} temas en tu música. Se bajó “Radar para Serato.zip”.`);
 }
 
 /* Playlist en Spotify: usa el conector de Spotify de quien abre la página. Se crea una vez por toque, sin reintentos. */
@@ -208,22 +299,32 @@ const porNombre = l => l.sort((a, b) => a[1].localeCompare(b[1], 'es')), PAISES 
 function elegirLugar(k, v) {
   if (k === 'pais') { if (E.prov) guardar('ultima', { p: E.pais, v: E.prov }); const u = traer('ultima', null); E.pais = v; E.prov = u?.p === v && Object.hasOwn(provs(), u.v) ? u.v : ''; if (!v) guardar('sinlugar', true) }
   else { E.prov = v; if (!v) guardar('ultima', null) }
-  zonaSegunLugar(); ancla = null; cambia(); traerLugar() }
+  fuera = false; zonaSegunLugar(); ancla = null; cambia(); traerLugar() }
 let selDe = null;
 function pintarSelector(v) {
   $('zona').hidden = v === 'lugar';
   if (selDe === null) $('hp').innerHTML = '<option value="">Global (todo el mundo)</option>' + op(PAISES, '');
   if (selDe !== E.pais) { selDe = E.pais; const V = provincias(); $('hv').innerHTML = '<option value="">Todo el país</option>' + op(V, ''); $('l-hv').hidden = !V.length }
   $('hp').value = E.pais; $('hv').value = E.prov;
+  $('fuera').hidden = !E.pais; $('fuera').setAttribute('aria-pressed', fuera); $('fuera').textContent = fuera ? 'Volver a ' + (nomProv() || nomPais()) : 'Ver qué suena afuera';
 }
 function camposLugar() {
   const P = PAISES, V = provincias();
   return `<label for="pais">País</label><select id="pais"><option value="">Elegí tu país…</option>${op(P, E.pais)}</select>${E.pais && !V.length ? '' : `<label for="prov">Provincia, estado o región</label><select id="prov" ${E.pais ? '' : 'disabled'}><option value="">${E.pais ? 'Todo el país' : 'Primero elegí el país'}</option>${op(V, E.prov)}</select>`}`;
 }
 const lugar = () => `<div class="cue lug"><h2>¿Dónde vivís?</h2><p class="nota">Así te muestro lo que más se escucha en tu zona. Lo elegís vos: la app no usa tu ubicación.</p>${camposLugar()}<button class="bt p" data-x="lugar">Ver qué suena</button>${E.pais ? '' : '<button class="lk" data-x="sinlugar">Ver las tendencias globales</button>'}</div>`;
+// Datos de la última versión, para comprobar que el archivo bajado es el original.
+let version = null;
+const HUELLA = /^sha256:([0-9a-f]{64})$/;
+async function traerVersion() {
+  if (version || !propia) return; version = {};
+  try { const r = await fetch('https://api.github.com/repos/RICCHARD455/radar-musical/releases/latest'); if (!r.ok) throw 0; const x = await r.json(), a = x.assets.find(a => a.name === 'Radar-musical-Windows.exe'), s = HUELLA.exec(a?.digest || '')?.[1]; if (s) version = { v: String(x.tag_name).slice(0, 20), s, d: String(x.published_at).slice(0, 10) } } catch { version = null; return }
+  if (vista() === 'descargar') pintar();
+}
+const huella = () => { traerVersion(); return version?.s ? `<details class="ver"><summary>Comprobar que el archivo es el original</summary><p class="nota">Versión ${esc(version.v)}. En la carpeta donde lo bajaste, abrí PowerShell y pegá:</p><pre class="hue">Get-FileHash .\\Radar-musical-Windows.exe</pre><p class="nota">Tiene que dar esta huella, sin importar las mayúsculas. Si no coincide, no lo abras:</p><pre class="hue">${esc(version.s)}</pre></details>` : '' };
 function descargar() {
   if (!propia) return '<div class="cue"><h2>Descargar la app</h2><p>Se descarga desde la versión pública en internet.</p></div>';
-  return `<div class="aju"><section><h2>Windows</h2><p class="nota">Un instalador para Windows 10 y 11 de 64 bits.</p><a class="bt p des" href="${RUTA_PC}">Descargar para Windows</a><p class="nota" style="margin-top:12px">Windows puede avisar que no conoce al autor, porque el instalador todavía no tiene firma digital paga. Descargalo solo desde acá.</p></section>
+  return `<div class="aju"><section><h2>Windows</h2><p class="nota">Un instalador para Windows 10 y 11 de 64 bits.</p><a class="bt p des" href="${RUTA_PC}">Descargar para Windows</a><p class="nota" style="margin-top:12px">Windows puede avisar que no conoce al autor, porque el instalador todavía no tiene firma digital paga. Descargalo solo desde acá.</p>${huella()}</section>
   <section><h2>Android</h2><ol><li>Abrí esta página en Chrome.</li><li>Tocá el menú ⋮ y después “Instalar app” o “Agregar a la pantalla principal”.</li></ol>${instalar ? '<button class="bt p" data-x="instalar">Instalar ahora</button>' : ''}</section>
   <section><h2>iPhone y iPad</h2><ol><li>Abrí esta página en Safari.</li><li>Tocá Compartir y después “Agregar a inicio”.</li></ol></section>
   <section><h2>Mac y Linux</h2><p class="nota">En Chrome o Edge, abrí el menú y elegí “Instalar Radar musical”.</p></section></div>`;
@@ -242,7 +343,7 @@ function ponerPais() {
   }
   if (c === 'ar') return;
   // Índice del país: el puesto en cada plataforma vale lo mismo que en el recolector, y se promedia.
-  const F = new Set(); for (const t of D.temas) for (const s of t.s) if (!s.parcial && s.k.endsWith('_' + c)) F.add(s.k);
+  const F = new Set(); for (const t of D.temas) for (const s of t.s) if (!s.parcial && !esBusqueda(s) && s.k.endsWith('_' + c)) F.add(s.k);
   for (const t of D.temas) { let v = 0; for (const s of t.s) if (F.has(s.k)) v += Math.max(0, 100 * (1 - Math.log(s.p) / Math.log(s.tot + 1))); if (v) t.i[c] = v / F.size }
   estPais = F.size ? '' : `Todavía no tengo el ranking de ${esc(nomPais())}. Se actualiza dos veces por día; mientras tanto, elegí “Global” arriba.`;
 }
@@ -316,7 +417,7 @@ let borrar = false, calAbierto = true;
 const txt = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
 const temaOk = x => x && typeof x === 'object' && txt(x.t, 300) ? { k: txt(x.k, 400) || cl({ t: txt(x.t, 300), a: txt(x.a, 300) }), t: txt(x.t, 300), a: txt(x.a, 300), b: x.b > 0 && x.b < 400 ? Math.round(x.b) : null, u: /^https:\/\//.test(x.u) ? txt(x.u, 300) : undefined, g: txt(x.g, 60), sp: /^[A-Za-z0-9]{22}$/.test(x.sp) ? x.sp : undefined, d: x.d ? 1 : undefined } : null;
 const listaOk = v => Array.isArray(v) ? v.slice(0, 500).map(temaOk).filter(Boolean) : [];
-const PREF = { z: /^(global|pais|prov|argentina|cordoba)$/, pais: /^([A-Z]{2})?$/, prov: /^[A-Z0-9]{0,4}$/, ord: /^(z|ac|f|r)$/, app: /^[a-z]{2}$/, tema: /^(light|dark)?$/, spw: /^(app|web)$/, ini: /^(novedades|canciones|ranking|vuelven|dj)$/, an: /^(\d{4}|antes)?$/, me: /^(0[1-9]|1[0-2])?$/, pd: /^(dia|semana|mes|anio)$/, tv: /^(Remix|Extended|Mashup|Enganchado|Otra versión)?$/, mom: /^(toda|previa|pista)$/, cant: /^(15|25|40)$/ };
+const PREF = { z: /^(global|pais|prov|argentina|cordoba)$/, pais: /^([A-Z]{2})?$/, prov: /^[A-Z0-9]{0,4}$/, ord: /^(z|ac|f|r)$/, top: /^(top|son|bus|ele|vos)$/, inte: /^[1-6]?$/, app: /^[a-z]{2}$/, tema: /^(light|dark)?$/, spw: /^(app|web)$/, ini: /^(novedades|canciones|ranking|vuelven|dj)$/, an: /^(\d{4}|antes)?$/, me: /^(0[1-9]|1[0-2])?$/, pd: /^(dia|semana|mes|anio)$/, tv: /^(Remix|Extended|Mashup|Enganchado|Otra versión)?$/, mom: /^(toda|previa|pista)$/, cant: /^(15|25|40)$/ };
 function prefOk(v) {
   const o = {}; for (const k in PREF) if (typeof v[k] === 'string' && PREF[k].test(v[k])) o[k] = v[k];
   for (const k of ['oc', 'conV']) if (typeof v[k] === 'boolean') o[k] = v[k];
@@ -387,11 +488,12 @@ async function conectar() {
 
 function pintar() {
   if (!D) return;
-  const v = vista(); let h = ''; filas = [];
+  const v = vista(); let h = ''; filas = []; paraMezclar = [];
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   pintarSelector(v); $('pdes').hidden = !propia || ENPC;
   $('gel').innerHTML = E.gen.map(g => `<button data-g="${esc(g)}" aria-label="Quitar ${esc(g)}">${esc(g)} ×</button>`).join('') + (E.gen.length > 1 ? '<button data-g="">Quitar todos</button>' : '');
   $('filtros').hidden = ['fuentes', 'ajustes', 'cuenta', 'lugar', 'descargar'].includes(v); v === 'ajustes' ? $('aj').setAttribute('aria-current', 'page') : $('aj').removeAttribute('aria-current'); $('cu').hidden = !hayCuenta; $('cu').textContent = ses() ? 'Cuenta' : 'Entrar';
+  if (faltaFondo()) traerFondo();
   document.documentElement.style.colorScheme = E.tema; pintarApps(); $('l-ord').hidden = v !== 'canciones';
   const T = D.temas.filter(pasa);
   if (v === 'novedades') h = novedades(T);
@@ -409,21 +511,31 @@ function pintar() {
     const falta = E.me && E.an !== 'antes' ? enA.filter(t => t.f.length < 7).length : 0;
     if (E.ord !== 'f') {
       const tot = E.ord === 'ac', l = masAMenos(P, tot ? t => enTotal(t) + vistasYT(t) : cuanto), c = tot ? 0 : P.filter(suenaAca).length, con = P.filter(t => enTotal(t) || vistasYT(t) || porDia(t)).length;
-      h = `<h2>${tot ? 'Más reproducidas en total' : 'Más reproducidas en ' + esc(LUGAR())}: ${esc(cual)}</h2><p class="nota">${plural(l.length, 'canción o disco', 'canciones y discos')}, de más a menos.${c ? ` Primero ${plural(c, 'la que suena', 'las que suenan')} hoy en ${E.z === 'prov' ? `${esc(nomProv())} (estimado con los rankings de ${esc(nomPais())})` : esc(LUGAR())}; después, por reproducciones y vistas en total.` : tot ? ' Suma Spotify y YouTube.' : ' Ninguna está hoy en los rankings: van por reproducciones y vistas en total.'}${con < l.length ? ` Las que no tienen dato van al final (${N(l.length - con)}).` : ''}</p>` + (l.length ? cortar(l, filaF) : vacio(E.gen.length ? 'No tengo canciones guardadas de este género en esta fecha. Arriba ves la búsqueda en internet: lo que encuentre aparece acá solo.' : 'No hay canciones para estos filtros.'));
+      h = `<h2>${tot ? 'Más reproducidas en total' : 'Más reproducidas en ' + esc(LUGAR())}: ${esc(cual)}</h2><p class="nota">${plural(l.length, 'canción o disco', 'canciones y discos')}, de más a menos.${c ? ` Primero ${plural(c, 'la que suena', 'las que suenan')} hoy en ${enProv() ? `${esc(nomProv())} (estimado con los rankings de ${esc(nomPais())})` : esc(LUGAR())}; después, por reproducciones y vistas en total.` : tot ? ' Suma Spotify y YouTube.' : ' Ninguna está hoy en los rankings: van por reproducciones y vistas en total.'}${con < l.length ? ` Las que no tienen dato van al final (${N(l.length - con)}).` : ''}</p>` + (l.length ? cortar(l, filaF) : vacio(E.gen.length ? 'No tengo canciones guardadas de este género en esta fecha. Arriba ves la búsqueda en internet: lo que encuentre aparece acá solo.' : 'No hay canciones para estos filtros.'));
     } else if (E.ord === 'f') {
       const l = P.filter(t => t.f).sort((a, b) => b.f.localeCompare(a.f) || peso(b) - peso(a)), s = P.filter(t => !t.f).sort((a, b) => peso(b) - peso(a));
       h = `<h2>${esc(cual[0].toUpperCase() + cual.slice(1))}: ${plural(l.length, 'canción o disco', 'canciones y discos')}</h2><p class="nota">Del más nuevo al más viejo. “Aprox.” es un año cargado a mano, sin verificar.${falta ? ` Hay ${N(falta)} más de ${E.an} sin mes confirmado: están en “Año completo”.` : ''}</p>` + (l.length ? cortar(l, filaF) : vacio('No hay canciones con fecha para estos filtros. Probá con el año completo o con más géneros.'));
       if (s.length && l.length <= n) h += `<h2>${N(s.length)} sin fecha exacta</h2><p class="nota">Suenan ahora, pero ninguna fuente informó todavía cuándo salieron.</p><ol>${s.map(filaF).join('')}</ol>`;
       else if (s.length) h += `<p class="nota">Al final de la lista hay ${N(s.length)} más sin fecha exacta.</p>`;
     }
-    h = cal + h;
+    h = cal + (completo ? '' : '<p class="nota">Cargando el resto del catálogo…</p>') + h;
   } else if (v === 'ranking') {
-    const l = masAMenos(T.filter(suenaAca));
-    h = `<h2>Lo que más suena en ${esc(LUGAR())}${E.z === 'prov' ? ' (estimado)' : ''}</h2><p class="nota">${E.z === 'prov' ? `No hay un ranking público por provincia o estado. Es una estimación: toma lo que suena en ${esc(nomPais())}, de artistas de cualquier lugar, y les da 50 % más de peso a los artistas de ${esc(nomProv())}. ${locales.size ? `Conozco ${N(locales.size)} artistas de ahí.` : estLoc}` : 'De más a menos reproducciones por día en Spotify. Los que suenan en otra plataforma y no tienen cifra van después, según su puesto.'}</p>`
-      + (l.length ? cortar(l, (t, i) => fila(t, `<div class="num">${i + 1}</div>`, dia(t) && dias(t.f) <= 30 ? '<mark>Estreno</mark> ' : '')) : vacio(estPais || 'Nada suena con estos filtros. Probá con otro género o con Global.'));
+    const donde = fuera ? 'afuera de ' + nomPais() : 'en ' + LUGAR(), est = enProv() ? ' (estimado)' : '', pocos = 'Nada con estos filtros. Probá con otro género o con Global.';
+    const prov = `No hay un ranking público por provincia o estado. Es una estimación: toma lo que suena en ${esc(nomPais())}, de artistas de cualquier lugar, y les da 50 % más de peso a los artistas de ${esc(nomProv())}. ${locales.size ? `Conozco ${N(locales.size)} artistas de ahí.` : estLoc}`;
+    const R = {
+      top: () => [listaTop('top', T), 'Top general ' + donde + est, 'Junta los puestos de todas las plataformas que tengo de ese lugar.' + (enProv() ? ' ' + prov : ''), estPais && !fuera ? estPais : pocos],
+      son: () => [listaTop('son', T), 'Lo que más suena ' + donde + est, enProv() ? prov : 'De más a menos reproducciones por día en Spotify. Los que suenan en otra plataforma y no tienen cifra van después, según su puesto.', estPais && !fuera ? estPais : pocos],
+      bus: () => [listaTop('bus', T), 'Lo más buscado ' + (zonaMundo() ? 'en el mundo' : 'en ' + nomPais()), 'Son las canciones que la gente más identificó con Shazam en los últimos 7 días.' + (enProv() ? ` Es de todo ${esc(nomPais())}: no hay dato de ${esc(nomProv())}.` : ''), D.temas.some(puestoBuscada) ? pocos : 'Todavía no hay datos de Shazam de este lugar.'],
+      vos: () => [listaTop('vos', T), 'Para vos', mia.length || Object.keys(guardadas).length ? 'Parecidas a las que elegiste, por género, artista, intensidad y de qué hablan. No repito las que ya tenés ni las escuchadas.' : 'Todavía no elegiste canciones: te muestro lo que más suena. Tocá + en las que te gusten y esto se va ajustando.', pocos],
+      ele: () => [listaTop('ele', T), 'Tus elegidas', 'Las que sumaste con el botón + a tu lista o a tus listas guardadas. Primero las que están en más listas; después, las que más suenan.', 'Todavía no elegiste canciones, o ninguna pasa estos filtros. Tocá + en cualquier tema y aparece acá.']
+    };
+    const [l, tit, nota, nada] = R[E.top]();
+    enRanking = l; tituloRanking = tit;
+    h = `<div class="seg" role="group" aria-label="Qué ranking ver">${[['top', 'Top general'], ['son', 'Más sonadas'], ['bus', 'Más buscadas'], ['ele', 'Elegidas'], ['vos', 'Para vos']].map(([k, x]) => `<button data-top="${k}" aria-pressed="${E.top === k}">${x}</button>`).join('')}</div><h2>${esc(tit)}</h2><p class="nota">${nota}</p>${l.length ? `<div class="ctl"><label>Pasar a mi lista <select id="cuantas">${[10, 25, 50, 100, 200].map(x => `<option ${x === cuantas ? 'selected' : ''} value="${x}">las primeras ${x}</option>`).join('')}</select></label><button class="bt p" data-x="pasar">Pasar a mi lista</button><a class="bt des" href="#dj">Ver mi lista (${N(mia.length)})</a></div><p class="nota" role="status">${esc(msj)}</p>` : ''}`
+      + (l.length ? cortar(l, (t, i) => fila(t, `<div class="num">${E.top === 'bus' ? puestoBuscada(t) : i + 1}</div>`, (dia(t) && dias(t.f) <= 30 ? '<mark>Estreno</mark> ' : '') + (fuera && !enMiPais(t) && E.top !== 'ele' ? `<mark class="aca">Todavía no suena en ${esc(nomPais())}</mark> ` : ''))) : vacio(nada));
   } else if (v === 'vuelven') {
     const M = { volvio: 'Volvió', sube: 'Está subiendo', buscada: 'La están buscando', suena: 'Sigue sonando' };
-    const l = masAMenos(T.filter(t => t.cl && suenaAca(t)));
+    const l = masAMenos(T.filter(t => t.cl && (suenaAca(t) || puestoBuscada(t))));
     h = `<h2>Canciones de 10 años o más que suenan hoy</h2><p class="nota">${D.diasHistorial >= 63 ? '“Volvió” compara la última semana con las 8 anteriores.' : `Por ahora marca lo que subió de un día al otro o lo que la gente busca en Shazam. Para confirmar que un tema volvió hacen falta 63 días guardados; van ${D.diasHistorial}.`}</p>`
       + (l.length ? cortar(l, t => fila(t, izqFecha(t), `<mark>${M[t.cl.e]}</mark> ${t.cl.m ? esc(t.cl.m) + ' · ' : ''}`, false)) : vacio(estPais || 'Ningún clásico con estos filtros.'));
   } else if (v === 'dj') h = dj();
@@ -432,16 +544,17 @@ function pintar() {
   else if (v === 'lugar') h = lugar();
   else if (v === 'descargar') h = descargar();
   else h = `<h2>De dónde salen los datos</h2><p class="nota">Ninguna playlist entra en los rankings: se leen fechas de lanzamiento, posiciones y reproducciones.</p><table><tr><th>Fuente</th><th>Datos del</th><th>Filas</th></tr>${D.fuentes.map(f => `<tr><td>${esc(f.n)}${f.nota ? `<div class="d">${esc(f.nota)}</div>` : ''}</td><td>${f.ok ? (f.dia ? fechaCorta(f.dia).join(' ') : 'sin fecha') : 'falló'}</td><td>${N(f.filas)}</td></tr>`).join('')}</table>
-    <h2>Lo que hay que saber</h2><p class="nota">Las reproducciones son de Spotify: las del último día publicado y el total acumulado mientras el tema estuvo en el ranking de esa zona. Por eso el total puede ser menor al que muestra Spotify.</p><p class="nota">“Solo año” es el año de edición que figura en el catálogo; en temas viejos puede ser una reedición. “Aprox.” es un año cargado a mano, sin verificar. El BPM sale de Spotify y puede venir al doble o a la mitad: la app lo ajusta en cumbia, RKT, urbano y cuarteto.</p><p class="nota">Shazam mide canciones que la gente quiere identificar; se muestra, pero no suma al ranking. TikTok, Amazon Music, TIDAL y SoundCloud no están incluidas como fuente.</p>`;
+    <h2>Lo que hay que saber</h2><p class="nota">Las reproducciones son de Spotify: las del último día publicado y el total acumulado mientras el tema estuvo en el ranking de esa zona. Por eso el total puede ser menor al que muestra Spotify.</p><p class="nota">“Solo año” es el año de edición que figura en el catálogo; en temas viejos puede ser una reedición. “Aprox.” es un año cargado a mano, sin verificar. La tonalidad, la energía, el baile y el ánimo salen de ReccoBeats, que no tiene todos los temas. Si falta la medición, la intensidad se estima por el promedio del género y lleva ≈; la tonalidad no se estima. “Habla de” sale de contar palabras en la letra, que se lee en LRCLIB y no se guarda: es aproximado. El BPM sale de Spotify o ReccoBeats y puede venir al doble o a la mitad: la app lo ajusta en cumbia, RKT, urbano y cuarteto.</p><p class="nota">Shazam mide canciones que la gente quiere identificar: tiene su propio ranking, “Más buscadas”, y no suma al top general. TikTok, Amazon Music, TIDAL y SoundCloud no están incluidas como fuente.</p>`;
   const nom = $('nom'), ant = nom?.value, foco = nom && document.activeElement === nom;
   $('lista').innerHTML = h;
   if (ant && $('nom')) { $('nom').value = ant; if (foco) $('nom').focus() }
   queueMicrotask(buscarAfuera.bind(null, false));
 }
 $('lista').addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove() }, true);
-$('lista').addEventListener('toggle', e => { if (e.target.id === 'cal') calAbierto = e.target.open }, true);
+$('lista').addEventListener('toggle', e => { const z = e.target; if (z.dataset?.mez && z.open && !z.lastElementChild.innerHTML) z.lastElementChild.innerHTML = htmlMezclas(paraMezclar[z.dataset.mez]); if (e.target.id === 'cal') calAbierto = e.target.open }, true);
 const cambia = () => { n = 100; guardar('pref', E); pintar() };
 const cambiaLista = m => { msj = m || ''; plUrl = ''; guardar('lista', mia); guardar('listas', guardadas); pintar(); };
+$('fuera').onclick = () => { fuera = !fuera; ancla = null; n = 100; pintar() };
 $('zona').onchange = e => elegirLugar(e.target.id === 'hp' ? 'pais' : 'prov', e.target.value);
 $('gen').onchange = () => { const g = $('gen').value; $('gen').value = ''; if (g === '*') E.gen = []; else if (g && !E.gen.includes(g)) E.gen = [...E.gen, g]; ancla = null; cambia() };
 $('fg').onsubmit = e => {
@@ -452,13 +565,17 @@ $('fg').onsubmit = e => {
 };
 $('gel').onclick = e => { const b = e.target.closest('button'); if (!b) return; E.gen = b.dataset.g ? E.gen.filter(x => x !== b.dataset.g) : []; ancla = null; cambia() };
 $('app').onchange = () => { const v = $('app').value; if (v !== 'varias') E.apps = v === 'todos' ? [...COD] : [v]; cambia() };
-for (const i of ['ord']) { $(i).value = E[i]; $(i).onchange = () => { E[i] = $(i).value; cambia() } }
+for (const i of ['ord', 'inte']) { $(i).value = E[i]; $(i).onchange = () => { E[i] = $(i).value; cambia() } }
 for (const i of ['oc']) { $(i).checked = E[i]; $(i).onchange = () => { E[i] = $(i).checked; cambia() } }
 $('q').oninput = () => { n = 100; pintar() };
 $('lista').onchange = e => { const i = e.target.id, sv = e.target.dataset.sv;
   if (i === 'pais' || i === 'prov') { elegirLugar(i, e.target.value); $(i)?.focus(); return }
   if (sv) { E.apps = sv === 'todos' ? (e.target.checked ? [...COD] : ['sp']) : COD.filter(k => k === sv ? e.target.checked : E.apps.includes(k)); revisarApps(); cambia(); $('lista').querySelector(`[data-sv=${sv}]`)?.focus(); return }
   if (i === 'tema' || i === 'ini' || i === 'spw') { E[i] = e.target.value; cambia(); $(i).focus(); return }
+  if (i === 'mus') { rutas = [...e.target.files].map(f => f.webkitRelativePath).filter(Boolean); msjS = ''; faltan = []; return pintar() }
+  if (i === 'dondeS') { carpeta = e.target.value.slice(0, 400); return }
+  if (i === 'queS') { queSerato = e.target.value; return }
+  if (i === 'cuantas') { cuantas = +e.target.value; return }
   if (i === 'mom' || i === 'cant') E[i] = e.target.value; else if (i === 'conV') E.conV = e.target.checked; else return; guardar('pref', E) };
 $('lista').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -466,6 +583,7 @@ $('lista').onclick = async e => {
   if (b.id === 'mas') { n += 40; return pintar() }
   if (d.an !== undefined) { E.an = d.an; E.me = ''; cambia(); if (d.an && !$('lista').querySelector('[data-me]')) { calAbierto = false; pintar(); $('cal').scrollIntoView({ block: 'center' }) } else $('lista').querySelector(`[data-an="${d.an}"]`)?.focus({ preventScroll: true }); return }
   if (d.me !== undefined) { E.me = d.me; calAbierto = false; cambia(); $('cal').scrollIntoView({ block: 'center' }); return }
+  if (d.top) { E.top = d.top; cambia(); $('lista').querySelector(`[data-top=${d.top}]`)?.focus({ preventScroll: true }); return }
   if (d.pd) { E.pd = d.pd; ancla = null; return cambia() }
   if (d.ir) { ancla = d.ir; n = 100; return pintar() }
   if (d.tv !== undefined) { E.tv = d.tv; return cambia() }
@@ -476,6 +594,10 @@ $('lista').onclick = async e => {
   const g = $('gua')?.value;
   if (d.x === 'lugar') { if (!E.pais) { $('pais').focus(); return } return seguirInicio() }
   if (d.x === 'sinlugar') { E.z = 'global'; guardar('sinlugar', true); guardar('pref', E); return seguirInicio() }
+  if (d.x === 'pasar') { const ya = new Set(mia.map(x => x.k)), l = enRanking.slice(0, cuantas).filter(t => t.tipo !== 'disco').map(item).filter(x => !ya.has(x.k) && ya.add(x.k)), cabe = Math.max(0, 500 - mia.length); mia.push(...l.slice(0, cabe)); return cambiaLista(l.length > cabe ? 'La lista llegó al máximo de 500 temas.' : l.length ? `Sumé ${plural(l.length, 'tema', 'temas')} de “${tituloRanking}”.` : 'Esos temas ya estaban en tu lista.') }
+  if (d.x === 'csv') return bajarArchivo(Llevar.csv(mia), 'Radar musical.csv', 'text/csv;charset=utf-8');
+  if (d.x === 'texto' || d.x === 'faltan') { let ok = true; try { await navigator.clipboard.writeText(Llevar.texto(d.x === 'texto' ? mia : faltan)) } catch { ok = false } const m = ok ? 'Lista copiada.' : 'El navegador no dejó copiar.'; d.x === 'texto' ? msj = m : msjS = m; return pintar() }
+  if (d.x === 'serato') { carpeta = $('dondeS').value.slice(0, 400); queSerato = $('queS').value; return armarSerato() }
   if (d.x === 'instalar') { instalar?.prompt(); instalar = null; return }
   if (d.x === 'armar') { const l = armar(); if (l.length) mia = l; cambiaLista(l.length ? (l.length < +E.cant ? `Encontré ${l.length} temas con BPM para estos filtros.` : '') : 'No hay temas con BPM para estos filtros. Probá con más géneros o con “Global” arriba.') }
   if (d.x === 'oidas0') { if (!borrar) { borrar = true; pintar(); return } borrar = false; oidas = new Set(); guardar('oidas', []); msj = 'Listo, no queda ninguna marcada.'; pintar() }
@@ -557,13 +679,17 @@ function listarGeneros() {
   const op = g => `<option value="${esc(g)}">${esc(g)} (${N(c[g])})</option>`, otros = Object.keys(c).filter(g => !primero.includes(g) && g !== 'Otros').sort((a, b) => a.localeCompare(b));
   $('gen').innerHTML = `<option value="">Elegir de la lista…</option><option value="*">Todos los géneros</option><optgroup label="Más usados">${primero.map(op).join('')}</optgroup><optgroup label="Todos, de la A a la Z">${otros.map(op).join('')}${c.Otros ? op('Otros') : ''}</optgroup>`;
 }
-let completo = false;
+let completo = false, fondoPedido = false, traerFondo = () => {};
+// En el celular el catálogo de 30 años (varios MB) se baja recién al buscar o entrar en Canciones.
+const faltaFondo = () => !fondoPedido && (vista() === 'canciones' || !!$('q').value.trim() || E.gen.length > 0);
 // Los datos bajados se revisan uno por uno: lo que no tiene la forma esperada no llega a la pantalla.
 const FECHA = /^\d{4}(-\d\d(-\d\d)?)?$/, num = x => x == null || Number.isFinite(x);
 const normal = l => (Array.isArray(l) ? l : []).filter(t => {
   if (!t || typeof t.t !== 'string' || typeof t.a !== 'string') return false;
   if (t.f && !FECHA.test(t.f)) t.f = null; if (t.c && typeof t.c !== 'string') delete t.c; if (t.yt && !/^[\w-]{11}$/.test(t.yt)) delete t.yt; if (t.sp && !/^[A-Za-z0-9]{22}$/.test(t.sp)) delete t.sp;
   for (const k of ['b', 'r', 'rt', 'vt', 'antesDe']) if (!num(t[k])) delete t[k];
+  if (t.q && !(Array.isArray(t.q) && t.q.length === 4 && (t.q[0] === null || /^([1-9]|1[0-2])[AB]$/.test(t.q[0])) && t.q.slice(1).every(x => x >= 0 && x <= 100))) delete t.q;
+  if (t.h && !(Array.isArray(t.h) && t.h.every(x => typeof x === 'string' && x.length < 20))) delete t.h;
   t.g = String(t.g ?? 'Otros'); t.s = (Array.isArray(t.s) ? t.s : []).filter(s => typeof s.k === 'string' && s.p > 0 && s.tot > 0 && ['p', 'tot', 'c', 'r', 'ac', 'v', 'd'].every(k => num(s[k])) && (!s.dd || FECHA.test(s.dd))); t.i ??= {}; t.tipo = t.tipo === 'disco' ? 'disco' : 'tema'; return true;
 });
 function arrancar() {
@@ -589,7 +715,8 @@ Promise.all([bajar('data/radar.json'), bajar('data/dj.json').catch(() => [])]).t
   if (!E.pais && !traer('sinlugar', false) && (!location.hash || location.hash === '#cuenta') && modo === 'entrar' && !aviso) { history.replaceState(null, '', '#lugar'); try { const c = new Intl.Locale(navigator.language).region; if (c && Object.hasOwn(LUGARES, c)) { E.pais = c; E.z = 'pais' } } catch {} }
   arrancar(); traerLugar(); conectar();
   // El resto del catálogo llega después, sin frenar la primera pantalla.
-  bajar('data/fondo.json').then(f => { sacarPais(); const ya = new Set(D.temas.map(t => t.id + t.tipo)); D.temas = D.temas.concat(normal(f).filter(t => !ya.has(t.id + t.tipo))); completo = true; ponerPais(); listarGeneros(); if (!['cuenta', 'ajustes', 'fuentes', 'lugar', 'descargar'].includes(vista())) pintar() }).catch(() => { completo = true; pintar() });
+  traerFondo = () => { if (fondoPedido) return; fondoPedido = true; bajar('data/fondo.json').then(f => { sacarPais(); const ya = new Set(D.temas.map(t => t.id + t.tipo)); D.temas = D.temas.concat(normal(f).filter(t => !ya.has(t.id + t.tipo))); completo = true; mediaG = porSp = null; ponerPais(); listarGeneros(); if (!['cuenta', 'ajustes', 'fuentes', 'lugar', 'descargar'].includes(vista())) pintar() }).catch(() => { completo = true; pintar() }); };
+  if (PC || faltaFondo()) traerFondo();
 }).catch(() => { $('res').textContent = 'No se pudieron cargar los datos. Revisá la conexión y volvé a abrir la página.' });
 if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

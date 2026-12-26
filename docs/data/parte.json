@@ -1,28 +1,43 @@
 {
- "dia": "2026-12-25",
+ "dia": "2026-12-26",
  "destacados": [
-  "217 estrenos nuevos: Solo Yo Sentí Amor / Mi Marciana (En Vivo) (Los Herrera), No Podrás (Arena Buenos Aires 2026) (La K'onga), HOMELESS (STILLZ), La expresión máxima del tango (Remasterizado 2026) (Roberto Goyeneche) y más.",
+  "233 estrenos nuevos: Korin (feat. Burna Boy) (Seyi Vibez), Dualingo (Feid), will u still be dere? (ktmelodies), Cómo Era? Vol. 1 (Tal Vez, Comerte a Besos, Hasta la Luna) (Micanu) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
-  "Los que más subieron: Otra Noche en Miami (Bad Bunny) +53, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, Otra Como Tu (Los del Fuego) +33.",
-  "Clásicos que suben: Irresponsables (Babasonicos), Bicho de Ciudad (Los Piojos), More (Zion)."
+  "Los que más subieron: La Diabla (DesaKTa2) +90, VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo (Max Carra) +77, QUE ME FALTE TODO (Luck Ra) +67.",
+  "Clásicos que suben: Amores Como el Nuestro (Los Charros), Lo Mejor del Amor (Rodrigo), Jurabas Tu (Los del Fuego)."
  ],
  "fallas": [],
  "estrenos": [
   {
-   "t": "Solo Yo Sentí Amor / Mi Marciana (En Vivo)",
-   "a": "Los Herrera & Dale Q' Va",
-   "g": "Cuarteto",
-   "f": "2026-12-24",
-   "ar": 1,
-   "cba": 1
+   "t": "Korin (feat. Burna Boy)",
+   "a": "Seyi Vibez",
+   "g": "Otros",
+   "f": "2026-12-17"
   },
   {
-   "t": "No Podrás (Arena Buenos Aires 2026)",
-   "a": "La K'onga & Valentino Merlo",
-   "g": "Cuarteto",
-   "f": "2026-12-23",
-   "ar": 1,
-   "cba": 1
+   "t": "Dualingo",
+   "a": "Feid & Álvaro Díaz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "will u still be dere?",
+   "a": "ktmelodies",
+   "g": "Electrónica",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Cómo Era? Vol. 1 (Tal Vez, Comerte a Besos, Hasta la Luna)",
+   "a": "Micanu & Luke",
+   "g": "Salsa y tropical",
+   "f": "2026-12-17",
+   "ar": 1
+  },
+  {
+   "t": "Boots Via Sgidongo (feat. D33CEE & Mission)",
+   "a": "Shaun 012 & Sleazy027",
+   "g": "Afrobeat y africana",
+   "f": "2026-12-18"
   },
   {
    "t": "HOMELESS",
@@ -46,30 +61,9 @@
    "ar": 1
   },
   {
-   "t": "After Pary",
-   "a": "El Sobrino",
-   "g": "RKT y turreo",
-   "f": "2026-12-24",
-   "ar": 1
-  },
-  {
    "t": "Ángel",
    "a": "Coty Hernández",
    "g": "Cumbia",
-   "f": "2026-12-24",
-   "ar": 1
-  },
-  {
-   "t": "Cuéntale (En Vivo en Chascomús)",
-   "a": "Los Charros",
-   "g": "Cumbia",
-   "f": "2026-12-24",
-   "ar": 1
-  },
-  {
-   "t": "Los Daños No Llegan Solos",
-   "a": "Salta La Banca",
-   "g": "Rock nacional",
    "f": "2026-12-24",
    "ar": 1
   },
@@ -95,32 +89,16 @@
    "ar": 1
   },
   {
-   "t": "Carnaval Decadente",
-   "a": "Los Auténticos Decadentes",
-   "g": "Rock nacional",
-   "f": "2026-12-23",
-   "ar": 1
-  },
-  {
-   "t": "El Circo de Maximo",
-   "a": "salas flaco",
+   "t": "dorlaro folygun manipura gibier",
+   "a": "keraconstantine",
    "g": "Trap y rap",
-   "f": "2026-12-23",
-   "ar": 1
+   "f": "2026-12-26"
   },
   {
-   "t": "Su Fiel Admirador (Remix)",
-   "a": "Bauti Mascia, Agapornis & Meri Deal",
-   "g": "Cumbia",
-   "f": "2026-12-23",
-   "ar": 1
-  },
-  {
-   "t": "EL TRAP DE LA CITY II",
-   "a": "Lucho SSJ",
-   "g": "Latina",
-   "f": "2026-12-17",
-   "ar": 1
+   "t": "Tiki Taka",
+   "a": "TOMYDRIP, Frijo, H Miller & 7KIEF",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-26"
   },
   {
    "t": "AK47",
@@ -135,15 +113,69 @@
    "f": "2026-12-25"
   },
   {
+   "t": "CAMMINO PER MOSCOVA (Remix)",
+   "a": "Pucho, Emi Blue & Mia",
+   "g": "Trap y rap",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Doubting Thomas",
+   "a": "Bismark music",
+   "g": "Cantautor y folk",
+   "f": "2026-12-25"
+  },
+  {
    "t": "El Padrino",
    "a": "Myke Towers",
    "g": "Reggaetón y urbano",
    "f": "2026-12-25"
   },
   {
+   "t": "FINO",
+   "a": "1717177x & samp filtra",
+   "g": "Latina",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "FINO (Leaked Version)",
+   "a": "1717177x & samp filtra",
+   "g": "Latina",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "IMPULSIVE (Acoustic)",
+   "a": "Thekidszn",
+   "g": "Pop",
+   "f": "2026-12-25"
+  },
+  {
    "t": "JUSTIN QUILES | Espacio Sonoro",
    "a": "Justin Quiles & Espacio Sonoro",
    "g": "Latina",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Last Song We Danced To (Slowed Down)",
+   "a": "Cheat Codes",
+   "g": "Electrónica",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Last Song We Danced To (Sped Up)",
+   "a": "Cheat Codes",
+   "g": "Electrónica",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "MINISTRO L.H",
+   "a": "MC Cabelinho",
+   "g": "Trap y rap",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "NATSUME",
+   "a": "indigo la End & Hindia",
+   "g": "J-pop y anime",
    "f": "2026-12-25"
   },
   {
@@ -154,7 +186,7 @@
   },
   {
    "t": "POBRES DIABLOS",
-   "a": "SHARAPOVA, ANMI & Came Beats",
+   "a": "Sharapova, Anmi & Came Beats",
    "g": "Reggaetón y urbano",
    "f": "2026-12-25"
   },
@@ -171,6 +203,12 @@
    "f": "2026-12-25"
   },
   {
+   "t": "The Boy Who Lived (from \"Harry Potter and the Philosopher's Stone\")",
+   "a": "Hans Zimmer, Kara Talve & Anže Rozman",
+   "g": "Otros",
+   "f": "2026-12-25"
+  },
+  {
    "t": "Theeraadhey (From \"Gladiators\")",
    "a": "G. V. Prakash Kumar, Anirudh Ravichander & Madhan Karky",
    "g": "Otros",
@@ -183,6 +221,30 @@
    "f": "2026-12-25"
   },
   {
+   "t": "Yo Quisiera Ser",
+   "a": "Los Vaguens",
+   "g": "Indie y alternativo",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Безумный Паша",
+   "a": "Олег Семёнов, Ксения Лиходеева, Соня Белькевич & Крестов",
+   "g": "Otros",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Весь этот мир (IZOTOV & gotlucky Day Zero Remix)",
+   "a": "NEMIGA & Дорогой Дневник",
+   "g": "Pop",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Халифа",
+   "a": "Словетский & Icegergert",
+   "g": "Trap y rap",
+   "f": "2026-12-25"
+  },
+  {
    "t": "Asot 1309 - A State of Trance Episode 1309 (DJ Mix) [Top 50 of 2026]",
    "a": "Armin van Buuren",
    "g": "Trance",
@@ -191,78 +253,6 @@
   {
    "t": "Baahon Ke Darmiyan (From \"Khamoshi - The Musical\" / Progressive House)",
    "a": "Alka Yagnik, Hariharan, Jatin - Lalit & Sachin Gupta",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Casi Siempre Estoy Pensando en Ti",
-   "a": "Oscar Maydon & Canelos Jrs",
-   "g": "Regional mexicano",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "COMPA COLETO (con_el_cole)",
-   "a": "ARIA VEGA & Beéle",
-   "g": "Reggaetón y urbano",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Dil Ka Rishta (Trending Version)",
-   "a": "Alka Yagnik, Udit Narayan, Kumar Sanu & Nadeem - Shravan",
-   "g": "Pop",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Gloria in Excelsis Deo",
-   "a": "Chance the Rapper",
-   "g": "Trap y rap",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Hamsafar Ke Liye (From \"Jaal: The Trap\" / Remix)",
-   "a": "Alka Yagnik, Anand Raj Anand, Sameer & Sachin Gupta",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Hold on Tight (Zac Power Soundtrack)",
-   "a": "Tones And I",
-   "g": "Pop",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Kehna Hi Kya (From \"Bombay\" / Remix)",
-   "a": "Chitra, A. R. Rahman, Mehboob & Sachin Gupta",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Me Patina El Coco",
-   "a": "Cheluis & Luis R Conriquez",
-   "g": "Regional mexicano",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Medley Passar de Foguetão",
-   "a": "Mc Don Juan & Perera DJ",
-   "g": "Brasileña",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "mi favorita cosa (ISA) [feat. Carlos Vives]",
-   "a": "Yera, Maisak & Komadre Bullerengue",
-   "g": "Latina",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Resenha 071 (feat. Dlima7, Netto Brito, Sofia Reis, Camila Miranda, Davi Motta, Ana Liz, Du Love, Psirico, Gaab, MC Kevinho, J. Eskine, Iguzin, MC Jvila, MC Dricka & Milsinho Toque Dez)",
-   "a": "DG e Batidão Stronda, Léo Santana, Mc Don Juan & MC PH",
-   "g": "Brasileña",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Silsila Ye Chahat Ka (From \"Devdas\" / Remix)",
-   "a": "Shreya Ghoshal, Ismail Darbar, Nusrat Badr & Sachin Gupta",
    "g": "Árabe, India y Turquía",
    "f": "2026-12-24"
   }
@@ -306,6 +296,13 @@
    "ar": 1
   },
   {
+   "t": "Amanece",
+   "a": "Anuel AA & Haze",
+   "g": "Trap y rap",
+   "f": "2018-12-14",
+   "ar": 1
+  },
+  {
    "t": "Instagram (feat. Blessd & Wisin)",
    "a": "Anuel AA, Blessd, Wisin",
    "g": "Trap y rap",
@@ -313,20 +310,20 @@
    "ar": 1
   },
   {
-   "t": "Amanece",
-   "a": "Anuel AA & Haze",
-   "g": "Trap y rap",
-   "f": "2018-12-14",
-   "ar": 1,
-   "sube": 1
-  },
-  {
    "t": "KOKO",
    "a": "Omar Courtz",
    "g": "Reggaetón y urbano",
    "f": "2026-02-19",
+   "ar": 1
+  },
+  {
+   "t": "La Carretera / Quien Dice (En Vivo)",
+   "a": "DesaKTa2 & El Lauti",
+   "g": "Cuarteto",
+   "f": "2026-11-10",
    "ar": 1,
-   "sube": 1
+   "cba": 1,
+   "sube": 3
   },
   {
    "t": "Los Diablos",
@@ -334,24 +331,87 @@
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
-  },
-  {
-   "t": "De Lejitos - Remix",
-   "a": "Jay Wheeler & Omar Courtz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-05-28",
-   "ar": 1,
-   "sube": 1
   }
  ],
  "suben": [
   {
-   "t": "Otra Noche en Miami",
-   "a": "Bad Bunny",
-   "g": "Reggaetón y urbano",
-   "f": "2018",
+   "t": "La Diabla",
+   "a": "DesaKTa2",
+   "g": "Cuarteto",
+   "f": "2024-07-26",
    "ar": 1,
+   "cba": 1,
+   "sube": 90
+  },
+  {
+   "t": "VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo",
+   "a": "Max Carra & Lira",
+   "g": "Cumbia",
+   "f": "2025-06-12",
+   "ar": 1,
+   "sube": 77
+  },
+  {
+   "t": "QUE ME FALTE TODO",
+   "a": "Luck Ra & Abel Pintos",
+   "g": "Cuarteto",
+   "f": "2023-10-25",
+   "ar": 1,
+   "cba": 1,
+   "sube": 67
+  },
+  {
+   "t": "For Fun / Cicatrices / Pensamientos (En Vivo en la Plaza de la Música)",
+   "a": "Q' Lokura",
+   "g": "Cuarteto",
+   "f": "2026-03-05",
+   "ar": 1,
+   "cba": 1,
+   "sube": 65
+  },
+  {
+   "t": "No Puedo Fingirlo",
+   "a": "Ulises Bueno & DesaKTa2",
+   "g": "Cuarteto",
+   "f": "2024-03-08",
+   "ar": 1,
+   "cba": 1,
    "sube": 53
+  },
+  {
+   "t": "HOLA PERDIDA",
+   "a": "Luck Ra & KHEA",
+   "g": "Cuarteto",
+   "f": "2024-01-05",
+   "ar": 1,
+   "cba": 1,
+   "sube": 53
+  },
+  {
+   "t": "No se va",
+   "a": "La T y la M",
+   "g": "Cumbia",
+   "f": "2023-04-13",
+   "ar": 1,
+   "sube": 50
+  },
+  {
+   "t": "Cuidado Que Te Supero",
+   "a": "Q' Lokura & Los Herrera",
+   "g": "Cuarteto",
+   "f": "2024-01-20",
+   "ar": 1,
+   "cba": 1,
+   "sube": 47
+  },
+  {
+   "t": "Necio (En Vivo)",
+   "a": "Simon Aguirre",
+   "g": "Cuarteto",
+   "f": "2026-10-20",
+   "ar": 1,
+   "cba": 1,
+   "sube": 46
   },
   {
    "t": "Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo)",
@@ -360,81 +420,33 @@
    "f": null,
    "ar": 1,
    "sube": 45
-  },
-  {
-   "t": "Otra Como Tu",
-   "a": "Los del Fuego",
-   "g": "Cumbia",
-   "f": "2019-08-09",
-   "ar": 1,
-   "sube": 33
-  },
-  {
-   "t": "Para La Gilada (Remix)",
-   "a": "Meta Guacha, Callejero Fino & BM",
-   "g": "Cumbia",
-   "f": "2026-06-03",
-   "ar": 1,
-   "sube": 31
-  },
-  {
-   "t": "Si No Es Muy Tarde - Versión Cumbia",
-   "a": "Luciano Pereyra, Ezequiel Y La Clave, Un Poco de Ruido & Pinky SD",
-   "g": "Cumbia",
-   "f": "2025-04-04",
-   "ar": 1,
-   "sube": 27
-  },
-  {
-   "t": "NUBES",
-   "a": "De La Rose & Omar Courtz",
-   "g": "Reggaetón y urbano",
-   "f": "2025-03-27",
-   "ar": 1,
-   "sube": 27
-  },
-  {
-   "t": "Superestrella (En Vivo)",
-   "a": "DesaKTa2",
-   "g": "Cuarteto",
-   "f": "2026-05-05",
-   "ar": 1,
-   "cba": 1,
-   "sube": 24
-  },
-  {
-   "t": "Orion",
-   "a": "Boza & ELENA ROSE",
-   "g": "Reggaetón y urbano",
-   "f": "2024-05-16",
-   "ar": 1,
-   "sube": 24
-  },
-  {
-   "t": "Vuelve",
-   "a": "Anuel AA",
-   "g": "Trap y rap",
-   "f": "2026-10-09",
-   "ar": 1,
-   "sube": 23
-  },
-  {
-   "t": "Dardos",
-   "a": "Romeo Santos & Prince Royce",
-   "g": "Pop",
-   "f": "2025-11-27",
-   "ar": 1,
-   "sube": 23
   }
  ],
  "clasicos": [
   {
-   "t": "Irresponsables",
-   "a": "Babasonicos",
-   "g": "Rock nacional",
-   "f": "2003-10-19",
+   "t": "Amores Como el Nuestro",
+   "a": "Los Charros & Daniel Cardozo",
+   "g": "Cumbia",
+   "f": "1996-10-01",
    "ar": 1,
-   "sube": 36
+   "sube": 84
+  },
+  {
+   "t": "Lo Mejor del Amor",
+   "a": "Rodrigo & The La Planta",
+   "g": "Cuarteto",
+   "f": "2009",
+   "ar": 1,
+   "cba": 1,
+   "sube": 65
+  },
+  {
+   "t": "Jurabas Tu",
+   "a": "Los del Fuego",
+   "g": "Cumbia",
+   "f": null,
+   "ar": 1,
+   "sube": 44
   },
   {
    "t": "Bicho de Ciudad",
@@ -445,68 +457,52 @@
    "sube": 35
   },
   {
-   "t": "More",
-   "a": "Zion, Jory Boy, Ken-Y",
-   "g": "Reggaetón y urbano",
-   "f": "2012-08-20",
+   "t": "Muero Por Ti",
+   "a": "La Repandilla & Valesk' Naconda",
+   "g": "Cumbia",
+   "f": "2011-12-21",
+   "ar": 1,
+   "sube": 31
+  },
+  {
+   "t": "Voy a Olvidarme de Mí",
+   "a": "Mário Luis",
+   "g": "Cumbia",
+   "f": "2007",
+   "ar": 1,
+   "sube": 27
+  },
+  {
+   "t": "Se Parece Más A Ti",
+   "a": "Jambao",
+   "g": "Cumbia",
+   "f": "2007",
    "ar": 1,
    "sube": 26
   },
   {
-   "t": "Me Gusta",
-   "a": "Ciro y los Persas",
-   "g": "Rock nacional",
-   "f": "2012-11-19",
+   "t": "Eterno Amor",
+   "a": "Los Manseros Santiagueños",
+   "g": "Folklore",
+   "f": "2008-01-02",
    "ar": 1,
-   "sube": 24
+   "sube": 25
   },
   {
-   "t": "Sola (Remix) [feat. Daddy Yankee, Wisin, Farruko & Zion & Lennox]",
-   "a": "Anuel AA, Daddy Yankee, Zion & Lennox, Farruko, Wisin",
-   "g": "Trap y rap",
-   "f": "2016-12-02",
+   "t": "Aprenderás A Llorar",
+   "a": "Los Palmeras & Los Nocheros",
+   "g": "Cumbia",
+   "f": "2002",
    "ar": 1,
-   "sube": 23
+   "sube": 21
   },
   {
-   "t": "Todo un Palo",
-   "a": "Patricio Rey y sus Redonditos de Ricota",
-   "g": "Rock nacional",
-   "f": "1988-05-09",
+   "t": "La Noche Sin Tí",
+   "a": "Los Huayra",
+   "g": "Folklore",
+   "f": "2007-04-09",
    "ar": 1,
-   "sube": 23
-  },
-  {
-   "t": "A las Nueve",
-   "a": "No Te Va Gustar",
-   "g": "Rock nacional",
-   "f": "2001",
-   "ar": 1,
-   "sube": 18
-  },
-  {
-   "t": "Fanatica Sensual",
-   "a": "Plan B",
-   "g": "Reggaetón y urbano",
-   "f": "2014-08-25",
-   "ar": 1,
-   "sube": 15
-  },
-  {
-   "t": "La Bestia Pop",
-   "a": "Patricio Rey y sus Redonditos de Ricota",
-   "g": "Rock nacional",
-   "f": "1985-04-22",
-   "ar": 1,
-   "sube": 14
-  },
-  {
-   "t": "Había una Vez...",
-   "a": "Indio Solari & Los Fundamentalistas del Aire Acondicionado",
-   "g": "Rock nacional",
-   "f": "2013",
-   "ar": 1,
-   "sube": 13
+   "sube": 10
   }
  ]
 }

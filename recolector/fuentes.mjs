@@ -167,3 +167,21 @@ export async function youtube({ dia }) {
   return { lanzamientos: [], senales: r.items.map((v, i) => ({ ...partirVideo(v.snippet.title, v.snippet.channelTitle), lanzada: v.snippet.publishedAt.slice(0, 10), video: v.id,
     fuente: 'youtube_ar', nombre: 'YouTube Argentina', ambito: 'argentina', dia, puesto: i + 1, total: 50, vistas: Number(v.statistics.viewCount ?? 0) })) };
 }
+
+/* Shazam: las 200 canciones más identificadas de los últimos 7 días, del archivo que ofrece para descargar en su página. */
+const LUGAR_SHAZAM = { cz: 'czech-republic', tr: 'turkey' };
+export const lugarShazam = c => 'https://www.shazam.com/services/charts/csv/top-200/' + (c === 'global' ? 'world' : LUGAR_SHAZAM[c] ?? limpiar(new Intl.DisplayNames(['en'], { type: 'region' }).of(c.toUpperCase())).replace(/&/g, 'and').replace(/[^a-z]+/g, '-'));
+export function leerShazam(csv, fuente, nombre, ambito) {
+  const f = new Date(/"\w+, (\d+ \w+ \d{4})/.exec(csv)?.[1] + ' UTC'), dia = isNaN(f) ? null : f.toISOString().slice(0, 10), senales = [];
+  for (const l of csv.split(/\r?\n/)) {
+    const c = [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].map(m => m[1].replace(/^"|"$/g, '').replace(/""/g, '"').trim());
+    if (/^\d+$/.test(c[0]) && c[1] && c[2]) senales.push({ titulo: c[2], artista: c[1], fuente, nombre, ambito, dia, puesto: +c[0], total: 200 });
+  }
+  return senales;
+}
+export async function shazam() {
+  const senales = [];
+  for (const [c, n, a] of [['ar', 'Shazam Argentina', 'argentina'], ['global', 'Shazam global', 'global']]) senales.push(...leerShazam(await pedir(lugarShazam(c), 'text'), 'shazam_' + c, n, a));
+  if (!senales.length) throw new Error('la tabla cambió de formato');
+  return { lanzamientos: [], senales };
+}

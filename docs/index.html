@@ -28,12 +28,12 @@ header{background:var(--pink);color:#fff;padding:22px 0 0}
 header h1{font-size:clamp(34px,7vw,52px)}
 .res{margin:6px 0 16px;font-size:17px;max-width:60ch}
 .zona{display:flex;flex-wrap:wrap;gap:10px 14px;padding-bottom:18px}.zona label{flex:1 1 150px;max-width:320px;font-weight:700;font-size:15px}
-.zona select{display:block;width:100%;margin-top:4px;min-height:48px;border:0;border-radius:10px;padding:8px 10px;font-size:17px;font-weight:700;background:var(--yel);color:#1b0a12}.zona option{background:var(--bg);color:var(--ink)}
+.zona select{display:block;width:100%;margin-top:4px;min-height:48px;border:0;border-radius:10px;padding:8px 10px;font-size:17px;font-weight:700;background:var(--yel);color:#1b0a12}.zona button{align-self:flex-end;min-height:48px;border:1.5px solid #fff;border-radius:10px;background:none;color:#fff;font-weight:700;padding:8px 16px}.zona button[aria-pressed=true]{background:#fff;color:#c4124f}@media(max-width:600px){.zona button{flex:1 1 100%}}.fic{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:4px 0;font-size:14px;font-weight:600}.est6,.cam{border-radius:6px;padding:2px 8px;color:#1b0a12;white-space:nowrap}.est6{letter-spacing:1px}.cam{background:var(--ink);color:var(--bg);font-weight:700}.n1{background:#3fb56b}.n2{background:#a5d13f}.n3{background:#ffdf2b}.n4{background:#ffb02e}.n5{background:#ff7a2f}.n6{background:#d3202c;color:#fff}.mez li{display:flex;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0}.mez li .ac{padding:0;flex:none}.ver .ac a{color:#fff;padding:0 14px;display:grid}@media(max-width:600px){.mez li{flex-wrap:wrap}}.tema{content-visibility:auto;contain-intrinsic-size:auto 190px}.hue{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;user-select:all}.zona option{background:var(--bg);color:var(--ink)}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:12px}.bots{display:flex;gap:8px;flex:none}@media(max-width:600px){.bots{gap:6px}.bots #cu,.bots #aj{padding-inline:11px}}#cu{color:#1b0a12;background:var(--yel);font-weight:700;border-radius:22px;padding:11px 16px;min-height:44px;text-decoration:none;white-space:nowrap}#aj{color:#fff;font-weight:700;border:1.5px solid #fff;border-radius:22px;padding:10px 16px;min-height:44px;text-decoration:none}#aj[aria-current]{background:#fff;color:#c4124f}
 .franja{height:8px;background:var(--yel)}
 </style>
 <header><div class="w"><div class="cab"><h1>Radar musical</h1><div class="bots"><a href="#cuenta" id="cu" hidden>Entrar</a><a href="#ajustes" id="aj">Ajustes</a></div></div><p class="res" id="res">Cargando los datos…</p>
-<div class="zona" id="zona" role="group" aria-label="De dónde sos"><label for="hp">¿De dónde sos?<select id="hp"></select></label><label for="hv" id="l-hv">Provincia o estado<select id="hv"></select></label></div></div><div class="franja"></div></header>
+<div class="zona" id="zona" role="group" aria-label="De dónde sos"><label for="hp">¿De dónde sos?<select id="hp"></select></label><label for="hv" id="l-hv">Provincia o estado<select id="hv"></select></label><button id="fuera" type="button" aria-pressed="false" hidden>Ver qué suena afuera</button></div></div><div class="franja"></div></header>
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .w{display:flex}
@@ -53,6 +53,7 @@ nav a[aria-current]{color:var(--ink);border-color:var(--pink)}
 <div id="filtros"><div class="gsel"><label for="gen"><b>Género</b></label><select id="gen"></select><form id="fg" class="fg"><input id="otro" type="search" enterkeyhint="search" autocapitalize="none" placeholder="O escribí cualquier género" aria-label="Escribir cualquier género"><button>Buscar</button></form><span id="gel" class="gsel" style="padding:0"></span></div>
 <div class="ctl"><input type="search" id="q" placeholder="Buscar tema o artista" aria-label="Buscar tema o artista">
 <label id="l-ord">Ordenar <select id="ord"><option value="z">Más reproducidas acá</option><option value="ac">Más reproducidas en total</option><option value="f">Más nuevas</option></select></label>
+<label>Intensidad <select id="inte"><option value="">Todas</option><option value="1">★ Muy tranquila</option><option value="2">★★ Tranquila</option><option value="3">★★★ Media</option><option value="4">★★★★ Movida</option><option value="5">★★★★★ Intensa</option><option value="6">★★★★★★ Muy intensa</option></select></label>
 <label>Escuchar en <select id="app"></select></label>
 <label><input type="checkbox" id="oc"> Ocultar escuchadas</label></div></div>
 <style>
@@ -98,5 +99,6 @@ footer{padding:24px 0;color:var(--mut)}footer a{color:inherit;display:inline-blo
 <script src="qrcode.js"></script>
 <script src="cuenta.js"></script>
 <script src="buscar.js"></script>
+<script src="llevar.js"></script>
 <script src="app.js"></script>
 </body></html>

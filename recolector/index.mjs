@@ -4,11 +4,13 @@ import * as F from './fuentes.mjs';
 import * as C from './catalogo.mjs';
 import { procesar, leerArtistas, fotoDelDia, aTexto, repartir } from './procesar.mjs';
 import { marcarNuevos, armarParte } from './parte.mjs';
+import { analizar } from './analisis.mjs';
+import { paises, conservar } from './paises.mjs';
 import { hoyAR, clave, normArtista, esNavidad, esperar } from './util.mjs';
 
 const raiz = new URL('../', import.meta.url);
 // Un cambio que es solo de la página trae este archivo: se publica enseguida, sin volver a leer las fuentes.
-if (await unlink(new URL('SOLO_PAGINA', raiz)).then(() => true, () => false)) { console.log('Solo se publica la página.'); process.exit(0); }
+if (await unlink(new URL('SOLO_PAGINA', raiz)).then(() => true, () => false)) { console.log(`Solo se publica la página. Países conservados: ${await conservar(raiz, 'https://ricchard455.github.io/radar-musical/')}`); process.exit(0); }
 const leer = async (p, def) => { try { return JSON.parse(await readFile(new URL(p, raiz), 'utf8')); } catch (e) { if (def !== undefined && e.code === 'ENOENT') return def; throw e; } };
 const config = await leer('config/config.json'), artistas = leerArtistas(await leer('config/artistas.json'));
 const cache = await leer('datos/cache.json', {}), fechas = await leer('datos/fechas.json', {}), bpm = await leer('datos/bpm.json', {});
@@ -25,7 +27,7 @@ try {
 // Del catálogo grande se miran solo los estrenos del último año.
 const deCatalogo = extra => { const ya = new Set([...artistas, ...extra].map(a => normArtista(a.nombre))); return Object.keys(base.indice).filter(k => !ya.has(k) && cache.itunes?.[k]).slice(0, 700).map(nombre => ({ nombre, corto: true })); };
 const lanzamientos = [], senales = [], fuentes = [];
-const NOMBRES = { itunes: 'iTunes (estrenos por artista)', deezer: 'Deezer (estrenos por género)', listenbrainz: 'ListenBrainz (estrenos del mundo)', apple: 'Apple Music (qué suena)', kworb: 'Spotify (reproducciones, vía kworb)', youtube: 'YouTube (vistas)' };
+const NOMBRES = { itunes: 'iTunes (estrenos por artista)', deezer: 'Deezer (estrenos por género)', listenbrainz: 'ListenBrainz (estrenos del mundo)', apple: 'Apple Music (qué suena)', kworb: 'Spotify (reproducciones, vía kworb)', shazam: 'Shazam (lo más buscado)', youtube: 'YouTube (vistas)' };
 for (const [id, activa] of Object.entries(config.fuentes).sort(([a], [b]) => (a === 'itunes') - (b === 'itunes'))) { // iTunes al final: sigue también a quienes aparecieron en los rankings
   if (!activa || (id === 'youtube' && !process.env.YOUTUBE_API_KEY)) continue; // YouTube es opcional
   try {
@@ -100,11 +102,15 @@ for (const [x, id] of [...r.temas.filter(t => t.s.length && !t.c && t.sp).map(t 
 }
 const porSp = new Map(r.temas.filter(t => t.sp).map(t => [t.sp, t]));
 for (const x of djs) { const t = porSp.get(idSp(x.u)); if (t?.rt) { x.rt = t.rt; x.r = t.r; } }
+const analisis = await leer('datos/analisis.json', {});
+try { const x = await analizar({ temas: r.temas, dj: djs, datos: analisis, dia }); console.log(`Análisis: ${x.audio} canciones con tonalidad y energía, ${x.letras} letras miradas`); } catch (e) { console.log('FALLA Análisis: ' + e.message); }
+await writeFile(new URL('datos/analisis.json', raiz), JSON.stringify(analisis));
 await writeFile(new URL('docs/data/dj.json', raiz), '[\n' + djs.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
 await writeFile(new URL('docs/data/parte.json', raiz), JSON.stringify(parte, null, 1));
 const { hoy, fondo } = repartir(r.temas, dia);
 await writeFile(new URL('docs/data/radar.json', raiz), aTexto({ ...r, total: r.temas.length, temas: hoy }));
 await writeFile(new URL('docs/data/fondo.json', raiz), '[\n' + fondo.map(t => JSON.stringify(t)).join(',\n') + '\n]\n');
+try { console.log(`Países: ${await paises({ raiz, artistas, config, fechas, bpm, dia, generado: r.generado, analisis })} con ranking`); } catch (e) { console.log('FALLA Países: ' + e.message); }
 await writeFile(new URL('datos/cache.json', raiz), JSON.stringify(cache, null, 1));
 await writeFile(new URL('datos/fechas.json', raiz), JSON.stringify(fechas, null, 1));
 console.log(`Listo: ${r.temas.length} canciones y discos, ${r.temas.filter(t => t.f).length} con fecha de lanzamiento, ${r.temas.filter(t => t.c).length} con portada, ${r.temas.filter(t => t.rt || t.vt).length} con reproducciones. ${Math.round((Date.now() - empezo) / 6e4)} minutos.`);

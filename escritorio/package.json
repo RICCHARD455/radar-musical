@@ -10,7 +10,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test",
-    "armar": "electron-builder --win nsis --x64 --publish never"
+    "armar": "electron-builder --win nsis --x64 --publish never && node pruebas/instalar.js"
   },
   "build": {
     "appId": "io.github.ricchard455.radarmusical",
@@ -38,8 +38,7 @@
       "runAfterFinish": true,
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
-      "shortcutName": "Radar musical",
-      "deleteAppDataOnUninstall": false
+      "shortcutName": "Radar musical"
     },
     "publish": [
       {
@@ -47,7 +46,15 @@
         "owner": "RICCHARD455",
         "repo": "radar-musical"
       }
-    ]
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
   },
   "dependencies": {
     "electron-updater": "^6.8.11"

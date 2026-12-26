@@ -2,8 +2,9 @@
 // El programa en sí también se actualiza solo, desde las versiones de GitHub.
 const { app, BrowserWindow, Menu, session, shell } = require('electron');
 const path = require('node:path');
-const { INICIO, esPropia, vaAfuera } = require('./reglas.js');
+const { INICIO, esPropia, vaAfuera, descargaPropia } = require('./reglas.js');
 const HORA = 36e5;
+const PRUEBA = process.argv.includes('--prueba'); // la usa GitHub: instala, abre y comprueba antes de publicar
 let win = null, cargada = 0;
 
 const afuera = u => { if (vaAfuera(u)) shell.openExternal(u).catch(() => {}) };
@@ -36,6 +37,16 @@ function actualizar() {
   ver(); setInterval(ver, 6 * HORA);
 }
 
+function probar() {
+  setTimeout(() => app.exit(4), 60000);
+  const w = win.webContents;
+  w.on('did-finish-load', async () => {
+    if (!esPropia(w.getURL())) return app.exit(3);
+    for (let i = 0; i < 25; i++) { await new Promise(r => setTimeout(r, 1000)); if (await w.executeJavaScript("/Datos del/.test(document.getElementById('res')?.textContent || '')").catch(() => false)) return app.exit(0) }
+    app.exit(5);
+  });
+}
+
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.setAppUserModelId('io.github.ricchard455.radarmusical');
@@ -45,14 +56,15 @@ else {
     // La página solo puede copiar texto: nada de cámara, micrófono, ubicación ni avisos.
     session.defaultSession.setPermissionRequestHandler((_w, p, ok) => ok(p === 'clipboard-sanitized-write'));
     session.defaultSession.setPermissionCheckHandler((_w, p) => p === 'clipboard-sanitized-write');
-    session.defaultSession.on('will-download', e => e.preventDefault());
+    // Solo se bajan los archivos que arma la propia página (listas y carpetas de Serato).
+    session.defaultSession.on('will-download', (e, x) => { if (!descargaPropia(x.getURL(), x.getFilename())) e.preventDefault() });
     Menu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'Radar musical', submenu: [
       { label: 'Volver al inicio', accelerator: 'Alt+Home', click: () => win && abrir() },
       { label: 'Actualizar', accelerator: 'F5', click: () => win && abrir() },
       { role: 'zoomIn', label: 'Agrandar', accelerator: 'CmdOrCtrl+=' }, { role: 'zoomOut', label: 'Achicar' }, { role: 'resetZoom', label: 'Tamaño normal' },
       { role: 'togglefullscreen', label: 'Pantalla completa' }, { type: 'separator' }, { role: 'quit', label: 'Salir' }] },
       { label: 'Editar', submenu: [{ role: 'undo', label: 'Deshacer' }, { role: 'cut', label: 'Cortar' }, { role: 'copy', label: 'Copiar' }, { role: 'paste', label: 'Pegar' }, { role: 'selectAll', label: 'Seleccionar todo' }] }]));
-    crear(); actualizar();
+    crear(); if (PRUEBA) probar(); else actualizar();
   });
   app.on('window-all-closed', () => app.quit());
 }
