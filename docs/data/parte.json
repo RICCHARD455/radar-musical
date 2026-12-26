@@ -1,8 +1,8 @@
 {
  "dia": "2026-12-26",
  "destacados": [
-  "259 estrenos nuevos: COMPA COLETO (con_el_cole) (ARIA VEGA), Korin (feat. Burna Boy) (Seyi Vibez), Dualingo (Feid), GS VOL 2 (Feid) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
+  "284 estrenos nuevos: COMPA COLETO (con_el_cole) (ARIA VEGA), Korin (feat. Burna Boy) (Seyi Vibez), Dualingo (Feid), GS VOL 2 (Feid) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: La Diabla (DesaKTa2) +90, VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo (Max Carra) +77, QUE ME FALTE TODO (Luck Ra) +67.",
   "Clásicos que suben: Amores Como el Nuestro (Los Charros), Lo Mejor del Amor (Rodrigo), Jurabas Tu (Los del Fuego)."
  ],
@@ -31,6 +31,12 @@
    "a": "Feid & Álvaro Díaz",
    "g": "Reggaetón y urbano",
    "f": "2026-12-18"
+  },
+  {
+   "t": "El Padrino",
+   "a": "Myke Towers",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-25"
   },
   {
    "t": "Boots Via Sgidongo (feat. D33CEE & Mission)",
@@ -121,6 +127,12 @@
    "f": "2026-12-26"
   },
   {
+   "t": "GIRLJUNK MIXTAPE",
+   "a": "Doja Cat",
+   "g": "Pop",
+   "f": "2026-12-26"
+  },
+  {
    "t": "Tiki Taka",
    "a": "TOMYDRIP, Frijo, H Miller & 7KIEF",
    "g": "Reggaetón y urbano",
@@ -145,6 +157,12 @@
    "f": "2026-12-25"
   },
   {
+   "t": "Beauty In Us (Club Mix) [Mixed]",
+   "a": "Miss Monique & Robbie Williams",
+   "g": "Melodic techno",
+   "f": "2026-12-25"
+  },
+  {
    "t": "CAMMINO PER MOSCOVA (Remix)",
    "a": "Pucho, Emi Blue & Mia",
    "g": "Trap y rap",
@@ -154,12 +172,6 @@
    "t": "Doubting Thomas",
    "a": "Bismark music",
    "g": "Cantautor y folk",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "El Padrino",
-   "a": "Myke Towers",
-   "g": "Reggaetón y urbano",
    "f": "2026-12-25"
   },
   {
@@ -175,9 +187,21 @@
    "f": "2026-12-25"
   },
   {
+   "t": "Grace Under Fire (Nighttime Mix)",
+   "a": "Robert Hood",
+   "g": "Techno",
+   "f": "2026-12-25"
+  },
+  {
    "t": "IMPULSIVE (Acoustic)",
    "a": "Thekidszn",
    "g": "Pop",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "In the Palm of My Hand",
+   "a": "Nora En Pure",
+   "g": "Deep house",
    "f": "2026-12-25"
   },
   {
@@ -196,6 +220,12 @@
    "t": "Last Song We Danced To (Sped Up)",
    "a": "Cheat Codes",
    "g": "Electrónica",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Love Can Change the World",
+   "a": "The Next Verse, Stevie Wonder, Teddy Swims & John Legend",
+   "g": "Pop",
    "f": "2026-12-25"
   },
   {
@@ -227,36 +257,6 @@
    "a": "Marchi, Mc GP, Brenninho VJ & DJ GR",
    "g": "Brasileña",
    "f": "2026-12-25"
-  },
-  {
-   "t": "Sobre la roca",
-   "a": "Armando Hernandez",
-   "g": "Pop latino",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "The Boy Who Lived (from \"Harry Potter and the Philosopher's Stone\")",
-   "a": "Hans Zimmer, Kara Talve & Anže Rozman",
-   "g": "Otros",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Theeraadhey (From \"Gladiators\")",
-   "a": "G. V. Prakash Kumar, Anirudh Ravichander & Madhan Karky",
-   "g": "Otros",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Tudo Vai Dar Certo",
-   "a": "Alok & Natiruts",
-   "g": "Electrónica",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Yo Quisiera Ser",
-   "a": "Los Vaguens",
-   "g": "Indie y alternativo",
-   "f": "2026-12-25"
   }
  ],
  "top": [
@@ -269,15 +269,15 @@
    "sube": 23
   },
   {
-   "t": "Sexo Nama (feat. De La Rose)",
-   "a": "Anuel AA, De La Rose",
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
   },
   {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
+   "t": "Sexo Nama (feat. De La Rose)",
+   "a": "Anuel AA, De La Rose",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
@@ -437,7 +437,7 @@
    "t": "Lo Mejor del Amor",
    "a": "Rodrigo & The La Planta",
    "g": "Cuarteto",
-   "f": "2009",
+   "f": "1996",
    "ar": 1,
    "cba": 1,
    "sube": 65
@@ -446,7 +446,7 @@
    "t": "Jurabas Tu",
    "a": "Los del Fuego",
    "g": "Cumbia",
-   "f": null,
+   "f": "2009",
    "ar": 1,
    "sube": 44
   },

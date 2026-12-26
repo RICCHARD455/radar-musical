@@ -1,0 +1,86 @@
+{
+ "generado": "2026-12-26T23:06:18.881Z",
+ "ronda": "completa",
+ "agentes": {
+  "estrenos": {
+   "n": "Cazador de estrenos",
+   "que": "Revisa qué publicó cada artista que seguimos",
+   "cuando": "2026-12-26T22:09:05.290Z",
+   "ok": 1,
+   "hechas": 71581,
+   "nota": "71581 lanzamientos revisados"
+  },
+  "rankings": {
+   "n": "Rankings",
+   "que": "Lee los puestos y las reproducciones de cada plataforma",
+   "cuando": "2026-12-26T22:09:05.290Z",
+   "ok": 1,
+   "hechas": 1700,
+   "nota": "1700 puestos leídos de 4 de 4 fuentes"
+  },
+  "catalogo": {
+   "n": "Catálogo",
+   "que": "Suma la discografía de más artistas",
+   "ok": 1,
+   "cuando": "2026-12-26T22:19:44.943Z",
+   "hechas": 120,
+   "nota": "120 artistas leídos, faltan 0 de 1300"
+  },
+  "fechas": {
+   "n": "Fechas",
+   "que": "Verifica cuándo salió cada canción con más de una fuente",
+   "ok": 1,
+   "cuando": "2026-12-26T22:31:59.352Z",
+   "hechas": 44,
+   "nota": "44 fechas verificadas, 9 corregidas; faltan 19329"
+  },
+  "oido": {
+   "n": "Oído",
+   "que": "Escucha la muestra y calcula BPM y tonalidad",
+   "ok": 1,
+   "cuando": "2026-12-26T23:05:55.744Z",
+   "hechas": 387,
+   "nota": "387 canciones escuchadas, 12 sin muestra"
+  },
+  "perfil": {
+   "n": "Perfil",
+   "que": "Mide energía, baile y ánimo, y de qué habla la letra",
+   "ok": 1,
+   "cuando": "2026-12-26T22:39:11.137Z",
+   "hechas": 4408,
+   "nota": "4058 canciones medidas y 350 letras miradas"
+  },
+  "electronica": {
+   "n": "Electrónica",
+   "que": "Identifica a los artistas de cada subgénero",
+   "ok": 1,
+   "cuando": "2026-12-26T21:53:40.494Z",
+   "hechas": 120,
+   "nota": "177 de 533 artistas identificados"
+  },
+  "tops": {
+   "n": "Billboard y premios",
+   "que": "Arma los tops de la semana y de cada año",
+   "ok": 1,
+   "cuando": "2026-12-26T23:06:06.875Z",
+   "hechas": 300,
+   "nota": "Billboard del 26/12/2026"
+  },
+  "dj": {
+   "n": "Versiones para DJ",
+   "que": "Busca remixes, extended y mashups",
+   "ok": 1,
+   "cuando": "2026-12-26T21:53:47.481Z",
+   "hechas": 3,
+   "nota": "3 versiones nuevas, 589 en total"
+  },
+  "paises": {
+   "n": "Países",
+   "que": "Lee qué suena en cada país",
+   "ok": 1,
+   "cuando": "2026-12-26T23:06:18.881Z",
+   "hechas": 103,
+   "nota": "103 países con ranking"
+  }
+ }
+}
