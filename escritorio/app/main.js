@@ -12,7 +12,7 @@ const abrir = () => win.loadURL(INICIO).catch(() => {}); // el fallo se atiende 
 
 function crear() {
   win = new BrowserWindow({
-    width: 1200, height: 820, minWidth: 380, minHeight: 500, backgroundColor: '#f0246e', title: 'Radar musical', autoHideMenuBar: true,
+    width: 1200, height: 820, minWidth: 380, minHeight: 500, backgroundColor: '#12141b', title: 'Radar musical', autoHideMenuBar: true,
     webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, devTools: !app.isPackaged }
   });
   const w = win.webContents;

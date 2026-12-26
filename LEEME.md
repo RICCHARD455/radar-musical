@@ -42,6 +42,13 @@ Creá una clave gratis de "YouTube Data API v3" en Google Cloud y guardala en **
 - **Ranking:** cada posición vale `100 × (1 − ln(puesto) / ln(tamaño + 1))`. Se promedia entre las plataformas de la zona; donde el tema no figura, suma 0.
 - **Vuelven:** canciones de 10 años o más. "Volvió" exige 63 días guardados: compara los últimos 7 con los 56 anteriores.
 
+## Tops, premios y tonalidad
+
+- **Billboard:** `recolector/listas.mjs` lee cada día el archivo público `utdata/rwd-billboard-data` y escribe `docs/data/listas.json`. El top de cada año es una cuenta propia (100 / (puesto + 4) por semana, de fines de noviembre a fines de noviembre), no la lista oficial.
+- **Premios:** `datos/premios.txt`, un año por renglón. Para sumar una entrega, agregá el renglón con el ganador primero, o con `?` después del año si todavía no se entregó.
+- **Tonalidad:** `docs/data/tonos.json` completa las que faltan con archivos públicos. `docs/tono.js` calcula en el dispositivo las que nadie midió, con la muestra de iTunes.
+- **Pantalla:** se arma entera en JavaScript (`docs/interfaz.js`, `docs/rueda.js`, `docs/app.js`).
+
 ## Límites
 
 - `docs/data/radar.json` trae datos reales del 23/12/2026, leídos una vez. La primera actualización los reemplaza.

@@ -1,6 +1,6 @@
 // Anda con cualquier red. Lo fijo sale de lo guardado; los datos se piden a internet y, si tarda o no hay señal, se usa la última copia.
 // Lo de tu cuenta (Supabase) nunca se guarda acá.
-const C = 'radar-5', BASE = ['./', 'index.html', 'app.js', 'llevar.js', 'lugares.js', 'qrcode.js', 'cuenta.js', 'buscar.js', 'icono.svg', 'manifest.webmanifest', 'data/radar.json', 'data/dj.json'];
+const C = 'radar-6', BASE = ['./', 'index.html', 'app.js', 'interfaz.js', 'rueda.js', 'tono.js', 'llevar.js', 'lugares.js', 'qrcode.js', 'cuenta.js', 'buscar.js', 'icono.svg', 'manifest.webmanifest', 'data/radar.json', 'data/dj.json'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => Promise.allSettled(BASE.map(u => c.add(u))))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 const guardado = r => caches.match(r, { ignoreSearch: true });

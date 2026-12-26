@@ -2,103 +2,10 @@
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Radar musical</title>
-<meta name="claude:search" content="Radar de música: anuncia los lanzamientos por día, semana, mes y año, y muestra canciones de los últimos 30 años con su fecha y sus reproducciones, un ranking propio de lo que más suena y canciones viejas que vuelven a sonar. Para DJ, reúne remixes, extended, mashups y enganchados con BPM y arma listas ordenadas. En Ajustes se eligen los servicios de música y se conecta el celular con un código QR. Cada persona elige su país y su provincia, estado o región. Se filtra por género y cada tema se abre en Spotify, YouTube, Apple Music o Deezer. Estilo afiche de baile, rosa y amarillo.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f0246e">
+<meta name="claude:search" content="Radar de música para DJ: lanzamientos por día, semana, mes, año o todos juntos; tops numerados de lo que más suena en cada país, Billboard Hot 100 y Billboard 200, las mejores canciones y álbumes de cada año, y los nominados y ganadores del Grammy y del Grammy Latino. Cada canción muestra la rueda Camelot, con qué tonalidades se mezcla, la intensidad de 1 a 6 estrellas y el BPM. Arma listas divididas por año, intensidad, tonalidad o género. Interfaz gris con los doce colores de la rueda Camelot.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141b">
 <link rel="apple-touch-icon" href="icono-192.png"><meta name="apple-mobile-web-app-title" content="Radar"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:Anton;src:url(letras/anton-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
-@font-face{font-family:Anton;src:url(letras/anton-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;font-display:swap}
-@font-face{font-family:Barlow;font-weight:400;src:url(letras/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:500;src:url(letras/barlow-latin-500-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:600;src:url(letras/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:700;src:url(letras/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17090f);--ink:light-dark(#1b0a12,#ffeef4);--mut:light-dark(#6b4c59,#c79fb0);--pink:light-dark(#f0246e,#c4124f);--yel:#ffe11a;--num:light-dark(#e0185f,#ff7aa8);--line:light-dark(#f3d3df,#43202f);--soft:light-dark(#fff0f5,#27111b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-button,select,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.w{max-width:1080px;margin:auto;padding-inline:16px}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header{background:var(--pink);color:#fff;padding:22px 0 0}
-header h1{font-size:clamp(34px,7vw,52px)}
-.res{margin:6px 0 16px;font-size:17px;max-width:60ch}
-.zona{display:flex;flex-wrap:wrap;gap:10px 14px;padding-bottom:18px}.zona label{flex:1 1 150px;max-width:320px;font-weight:700;font-size:15px}
-.zona select{display:block;width:100%;margin-top:4px;min-height:48px;border:0;border-radius:10px;padding:8px 10px;font-size:17px;font-weight:700;background:var(--yel);color:#1b0a12}.zona button{align-self:flex-end;min-height:48px;border:1.5px solid #fff;border-radius:10px;background:none;color:#fff;font-weight:700;padding:8px 16px}.zona button[aria-pressed=true]{background:#fff;color:#c4124f}@media(max-width:600px){.zona button{flex:1 1 100%}}.fic{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:4px 0;font-size:14px;font-weight:600}.est6,.cam{border-radius:6px;padding:2px 8px;color:#1b0a12;white-space:nowrap}.est6{letter-spacing:1px}.cam{background:var(--ink);color:var(--bg);font-weight:700}.n1{background:#3fb56b}.n2{background:#a5d13f}.n3{background:#ffdf2b}.n4{background:#ffb02e}.n5{background:#ff7a2f}.n6{background:#d3202c;color:#fff}.mez li{display:flex;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0}.mez li .ac{padding:0;flex:none}.ver .ac a{color:#fff;padding:0 14px;display:grid}@media(max-width:600px){.mez li{flex-wrap:wrap}}.tema{content-visibility:auto;contain-intrinsic-size:auto 190px}.hue{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;user-select:all}.zona option{background:var(--bg);color:var(--ink)}
-.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}.bots{display:flex;gap:8px;flex:none}@media(max-width:600px){.bots{gap:6px}.bots #cu,.bots #aj{padding-inline:11px}}#cu{color:#1b0a12;background:var(--yel);font-weight:700;border-radius:22px;padding:11px 16px;min-height:44px;text-decoration:none;white-space:nowrap}#aj{color:#fff;font-weight:700;border:1.5px solid #fff;border-radius:22px;padding:10px 16px;min-height:44px;text-decoration:none}#aj[aria-current]{background:#fff;color:#c4124f}
-.franja{height:8px;background:var(--yel)}
-</style>
-<header><div class="w"><div class="cab"><h1>Radar musical</h1><div class="bots"><a href="#cuenta" id="cu" hidden>Entrar</a><a href="#ajustes" id="aj">Ajustes</a></div></div><p class="res" id="res">Cargando los datos…</p>
-<div class="zona" id="zona" role="group" aria-label="De dónde sos"><label for="hp">¿De dónde sos?<select id="hp"></select></label><label for="hv" id="l-hv">Provincia o estado<select id="hv"></select></label><button id="fuera" type="button" aria-pressed="false" hidden>Ver qué suena afuera</button></div></div><div class="franja"></div></header>
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .w{display:flex}
-nav a{padding:13px 14px;color:var(--mut);text-decoration:none;font-weight:700;border-bottom:4px solid transparent;min-height:48px}
-nav a[aria-current]{color:var(--ink);border-color:var(--pink)}
-@media(max-width:600px){nav{position:fixed;top:auto;bottom:0;inset-inline:0;border-top:1px solid var(--line)}nav .w{padding:0}nav a{flex:1 1 auto;text-align:center;padding:14px 1px;font-size:14px;border-bottom:0;border-top:4px solid transparent}body{padding-bottom:64px}}
-</style>
-<nav aria-label="Secciones"><div class="w"><a href="#novedades">Novedades</a><a href="#canciones">Canciones</a><a href="#ranking">Ranking</a><a href="#vuelven">Vuelven</a><a href="#dj">DJ</a></div></nav>
-<style>
-.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-bottom:14px}
-.ctl label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
-.ctl select,.ctl input[type=search]{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px}
-.ctl input[type=search]{flex:1 1 200px}.ctl input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink)}
-@media(max-width:600px){.ctl{gap:4px 16px}.ctl input[type=search]{flex-basis:100%}}
-</style>
-<main class="w">
-<div id="filtros"><div class="gsel"><label for="gen"><b>Género</b></label><select id="gen"></select><form id="fg" class="fg"><input id="otro" type="search" enterkeyhint="search" autocapitalize="none" placeholder="O escribí cualquier género" aria-label="Escribir cualquier género"><button>Buscar</button></form><span id="gel" class="gsel" style="padding:0"></span></div>
-<div class="ctl"><input type="search" id="q" placeholder="Buscar tema o artista" aria-label="Buscar tema o artista">
-<label id="l-ord">Ordenar <select id="ord"><option value="z">Más reproducidas acá</option><option value="ac">Más reproducidas en total</option><option value="f">Más nuevas</option></select></label>
-<label>Intensidad <select id="inte"><option value="">Todas</option><option value="1">★ Muy tranquila</option><option value="2">★★ Tranquila</option><option value="3">★★★ Media</option><option value="4">★★★★ Movida</option><option value="5">★★★★★ Intensa</option><option value="6">★★★★★★ Muy intensa</option></select></label>
-<label>Escuchar en <select id="app"></select></label>
-<label><input type="checkbox" id="oc"> Ocultar escuchadas</label></div></div>
-<style>
-h2{font-size:26px;margin:18px 0 4px}.nota{color:var(--mut);margin:0 0 10px;max-width:70ch}
-ol,ul{list-style:none;margin:0;padding:0}
-.tema{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.izq{align-self:start;padding-top:4px;display:flex;flex-direction:column;align-items:center;gap:4px}.tapa{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:8px;overflow:hidden;background:var(--soft);color:var(--num);font-size:26px;flex:none}.tapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.izq .num{font-size:22px!important}.izq .num.y{font-size:18px!important}
-.gsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0 10px}.gsel select{font-size:16px;font-weight:600;min-height:44px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding:6px 10px;max-width:100%}.fg{display:flex;gap:8px;min-width:0;flex:1 1 260px;max-width:400px}.fg input{flex:1;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px}#busq{background:var(--soft);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-weight:600}#busq button{border:0;background:none;text-decoration:underline;font-weight:700;min-height:32px}.gsel button{border:0;background:var(--ink);color:var(--bg);border-radius:22px;min-height:44px;padding:6px 14px;font-weight:600}
-.tema .num{font-size:28px;color:var(--num);text-align:center}.tema .num small{display:block;font:600 13px Barlow,sans-serif;color:var(--mut)}
-.t{font-weight:700;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.a{overflow-wrap:anywhere}
-.rep{font-size:16px;margin:2px 0}.rep b{color:var(--num);font-size:18px}.rep.no{color:var(--mut);font-size:14px}
-.d{font-size:14px;color:var(--mut)}.d b{color:var(--ink)}.d mark{background:var(--yel);color:#1b0a12;padding:1px 6px;border-radius:4px;font-weight:700}
-.ac{display:flex;gap:8px}.ac a,.ac button{display:grid;place-items:center;height:44px;border-radius:22px;font-weight:700;text-decoration:none}
-.ac a{background:var(--pink);color:#fff;padding:0 16px}.ac button{width:44px;border:1.5px solid var(--line);background:none}
-.ac button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.oida .t,.oida .a{opacity:.55}
-.mas{margin:16px auto;display:block;min-height:48px;padding:8px 24px;border-radius:24px;border:1.5px solid var(--ink);background:none;font-weight:700}
-.vacio{background:var(--soft);padding:22px;border-radius:12px;margin:14px 0}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}
-@media(max-width:600px){.tema{grid-template-columns:64px minmax(0,1fr);gap:2px 12px}.tema .num{font-size:24px;align-self:start}.ac{grid-column:2;padding-top:6px}}
-</style>
-<style>
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.seg button,.bt{border:1.5px solid var(--ink);background:none;border-radius:8px;min-height:44px;padding:6px 16px;font-weight:700}
-.seg button[aria-pressed=true],.bt.p{background:var(--yel);color:#1b0a12;border-color:var(--yel)}
-.paso{display:flex;gap:10px;align-items:center;margin:4px 0 8px}.paso h2{flex:1;margin:0}.paso button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:22px;font-weight:700}.paso button:disabled{opacity:.3;cursor:default}
-.aviso{background:var(--yel);color:#1b0a12;border-radius:12px;padding:14px 18px;margin:0 0 14px;font-weight:600}.aviso b{font-size:20px}
-.num.y{font-size:22px!important}.ver{font-size:14px}.ver summary{cursor:pointer;color:var(--mut);padding:6px 0;font-weight:600}.ver a{display:inline-block;color:var(--num);font-weight:700;padding:8px 14px 8px 0}
-.arm{background:var(--soft);border-radius:12px;padding:16px;margin:14px 0}.arm h2{margin:0 0 4px}.arm .ctl{padding:6px 0}.arm select,.arm input[type=text]{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 10px}
-.mia li{display:grid;grid-template-columns:34px 52px minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.mia .num{color:var(--num);font-size:20px}.mia button{width:44px;height:44px;border:0;background:none;font-size:18px;font-weight:700}
-@media(max-width:600px){.mia li{grid-template-columns:22px 40px minmax(0,1fr) auto;gap:6px}.mia button{width:36px}}
-.sv{font-size:14px;display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 2px}.sv a{border:1.5px solid var(--line);border-radius:18px;padding:8px 12px;color:var(--ink);font-weight:600;text-decoration:none;min-height:38px}.sv a:hover{border-color:var(--pink)}
-.aju{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;padding:16px 0}.aju section{background:var(--soft);border-radius:12px;padding:18px}.aju h2{margin:0 0 6px}.aju label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.aju input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink)}.aju select,.aju textarea{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 10px}.aju textarea{width:100%;height:80px}
-.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}.qr{background:#fff;border-radius:12px;padding:10px;width:min(100%,260px);margin:10px 0}.qr svg{display:block;width:100%;height:auto}.est{font-weight:700}.lug label{display:block;font-weight:700;margin:14px 0 4px}.lug select{width:100%;font-size:17px;min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px 10px}.des{display:inline-block;color:inherit;text-decoration:none;padding-top:9px}.d .aca{background:var(--ink);color:var(--bg)}.peligro{border-color:var(--num);color:var(--num)}.cue{max-width:460px;margin:20px auto;background:var(--soft);border-radius:12px;padding:20px}.cue label{display:block;font-weight:600;margin:12px 0 4px}.cue input{width:100%;font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}.cue .bt{width:100%;min-height:48px;margin-top:16px}.cue .lk{display:block;width:100%;border:0;background:none;text-decoration:underline;min-height:44px;font-weight:600}.cue [role=status]{font-weight:700;margin:12px 0 0}.aju ol{padding-left:20px;list-style:decimal;margin:8px 0}
-.cal{background:var(--soft);border-radius:12px;padding:14px;margin:4px 0 14px}.cal summary{font-weight:700;font-size:18px;min-height:32px;cursor:pointer}.cal h3{margin:12px 0 6px;font-size:16px}
-.gri{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}.gri.m{grid-template-columns:repeat(6,minmax(0,1fr))}.gri button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;min-height:52px;padding:4px 2px;font-weight:700;line-height:1.2}.gri small{display:block;font-weight:500;font-size:13px;color:var(--mut)}.gri button[aria-pressed=true],.gri button[aria-pressed=true] small{background:var(--yel);color:#1b0a12;border-color:var(--yel)}.gri button:disabled{opacity:.4;cursor:default}
-.cal .anc{width:100%;margin-top:6px;grid-column:1/-1}@media(max-width:600px){.gri{grid-template-columns:repeat(5,minmax(0,1fr))}.gri.m{grid-template-columns:repeat(4,minmax(0,1fr))}}
-footer{padding:24px 0;color:var(--mut)}footer a{color:inherit;display:inline-block;padding:10px 0}
-</style>
-<p id="busq" role="status" hidden></p>
-<div id="lista" aria-live="polite"></div>
-<footer><a href="#descargar" id="pdes">Descargar la app</a> · <a href="#fuentes">De dónde salen los datos</a></footer>
-</main>
-<script src="lugares.js"></script>
-<script src="qrcode.js"></script>
-<script src="cuenta.js"></script>
-<script src="buscar.js"></script>
-<script src="llevar.js"></script>
-<script src="app.js"></script>
+</head><body><noscript>Radar musical necesita JavaScript.</noscript>
+<script src="rueda.js"></script><script src="interfaz.js"></script><script src="lugares.js"></script><script src="qrcode.js"></script><script src="cuenta.js"></script><script src="buscar.js"></script><script src="llevar.js"></script><script src="tono.js"></script><script src="app.js"></script>
 </body></html>

@@ -5,6 +5,7 @@ import * as C from './catalogo.mjs';
 import { procesar, leerArtistas, fotoDelDia, aTexto, repartir } from './procesar.mjs';
 import { marcarNuevos, armarParte } from './parte.mjs';
 import { analizar } from './analisis.mjs';
+import { listas } from './listas.mjs';
 import { paises, conservar } from './paises.mjs';
 import { hoyAR, clave, normArtista, esNavidad, esperar } from './util.mjs';
 
@@ -107,6 +108,8 @@ try { const x = await analizar({ temas: r.temas, dj: djs, datos: analisis, dia }
 await writeFile(new URL('datos/analisis.json', raiz), JSON.stringify(analisis));
 await writeFile(new URL('docs/data/dj.json', raiz), '[\n' + djs.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
 await writeFile(new URL('docs/data/parte.json', raiz), JSON.stringify(parte, null, 1));
+// Billboard, lo mejor de cada año y premios. Si falla, queda publicado lo anterior.
+try { const x = await listas({ raiz, temas: r.temas, hoy: dia }); await writeFile(new URL('docs/data/listas.json', raiz), JSON.stringify(x)); console.log(`OK    Tops: Billboard del ${x.hot.dia} y ${x.premios.length} premios`); } catch (e) { console.log('FALLA Tops: ' + e.message); }
 const { hoy, fondo } = repartir(r.temas, dia);
 await writeFile(new URL('docs/data/radar.json', raiz), aTexto({ ...r, total: r.temas.length, temas: hoy }));
 await writeFile(new URL('docs/data/fondo.json', raiz), '[\n' + fondo.map(t => JSON.stringify(t)).join(',\n') + '\n]\n');
