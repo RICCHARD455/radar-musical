@@ -52,7 +52,7 @@ export async function analizar({ temas, dj = [], datos, dia, lotes = 120, letras
     } catch (e) { malas++; if (e.alto) await esperar(pausa * 40); }
     await esperar(pausa);
   }
-  const poner = (x, id) => { const v = datos.sp[id]; if (Array.isArray(v)) { x.q = v.slice(0, 4); if (!x.b && v[4] > 40) x.b = v[4]; } };
+  const poner = (x, id) => { const v = datos.sp[id]; if (Array.isArray(v)) { x.q = v.slice(0, 4); if (v[4] > 40) x.b = v[4]; } };
   for (const t of temas) { poner(t, t.sp); const h = datos.le[t.id]; if (Array.isArray(h) && h.length) t.h = h; }
   for (const x of dj) poner(x, idDj(x));
   return { audio: a, letras: l };

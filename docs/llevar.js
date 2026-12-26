@@ -5,7 +5,7 @@ const Llevar = (() => {
   const VERS = ['remix', 'rmx', 'extended', 'mashup', 'edit', 'bootleg', 'karaoke', 'instrumental', 'vivo', 'live', 'acustico', 'acoustic', 'enganchado'];
   const AUDIO = /\.(mp3|m4a|aac|wav|aif|aiff|flac|ogg|alac|mp4)$/i;
   const campo = x => { let s = String(x ?? ''); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s };
-  const csv = l => '\ufeff' + [['Title', 'Artist', 'BPM', 'Genre', 'Year', 'Camelot', 'Intensity', 'Spotify URL'], ...l.map(x => [x.t, x.a, x.b || '', x.g || '', x.f || '', x.cam || '', x.int || '', x.sp ? 'https://open.spotify.com/track/' + x.sp : ''])].map(f => f.map(campo).join(',')).join('\r\n') + '\r\n';
+  const csv = l => '\ufeff' + [['Title', 'Artist', 'BPM', 'Genre', 'Year', 'Camelot', 'Intensity', 'Stars', 'Spotify URL'], ...l.map(x => [x.t, x.a, x.b || '', x.g || '', x.f || '', x.cam || '', x.int || '', x.pop || '', x.sp ? 'https://open.spotify.com/track/' + x.sp : ''])].map(f => f.map(campo).join(',')).join('\r\n') + '\r\n';
   const texto = l => l.map(x => x.a + ' - ' + x.t).join('\n');
   const base = t => plano(pl(t).replace(/[([][^)\]]*[)\]]/g, ' ').replace(/\s(feat|ft)\.?\s.*$/, ' ').replace(/\s-\s.*$/, ' ')) || plano(t);
   const marcas = s => { const p = new Set(plano(s).split(' ')); if (p.has('rmx')) p.add('remix'); return VERS.filter(v => v !== 'rmx' && p.has(v)) };

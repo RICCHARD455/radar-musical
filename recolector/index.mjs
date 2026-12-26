@@ -5,6 +5,8 @@ import * as C from './catalogo.mjs';
 import { procesar, leerArtistas, fotoDelDia, aTexto, repartir } from './procesar.mjs';
 import { marcarNuevos, armarParte } from './parte.mjs';
 import { analizar } from './analisis.mjs';
+import { identificar, LIBRES } from './electronica.mjs';
+import { medir } from './medir.mjs';
 import { listas } from './listas.mjs';
 import { paises, conservar } from './paises.mjs';
 import { hoyAR, clave, normArtista, esNavidad, esperar } from './util.mjs';
@@ -13,8 +15,15 @@ const raiz = new URL('../', import.meta.url);
 // Un cambio que es solo de la página trae este archivo: se publica enseguida, sin volver a leer las fuentes.
 if (await unlink(new URL('SOLO_PAGINA', raiz)).then(() => true, () => false)) { console.log(`Solo se publica la página. Países conservados: ${await conservar(raiz, 'https://ricchard455.github.io/radar-musical/')}`); process.exit(0); }
 const leer = async (p, def) => { try { return JSON.parse(await readFile(new URL(p, raiz), 'utf8')); } catch (e) { if (def !== undefined && e.code === 'ENOENT') return def; throw e; } };
-const config = await leer('config/config.json'), artistas = leerArtistas(await leer('config/artistas.json'));
+const config = await leer('config/config.json'), electro = await leer('docs/data/electronica.json', {});
+// Los artistas de cada subgénero electrónico están en docs/data/electronica.json, con su número de iTunes: los usa también la búsqueda de la página.
+const deElectro = Object.entries(electro).flatMap(([genero, l]) => l.map(([nombre, id, ar]) => ({ nombre, genero, zona: ar ? 'ar' : 'int', id, electro: LIBRES.includes(genero) ? 0 : 1 }))), yaE = new Set(deElectro.map(a => normArtista(a.nombre)));
+const artistas = [...leerArtistas(await leer('config/artistas.json')).filter(a => !yaE.has(normArtista(a.nombre))), ...deElectro];
 const cache = await leer('datos/cache.json', {}), fechas = await leer('datos/fechas.json', {}), bpm = await leer('datos/bpm.json', {});
+cache.itunes ??= {};
+// Se identifica a cada artista en iTunes, hasta 120 por corrida. Con nombres repetidos se elige el que hace electrónica.
+try { const n = await identificar(electro, cache); if (n) console.log(`Electrónica: ${n} artistas identificados`); await writeFile(new URL('docs/data/electronica.json', raiz), '{\n' + Object.entries(electro).map(([g, l]) => JSON.stringify(g) + ':' + JSON.stringify(l)).join(',\n') + '\n}\n'); } catch (e) { console.log('FALLA Electrónica: ' + e.message); }
+const listos = new Set(Object.values(electro).flat().filter(x => x[1] > 0).map(x => normArtista(x[0]))), seguir = artistas.filter(a => !yaE.has(normArtista(a.nombre)) || listos.has(normArtista(a.nombre)));
 const empezo = Date.now(), base = await C.abrir(new URL('datos/catalogo/', raiz));
 const dia = hoyAR(), desde = hoyAR(new Date(Date.now() - config.aniosDeLanzamientos * 365.25 * 864e5));
 
@@ -34,7 +43,7 @@ for (const [id, activa] of Object.entries(config.fuentes).sort(([a], [b]) => (a 
   try {
     const extra = id === 'itunes' ? F.sumarDeRankings({ senales, artistas, cache }) : [];
     if (extra.length) console.log(`Se siguen ${extra.length} artistas más por estar en los rankings`);
-    const r = await F[id]({ config, artistas: [...artistas, ...extra, ...deCatalogo(extra)], cache, desde, dia });
+    const r = await F[id]({ config, artistas: [...seguir, ...extra, ...deCatalogo(extra)], cache, desde, dia });
     lanzamientos.push(...r.lanzamientos); senales.push(...r.senales);
     const filas = r.lanzamientos.length + r.senales.length;
     fuentes.push({ n: NOMBRES[id], ok: filas > 0, filas, dia: r.senales.find(s => !s.parcial)?.dia ?? dia });
@@ -81,7 +90,7 @@ for (const f of archivos.slice(-90)) historial.push(await leer('datos/historial/
 // Catálogo por artista. A la mañana se le da menos tiempo para que el aviso del día salga a horario.
 try {
   const min = Number(process.env.MINUTOS_CATALOGO) || (!Object.keys(base.indice).length ? 12 : new Date().getUTCHours() < 15 ? 15 : 50);
-  const x = await C.ampliar({ base, propios: artistas, seguidos: Object.values(cache.seguidos ?? {}).map(nombre => ({ nombre })), cache, config, dia, hasta: Date.now() + min * 6e4 });
+  const x = await C.ampliar({ base, propios: seguir, seguidos: Object.values(cache.seguidos ?? {}).map(nombre => ({ nombre })), cache, config, dia, hasta: Math.min(Date.now() + min * 6e4, empezo + 62 * 6e4) });
   await base.guardar();
   console.log(`Catálogo: ${x.hechos} artistas leídos, faltan ${x.faltan} de ${x.total}`);
 } catch (e) { console.log('FALLA Catálogo: ' + e.message); }
@@ -105,6 +114,8 @@ const porSp = new Map(r.temas.filter(t => t.sp).map(t => [t.sp, t]));
 for (const x of djs) { const t = porSp.get(idSp(x.u)); if (t?.rt) { x.rt = t.rt; x.r = t.r; } }
 const analisis = await leer('datos/analisis.json', {});
 try { const x = await analizar({ temas: r.temas, dj: djs, datos: analisis, dia }); console.log(`Análisis: ${x.audio} canciones con tonalidad y energía, ${x.letras} letras miradas`); } catch (e) { console.log('FALLA Análisis: ' + e.message); }
+// Lo que suena y nadie midió: se escucha la muestra de 30 segundos y se calculan tonalidad y BPM.
+try { const m = await leer('docs/data/medidas.json', {}), x = await medir({ raiz, temas: r.temas, medidas: m, dia, cache, cupo: 400, hasta: Math.min(Date.now() + (new Date().getUTCHours() < 15 ? 8 : 30) * 6e4, empezo + 74 * 6e4) }); await writeFile(new URL('docs/data/medidas.json', raiz), '{\n' + Object.entries(m).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n'); console.log(`OK    BPM y tonalidad: ${x.bien} canciones escuchadas, ${x.sin} sin muestra`); } catch (e) { console.log('FALLA BPM y tonalidad: ' + e.message); }
 await writeFile(new URL('datos/analisis.json', raiz), JSON.stringify(analisis));
 await writeFile(new URL('docs/data/dj.json', raiz), '[\n' + djs.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
 await writeFile(new URL('docs/data/parte.json', raiz), JSON.stringify(parte, null, 1));

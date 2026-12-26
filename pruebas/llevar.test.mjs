@@ -17,7 +17,7 @@ test('carpeta de Serato: cabecera y temas en UTF-16', () => {
   assert.equal(b.toString('latin1', 0, 4), 'vrsn'); const o = 8 + n; assert.equal(b.toString('latin1', o, o + 4), 'otrk'); assert.equal(b.toString('latin1', o + 8, o + 12), 'ptrk');
   assert.equal(Buffer.from(b.subarray(o + 16)).swap16().toString('utf16le'), 'ñ/a.mp3'); assert.equal(b.readUInt32BE(o + 12), 14); assert.equal(b.length, o + 30);
 });
-test('CSV sin fórmulas y con comillas', () => { const c = L.csv([x('=1+1', 'A, "B"', 'Pop')]); assert.match(c, /\r\n'=1\+1,"A, ""B""",,Pop,,,,\r\n$/); });
+test('CSV sin fórmulas y con comillas', () => { const c = L.csv([x('=1+1', 'A, "B"', 'Pop')]); assert.match(c, /\r\n'=1\+1,"A, ""B""",,Pop,,,,,\r\n$/); });
 test('Shazam: lee el archivo y arma la dirección', async () => {
   const F = await import('../recolector/fuentes.mjs');
   const l = F.leerShazam('Shazam Top 200\n"Saturday, 26 December 2026 (performance over the past 7 days)"\nRank,Artist,Title\n1,"SIENNA SPIRO","The End (From ""Avengers"")"\r\n2,Almafuerte,Patria al Hombro\n', 'shazam_ar', 'Shazam Argentina', 'argentina');

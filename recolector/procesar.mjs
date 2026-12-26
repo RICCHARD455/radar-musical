@@ -13,8 +13,8 @@ const REGLAS = [[/banda sonora|soundtrack|score|cine y tv|television|musicales?\
   [/cuarteto/, 'Cuarteto'], [/rkt|turreo|cachengue/, 'RKT y turreo'], [/cumbia/, 'Cumbia'], [/tango|milonga/, 'Tango'], [/folklore|chacarera|zamba|chamame|folclor|raices/, 'Folklore'],
   [/bachata/, 'Bachata'], [/merengue/, 'Merengue'], [/vallenato/, 'Vallenato'], [/salsa|tropical|timba|son cubano/, 'Salsa y tropical'], [/bolero|balada/, 'Boleros y baladas'], [/flamenco|rumba/, 'Flamenco'],
   [/corrido|\bbanda\b|regional mexic|musica mexicana|norten|mariachi|ranchera|tejan/, 'Regional mexicano'], [/baile funk|funk carioca|funk brasil/, 'Funk brasileño'], [/sertanejo/, 'Sertanejo'], [/samba|pagode/, 'Samba y pagode'], [/mpb|bossa|forro|\baxe\b|brasil|brazil/, 'Brasileña'],
-  [/reggaeton|urbano|urban|dembow/, 'Reggaetón y urbano'], [/k-?pop|corean/, 'K-pop'], [/j-?pop|anime|japon/, 'J-pop y anime'], [/afro|amapiano|african/, 'Afrobeat y africana'], [/arab|bollywood|india\b|turc|turk/, 'Árabe, India y Turquía'], [/reggae|\bska\b|dancehall|\bdub\b/, 'Reggae y dancehall'],
-  [/hip.?hop|\brap|trap/, 'Trap y rap'], [/r&b|r.b\b|soul|rnb/, 'R&B y soul'], [/funk|\bdisco\b/, 'Funk y disco'], [/drum.?.?n?.?bass|jungle|dubstep|breakbeat/, 'Drum and bass y dubstep'], [/techno/, 'Techno'], [/trance/, 'Trance'], [/house/, 'House'], [/electr|dance|edm|lo-?fi/, 'Electrónica'],
+  [/reggaeton|urbano|urban|dembow/, 'Reggaetón y urbano'], [/k-?pop|corean/, 'K-pop'], [/j-?pop|anime|japon/, 'J-pop y anime'], [/afro(?! ?house)|amapiano|african/, 'Afrobeat y africana'], [/arab|bollywood|india\b|turc|turk/, 'Árabe, India y Turquía'], [/reggae|\bska\b|dancehall|\bdub\b/, 'Reggae y dancehall'],
+  [/hip.?hop|\brap|trap/, 'Trap y rap'], [/r&b|r.b\b|soul|rnb/, 'R&B y soul'], [/funk|\bdisco\b/, 'Funk y disco'], [/drum.?.?n?.?bass|jungle/, 'Drum and bass'], [/dubstep|\bbass music/, 'Dubstep y bass'], [/breakbeat|\belectro\b/, 'Electro y breakbeat'], [/hardstyle|gabber/, 'Hardstyle y hardcore'], [/tech house/, 'Tech house'], [/techno/, 'Techno'], [/trance/, 'Trance'], [/deep house/, 'Deep house'], [/afro house/, 'Afro house'], [/progressive house/, 'Progressive house'], [/uk garage|2.?step/, 'UK garage'], [/house/, 'House'], [/electr|dance|edm|lo-?fi/, 'Electrónica'],
   [/metal/, 'Metal'], [/punk|hardcore|\bemo\b/, 'Punk'], [/altern|indie/, 'Indie y alternativo'], [/rock/, 'Rock'], [/jazz|swing/, 'Jazz'], [/blues/, 'Blues'], [/country|bluegrass|americana/, 'Country'], [/clasica|classical|opera|barroc|orquest/, 'Clásica'],
   [/new age|ambient|instrumental|relaj|meditac/, 'Ambient e instrumental'], [/cantautor|singer|\bfolk\b|acustic/, 'Cantautor y folk'], [/comedia|comedy|humor|spoken|hablad/, 'Humor y hablado'], [/pop en espanol|pop latin|latin pop/, 'Pop latino'], [/pop/, 'Pop'], [/latin/, 'Latina'], [/mundo|world|worldwide|celt|francesa|french|europ/, 'Músicas del mundo']];
 export const generoDeTexto = s => { const t = limpiar(s); return REGLAS.find(([r]) => r.test(t))?.[1] ?? 'Otros'; };
@@ -71,8 +71,11 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
   const salida = [];
   for (const o of temas.values()) {
     const partes = [o.a, ...o.a.split(/\s*(?:,|&| x )\s*/i)].map(normArtista);
-    const conocidos = partes.map(p => porArtista.get(p)).filter(Boolean);
-    const principal = porArtista.get(normArtista(o.a)) ?? porArtista.get(normArtista(primerArtista(o.a)));
+    const conocidos0 = partes.map(p => porArtista.get(p)).filter(Boolean);
+    const principal0 = porArtista.get(normArtista(o.a)) ?? porArtista.get(normArtista(primerArtista(o.a)));
+    // Hay artistas de electrónica con nombres comunes (Wade, Marsh…): si iTunes dice que es de otro género, no es ese.
+    const otro = a => a?.electro && o._g.trim() && !/dance|electr|house|techno|trance|dubstep|jungle|hardcore|garage|ambient|downtempo|breakbeat/i.test(o._g);
+    const conocidos = conocidos0.filter(a => !otro(a)), principal = otro(principal0) ? undefined : principal0;
     const texto = limpiar(o.t + ' ' + o._g);
     o.g = /\brkt\b/.test(limpiar(o.t)) ? 'RKT y turreo' : /version cumbia/.test(texto) ? 'Cumbia' : principal?.genero ?? conocidos[0]?.genero ?? generoDeTexto(o._g);
     if (o.g === 'Funk y disco' && /\b(mc|dj)\b/i.test(o.a)) o.g = 'Funk brasileño';
