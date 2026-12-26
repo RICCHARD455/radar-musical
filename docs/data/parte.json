@@ -1,13 +1,19 @@
 {
  "dia": "2026-12-26",
  "destacados": [
-  "233 estrenos nuevos: Korin (feat. Burna Boy) (Seyi Vibez), Dualingo (Feid), will u still be dere? (ktmelodies), Cómo Era? Vol. 1 (Tal Vez, Comerte a Besos, Hasta la Luna) (Micanu) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
+  "259 estrenos nuevos: COMPA COLETO (con_el_cole) (ARIA VEGA), Korin (feat. Burna Boy) (Seyi Vibez), Dualingo (Feid), GS VOL 2 (Feid) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
   "Los que más subieron: La Diabla (DesaKTa2) +90, VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo (Max Carra) +77, QUE ME FALTE TODO (Luck Ra) +67.",
   "Clásicos que suben: Amores Como el Nuestro (Los Charros), Lo Mejor del Amor (Rodrigo), Jurabas Tu (Los del Fuego)."
  ],
  "fallas": [],
  "estrenos": [
+  {
+   "t": "COMPA COLETO (con_el_cole)",
+   "a": "ARIA VEGA & Beéle",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-24"
+  },
   {
    "t": "Korin (feat. Burna Boy)",
    "a": "Seyi Vibez",
@@ -21,10 +27,23 @@
    "f": "2026-12-18"
   },
   {
-   "t": "will u still be dere?",
-   "a": "ktmelodies",
-   "g": "Electrónica",
+   "t": "GS VOL 2",
+   "a": "Feid & Álvaro Díaz",
+   "g": "Reggaetón y urbano",
    "f": "2026-12-18"
+  },
+  {
+   "t": "Boots Via Sgidongo (feat. D33CEE & Mission)",
+   "a": "Shaun 012 & Sleazy027",
+   "g": "Afrobeat y africana",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Él anda diciendo",
+   "a": "Esto es ¡FA!, Mex Urtizberea & Damas Gratis",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
   },
   {
    "t": "Cómo Era? Vol. 1 (Tal Vez, Comerte a Besos, Hasta la Luna)",
@@ -34,10 +53,10 @@
    "ar": 1
   },
   {
-   "t": "Boots Via Sgidongo (feat. D33CEE & Mission)",
-   "a": "Shaun 012 & Sleazy027",
-   "g": "Afrobeat y africana",
-   "f": "2026-12-18"
+   "t": "Remember",
+   "a": "Faithe Hindes",
+   "g": "Electrónica",
+   "f": "2026-12-16"
   },
   {
    "t": "HOMELESS",
@@ -89,6 +108,13 @@
    "ar": 1
   },
   {
+   "t": "Recuerdos de una noche",
+   "a": "Esto es ¡FA!, Mex Urtizberea & Damas Gratis",
+   "g": "Cumbia",
+   "f": "2026-12-18",
+   "ar": 1
+  },
+  {
    "t": "dorlaro folygun manipura gibier",
    "a": "keraconstantine",
    "g": "Trap y rap",
@@ -98,6 +124,12 @@
    "t": "Tiki Taka",
    "a": "TOMYDRIP, Frijo, H Miller & 7KIEF",
    "g": "Reggaetón y urbano",
+   "f": "2026-12-26"
+  },
+  {
+   "t": "Woh Tassavur Ka Aalam (Trending Version)",
+   "a": "Udit Narayan, Alka Yagnik, Himesh Reshammiya & Sameer Anjaan",
+   "g": "Pop",
    "f": "2026-12-26"
   },
   {
@@ -225,36 +257,6 @@
    "a": "Los Vaguens",
    "g": "Indie y alternativo",
    "f": "2026-12-25"
-  },
-  {
-   "t": "Безумный Паша",
-   "a": "Олег Семёнов, Ксения Лиходеева, Соня Белькевич & Крестов",
-   "g": "Otros",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Весь этот мир (IZOTOV & gotlucky Day Zero Remix)",
-   "a": "NEMIGA & Дорогой Дневник",
-   "g": "Pop",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Халифа",
-   "a": "Словетский & Icegergert",
-   "g": "Trap y rap",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Asot 1309 - A State of Trance Episode 1309 (DJ Mix) [Top 50 of 2026]",
-   "a": "Armin van Buuren",
-   "g": "Trance",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Baahon Ke Darmiyan (From \"Khamoshi - The Musical\" / Progressive House)",
-   "a": "Alka Yagnik, Hariharan, Jatin - Lalit & Sachin Gupta",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-24"
   }
  ],
  "top": [
@@ -267,15 +269,15 @@
    "sube": 23
   },
   {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
+   "t": "Sexo Nama (feat. De La Rose)",
+   "a": "Anuel AA, De La Rose",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
   },
   {
-   "t": "Sexo Nama (feat. De La Rose)",
-   "a": "Anuel AA, De La Rose",
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
@@ -317,6 +319,13 @@
    "ar": 1
   },
   {
+   "t": "Los Diablos",
+   "a": "Anuel AA, Cosculluela & Chris Jedi",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1
+  },
+  {
    "t": "La Carretera / Quien Dice (En Vivo)",
    "a": "DesaKTa2 & El Lauti",
    "g": "Cuarteto",
@@ -324,13 +333,6 @@
    "ar": 1,
    "cba": 1,
    "sube": 3
-  },
-  {
-   "t": "Los Diablos",
-   "a": "Anuel AA, Cosculluela & Chris Jedi",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
-   "ar": 1
   }
  ],
  "suben": [
