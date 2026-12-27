@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-27",
  "destacados": [
-  "230 estrenos nuevos: Dualingo (Feid), Korin (feat. Burna Boy) (Seyi Vibez), GS VOL 2 (Feid), Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda) y más.",
+  "251 estrenos nuevos: Korin (feat. Burna Boy) (Seyi Vibez), Dualingo (Feid), GS VOL 2 (Feid), Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), BbY WOW (KAROL G), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: La Morocha (Luck Ra) +134, No Se Ve / Chingon (DesaKTa2) +108, Te hubieras ido antes (Huguito Flores el Super) +96.",
   "Clásicos que suben: El Embrujo (Los Palmeras), Porque Te Amo (La Cumbia), Olvídala (Los Palmeras)."
@@ -9,16 +9,16 @@
  "fallas": [],
  "estrenos": [
   {
-   "t": "Dualingo",
-   "a": "Feid & Álvaro Díaz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-12-18"
-  },
-  {
    "t": "Korin (feat. Burna Boy)",
    "a": "Seyi Vibez",
    "g": "Otros",
    "f": "2026-12-17"
+  },
+  {
+   "t": "Dualingo",
+   "a": "Feid & Álvaro Díaz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-18"
   },
   {
    "t": "GS VOL 2",
@@ -31,6 +31,12 @@
    "a": "DG e Batidão Stronda, MC Livinho, Mc Don Juan & João Gomes",
    "g": "Otros",
    "f": "2026-12-23"
+  },
+  {
+   "t": "09",
+   "a": "Doja Cat",
+   "g": "Pop",
+   "f": "2026-12-26"
   },
   {
    "t": "Él anda diciendo",
@@ -190,6 +196,18 @@
    "f": "2026-12-25"
   },
   {
+   "t": "Everybody Loves a Mixtape, Vol. 19: Covers",
+   "a": "Fatboy Slim",
+   "g": "Electro y breakbeat",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Everybody Loves A Mixtape, Vol. 19: Covers (DJ Mix)",
+   "a": "Fatboy Slim",
+   "g": "Electro y breakbeat",
+   "f": "2026-12-25"
+  },
+  {
    "t": "FINO",
    "a": "1717177x & samp filtra",
    "g": "Latina",
@@ -236,24 +254,6 @@
    "a": "Cheat Codes",
    "g": "Electrónica",
    "f": "2026-12-25"
-  },
-  {
-   "t": "Love Can Change the World",
-   "a": "The Next Verse, Stevie Wonder, Teddy Swims & John Legend",
-   "g": "Pop",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "MINISTRO L.H",
-   "a": "MC Cabelinho",
-   "g": "Trap y rap",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "NATSUME",
-   "a": "indigo la End & Hindia",
-   "g": "J-pop y anime",
-   "f": "2026-12-25"
   }
  ],
  "top": [
@@ -281,6 +281,13 @@
    "ar": 1
   },
   {
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1
+  },
+  {
    "t": "La Carretera / Quien Dice (En Vivo)",
    "a": "DesaKTa2 & El Lauti",
    "g": "Cuarteto",
@@ -290,24 +297,10 @@
    "sube": 2
   },
   {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
-   "ar": 1
-  },
-  {
    "t": "Las mas bonitas son p#tas",
    "a": "Anuel AA",
    "g": "Trap y rap",
    "f": "2026-06-26",
-   "ar": 1
-  },
-  {
-   "t": "Amanece",
-   "a": "Anuel AA & Haze",
-   "g": "Trap y rap",
-   "f": "2018-12-14",
    "ar": 1
   },
   {
@@ -317,6 +310,13 @@
    "f": "1996-10-01",
    "ar": 1,
    "sube": 31
+  },
+  {
+   "t": "Amanece",
+   "a": "Anuel AA & Haze",
+   "g": "Trap y rap",
+   "f": "2018-12-14",
+   "ar": 1
   },
   {
    "t": "KOKO",
