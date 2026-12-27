@@ -29,7 +29,9 @@
  },
  "back to friends|sombr": {
   "fecha": "2024-12-27",
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "beauty and a beat|justin bieber": {
   "fecha": "2012-06-15",
@@ -62,7 +64,9 @@
  "creep|radiohead": {
   "fecha": "1992",
   "aprox": 1,
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "culpables|karol g": {
   "fecha": "2018-09-14",
@@ -119,7 +123,9 @@
  },
  "end of beginning|djo": {
   "fecha": "2024-03-01",
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "es un secreto|plan b": {
   "fecha": "2010-07-20",
@@ -296,15 +302,21 @@
  },
  "sweater weather|the neighbourhood": {
   "fecha": "2012-05-07",
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "the night we met|lord huron": {
   "fecha": "2015-02-09",
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "the one that got away|katy perry": {
   "fecha": "2010-08-24",
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "the reason|hoobastank": {
   "fecha": "2003-12-09",
@@ -344,7 +356,9 @@
  },
  "babydoll|dominic fike": {
   "fecha": "2018-10-16",
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "tiroteo remix|marc segui": {
   "fecha": "2021-04-01",
@@ -453,10 +467,16 @@
   "fecha": "2021-04-01"
  },
  "mr brightside|the killers": {
-  "fecha": "2003-09-29"
+  "fecha": "2003-09-29",
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "ordinary|alex warren": {
-  "fecha": "2024-09-26"
+  "fecha": "2024-09-26",
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "stop the wedding|ashe": {
   "fecha": "2026-08-07"
@@ -502,7 +522,8 @@
   "fecha": "1984-12-01"
  },
  "santa tell me|ariana grande": {
-  "fecha": "2013-12-13"
+  "fecha": "2014-11-24",
+  "mb": "2026-12-27"
  },
  "it s beginning to look a lot like christmas|michael buble": {
   "fecha": "2011-10-14"
@@ -523,7 +544,8 @@
   "fecha": "1978-11-27"
  },
  "run rudolph run single version|chuck berry": {
-  "fecha": "1958"
+  "fecha": "1958",
+  "mb": "2026-12-27"
  },
  "feliz navidad|jose feliciano": {
   "fecha": "1970-11-01"
@@ -777,8 +799,8 @@
   "visto": "2026-12-23"
  },
  "dile que tu me quieres|ozuna": {
-  "fecha": "2017-08-25",
-  "visto": "2026-12-23"
+  "fecha": "2016-06-06",
+  "mb": "2026-12-27"
  },
  "luces de colores|omar courtz": {
   "fecha": "2024-02-14",
@@ -1482,8 +1504,8 @@
   "sinmb": "2026-12-26"
  },
  "sweet child o mine|guns n roses": {
-  "fecha": "1987-07-21",
-  "visto": "2026-12-23"
+  "fecha": "1988-05-11",
+  "mb": "2026-12-27"
  },
  "voce ja sabe|anitta": {
   "fecha": "2026-07-23",
@@ -1779,8 +1801,8 @@
   "visto": "2026-12-23"
  },
  "tu principe|daddy yankee": {
-  "fecha": "2004-01-01",
-  "visto": "2026-12-23"
+  "fecha": "2004-07-13",
+  "mb": "2026-12-27"
  },
  "mas rica que ayer|anuel aa": {
   "visto": "2026-12-23"
@@ -1864,9 +1886,8 @@
   "visto": "2026-12-23"
  },
  "the power of love|frankie goes to hollywood": {
-  "fecha": "1900-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "fecha": "1984-10-29",
+  "mb": "2026-12-27"
  },
  "homewrecker|sombr": {
   "fecha": "2026-02-05",
@@ -1984,9 +2005,8 @@
   "visto": "2026-12-23"
  },
  "habia una vez|indio solari": {
-  "fecha": "2013-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "fecha": "2013-12-11",
+  "mb": "2026-12-27"
  },
  "para la gilada remix|meta guacha": {
   "fecha": "2026-06-03",
@@ -2460,7 +2480,9 @@
  },
  "somewhere only we know|keane": {
   "fecha": "2004-02-16",
-  "visto": "2026-12-24"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "umbrella|rihanna": {
   "fecha": "2007-03-29",
@@ -2502,8 +2524,8 @@
   "visto": "2026-12-24"
  },
  "don t dream it s over|crowded house": {
-  "fecha": "1987",
-  "mb": "2026-12-26"
+  "fecha": "1986",
+  "mb": "2026-12-27"
  },
  "ven a cantar|yuri": {
   "fecha": "2016-11-04",
@@ -3273,8 +3295,8 @@
   "visto": "2026-12-26"
  },
  "i feel love|donna summer": {
-  "fecha": "1977-01-01",
-  "visto": "2026-12-26"
+  "fecha": "1977",
+  "mb": "2026-12-27"
  },
  "livin on a prayer|bon jovi": {
   "fecha": "1986-08-18",
@@ -3310,7 +3332,9 @@
  },
  "what s up|4 non blondes": {
   "fecha": "1992-10-13",
-  "visto": "2026-12-26"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "down under|men at work": {
   "fecha": "1981-10-01",
@@ -3318,7 +3342,9 @@
  },
  "take on me|a ha": {
   "fecha": "1984-10-19",
-  "visto": "2026-12-26"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "nothing s gonna stop us now|starship": {
   "fecha": "1987-01-30",
@@ -3357,8 +3383,8 @@
   "visto": "2026-12-26"
  },
  "i will survive|gloria gaynor": {
-  "fecha": "1978-01-01",
-  "visto": "2026-12-26"
+  "fecha": "1978",
+  "mb": "2026-12-27"
  },
  "save your tears|the weeknd": {
   "fecha": "2020-03-20",
@@ -3467,8 +3493,8 @@
   "visto": "2026-12-26"
  },
  "dutty love|don omar": {
-  "fecha": "2011",
-  "mb": "2026-12-26"
+  "fecha": "2012",
+  "mb": "2026-12-27"
  },
  "love story|indila": {
   "fecha": "2014-02-21",
@@ -3543,12 +3569,12 @@
   "mb": "2026-12-26"
  },
  "i gotta feeling|black eyed peas": {
-  "fecha": "2008",
-  "mb": "2026-12-26"
+  "fecha": "2009",
+  "mb": "2026-12-27"
  },
  "dancing queen|abba": {
-  "fecha": "1977",
-  "mb": "2026-12-26"
+  "fecha": "1976",
+  "mb": "2026-12-27"
  },
  "s m|rihanna": {
   "fecha": "2010-08-18",
@@ -3731,8 +3757,8 @@
   "mb": "2026-12-26"
  },
  "birthday sex|jeremih": {
-  "fecha": "2008",
-  "mb": "2026-12-26"
+  "fecha": "2009",
+  "mb": "2026-12-27"
  },
  "angel|shaggy": {
   "fecha": "2000-08-08",
@@ -3919,8 +3945,8 @@
   "mb": "2026-12-26"
  },
  "relax|frankie goes to hollywood": {
-  "fecha": "1984",
-  "mb": "2026-12-26"
+  "fecha": "1983",
+  "mb": "2026-12-27"
  },
  "1999|prince": {
   "fecha": "1982-10-27",
@@ -4107,8 +4133,8 @@
   "visto": "2026-12-26"
  },
  "hold the line|toto": {
-  "fecha": "1978-08-02",
-  "visto": "2026-12-26"
+  "fecha": "1978",
+  "mb": "2026-12-27"
  },
  "elovrga|alex favela": {
   "visto": "2026-12-26"
@@ -4130,7 +4156,9 @@
  },
  "danza kuduro|don omar": {
   "fecha": "2010-08-15",
-  "visto": "2026-12-26"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "como era vol 1 tal vez comerte a besos hasta la luna|micanu": {
   "fecha": "2026-12-17",
@@ -4152,7 +4180,9 @@
  },
  "sweet dreams are made of this|eurythmics": {
   "fecha": "1982-09-01",
-  "visto": "2026-12-26"
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  },
  "non mi innamorero brazilian remix|pucho": {
   "fecha": "2026-08-27",
@@ -4399,5 +4429,1516 @@
  "juano dskt|dj tao": {
   "visto": "2026-12-26",
   "sinmb": "2026-12-26"
+ },
+ "show me what you got|jay z": {
+  "fecha": "2006",
+  "mb": "2026-12-27"
+ },
+ "girl s best friend|jay z": {
+  "fecha": "1999",
+  "mb": "2026-12-27"
+ },
+ "here for the party|gretchen wilson": {
+  "fecha": "2004",
+  "mb": "2026-12-27"
+ },
+ "izzo h o v a|jay z": {
+  "fecha": "2001",
+  "mb": "2026-12-27"
+ },
+ "feelin it|jay z": {
+  "fecha": "1997",
+  "mb": "2026-12-27"
+ },
+ "we are the world|usa for africa": {
+  "fecha": "1985",
+  "mb": "2026-12-27"
+ },
+ "run rudolph run|chuck berry": {
+  "fecha": "1958",
+  "mb": "2026-12-27"
+ },
+ "balloon|tyler": {
+  "fecha": "2024",
+  "mb": "2026-12-27"
+ },
+ "wap|cardi b": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "memphis the blues|zach bryan": {
+  "fecha": "2024",
+  "mb": "2026-12-27"
+ },
+ "ma meilleure ennemie|stromae": {
+  "fecha": "2024",
+  "mb": "2026-12-27"
+ },
+ "but i got a beer in my hand|luke bryan": {
+  "fecha": "2023",
+  "mb": "2026-12-27"
+ },
+ "popular|the weeknd": {
+  "fecha": "2023",
+  "mb": "2026-12-27"
+ },
+ "labios mordidos|kali uchis": {
+  "fecha": "2023",
+  "mb": "2026-12-27"
+ },
+ "children|robert miles": {
+  "fecha": "1996",
+  "mb": "2026-12-27"
+ },
+ "miss you|oliver tree": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "botella tras botella|gera mx": {
+  "fecha": "2021",
+  "mb": "2026-12-27"
+ },
+ "over the top|smiley": {
+  "fecha": "2021",
+  "mb": "2026-12-27"
+ },
+ "you re mines still|yung bleu": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "24 hours|a boogie wit da hoodie": {
+  "fecha": "2021",
+  "mb": "2026-12-27"
+ },
+ "gravity|brent faiyaz": {
+  "fecha": "2021",
+  "mb": "2026-12-27"
+ },
+ "shallow radio edit|lady gaga": {
+  "fecha": "2018-09-27",
+  "mb": "2026-12-27"
+ },
+ "switches dracs|moneybagg yo": {
+  "fecha": "2021",
+  "mb": "2026-12-27"
+ },
+ "super gremlin|kodak black": {
+  "fecha": "2021",
+  "mb": "2026-12-27"
+ },
+ "better days|neiked": {
+  "fecha": "2021",
+  "mb": "2026-12-27"
+ },
+ "aguacero|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "andrea|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "despues de la playa|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "dos mil 16|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "el apagon|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "ensename a bailar|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "la corriente|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "me fui de vacaciones|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "un ratito|bad bunny": {
+  "fecha": "2022",
+  "mb": "2026-12-27"
+ },
+ "heartache medication|jon pardi": {
+  "fecha": "2019",
+  "mb": "2026-12-27"
+ },
+ "rodeo|lil nas": {
+  "fecha": "2019",
+  "mb": "2026-12-27"
+ },
+ "bichiyal|bad bunny": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "booker t|bad bunny": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "hoy cobre|bad bunny": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "la dificil|bad bunny": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "la droga|bad bunny": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "maldita pobreza|bad bunny": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "yo visto asi|bad bunny": {
+  "fecha": "2020",
+  "mb": "2026-12-27"
+ },
+ "ela e do tipo remix|mc kevin o chris": {
+  "fecha": "2019-11-06",
+  "mb": "2026-12-27"
+ },
+ "no cryin|dvsn": {
+  "fecha": "2019-10-30",
+  "mb": "2026-12-27"
+ },
+ "cual es tu plan|bad bunny": {
+  "fecha": "2018-08-17",
+  "mb": "2026-12-27"
+ },
+ "quien tu eres|bad bunny": {
+  "fecha": "2018-12-23",
+  "mb": "2026-12-27"
+ },
+ "caro|bad bunny": {
+  "fecha": "2018-12-23",
+  "mb": "2026-12-27"
+ },
+ "como soy|pacho el antifeka": {
+  "fecha": "2018-08-30",
+  "mb": "2026-12-27"
+ },
+ "cuando perriabas|bad bunny": {
+  "fecha": "2018-12-23",
+  "mb": "2026-12-27"
+ },
+ "el beso|mon laferte": {
+  "fecha": "2018-09-07",
+  "mb": "2026-12-27"
+ },
+ "estamos bien|bad bunny": {
+  "fecha": "2018-06-28",
+  "mb": "2026-12-27"
+ },
+ "ni bien ni mal|bad bunny": {
+  "fecha": "2018-12-23",
+  "mb": "2026-12-27"
+ },
+ "no me llores|duki": {
+  "fecha": "2018-08-10",
+  "mb": "2026-12-27"
+ },
+ "cat people putting out fire|david bowie": {
+  "fecha": "1982",
+  "mb": "2026-12-27"
+ },
+ "noches de aventura|ozuna": {
+  "fecha": "2017-08-25",
+  "mb": "2026-12-27"
+ },
+ "jet black heart|5 seconds of summer": {
+  "fecha": "2015",
+  "mb": "2026-12-27"
+ },
+ "lane boy|twenty one pilots": {
+  "fecha": "2015-05-15",
+  "mb": "2026-12-27"
+ },
+ "she s kinda hot|5 seconds of summer": {
+  "fecha": "2015",
+  "mb": "2026-12-27"
+ },
+ "pictures of matchstick men|status quo": {
+  "fecha": "1968",
+  "mb": "2026-12-27"
+ },
+ "somewhere|barbra streisand": {
+  "fecha": "1985",
+  "mb": "2026-12-27"
+ },
+ "blame r3hab club remix|calvin harris": {
+  "fecha": "2014-11-10",
+  "mb": "2026-12-27"
+ },
+ "i luh ya papi|jennifer lopez": {
+  "fecha": "2014",
+  "mb": "2026-12-27"
+ },
+ "ping pong|armin van buuren": {
+  "fecha": "2014-03-28",
+  "mb": "2026-12-27"
+ },
+ "summer diplo grandtheft remix|calvin harris": {
+  "fecha": "2014-06-20",
+  "mb": "2026-12-27"
+ },
+ "summer r3hab ummet ozcan remix|calvin harris": {
+  "fecha": "2014-06-20",
+  "mb": "2026-12-27"
+ },
+ "tuesday|ilovemakonnen": {
+  "fecha": "2014-09-01",
+  "mb": "2026-12-27"
+ },
+ "got your back|t i": {
+  "fecha": "2010",
+  "mb": "2026-12-27"
+ },
+ "#beautiful|mariah carey": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "do what u want|lady gaga": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "dope|tyga": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "lolly|maejor ali": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "love me|lil wayne": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "no new friends sftb remix|dj khaled": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "tapout|rich gang": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "this is how we roll|florida georgia line": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "wait for a minute|tyga": {
+  "fecha": "2013",
+  "mb": "2026-12-27"
+ },
+ "i should be so lucky|kylie minogue": {
+  "fecha": "1988",
+  "mb": "2026-12-27"
+ },
+ "heart attack|trey songz": {
+  "fecha": "2012",
+  "mb": "2026-12-27"
+ },
+ "i m all yours|jay sean": {
+  "fecha": "2012",
+  "mb": "2026-12-27"
+ },
+ "my life|50 cent": {
+  "fecha": "2012",
+  "mb": "2026-12-27"
+ },
+ "new day|50 cent": {
+  "fecha": "2012",
+  "mb": "2026-12-27"
+ },
+ "turn to you mother s day dedication|justin bieber": {
+  "fecha": "2012",
+  "mb": "2026-12-27"
+ },
+ "gettin over you|david guetta": {
+  "fecha": "2010",
+  "mb": "2026-12-27"
+ },
+ "make me proud|drake": {
+  "fecha": "2011",
+  "mb": "2026-12-27"
+ },
+ "racks|yc": {
+  "fecha": "2011",
+  "mb": "2026-12-27"
+ },
+ "t h e the hardest ever|will i am": {
+  "fecha": "2011",
+  "mb": "2026-12-27"
+ },
+ "titanium alesso remix|david guetta": {
+  "fecha": "2011-12-09",
+  "mb": "2026-12-27"
+ },
+ "without you radio edit|david guetta": {
+  "fecha": "2011-08-26",
+  "mb": "2026-12-27"
+ },
+ "starstrukk|3oh 3": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "miss me|drake": {
+  "fecha": "2010",
+  "mb": "2026-12-27"
+ },
+ "somebody to love|justin bieber": {
+  "fecha": "2010",
+  "mb": "2026-12-27"
+ },
+ "up out my face|mariah carey": {
+  "fecha": "2010",
+  "mb": "2026-12-27"
+ },
+ "you and your heart|jack johnson": {
+  "fecha": "2010",
+  "mb": "2026-12-27"
+ },
+ "cloud nine|the temptations": {
+  "fecha": "1968",
+  "mb": "2026-12-27"
+ },
+ "check my brain|alice in chains": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "chillin|wale": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "i get it in|50 cent": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "i want to know what love is|mariah carey": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "maybach music 2|rick ross": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "send it on|disney s friends for change": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "we weren t born to follow|bon jovi": {
+  "fecha": "2009",
+  "mb": "2026-12-27"
+ },
+ "body on me|nelly": {
+  "fecha": "2008",
+  "mb": "2026-12-27"
+ },
+ "bye bye|mariah carey": {
+  "fecha": "2008",
+  "mb": "2026-12-27"
+ },
+ "dangerous|kardinal offishall": {
+  "fecha": "2008",
+  "mb": "2026-12-27"
+ },
+ "get up|50 cent": {
+  "fecha": "2008",
+  "mb": "2026-12-27"
+ },
+ "if i never see your face again|maroon 5": {
+  "fecha": "2008",
+  "mb": "2026-12-27"
+ },
+ "just stand up|artists stand up to cancer": {
+  "fecha": "2008",
+  "mb": "2026-12-27"
+ },
+ "love is free|sheryl crow": {
+  "fecha": "2008",
+  "mb": "2026-12-27"
+ },
+ "we can work it out|stevie wonder": {
+  "fecha": "1971",
+  "mb": "2026-12-27"
+ },
+ "99|toto": {
+  "fecha": "1979",
+  "mb": "2026-12-27"
+ },
+ "silent night|bing crosby": {
+  "fecha": "1960",
+  "mb": "2026-12-27"
+ },
+ "do it well|jennifer lopez": {
+  "fecha": "2007",
+  "mb": "2026-12-27"
+ },
+ "still will|50 cent": {
+  "fecha": "2007",
+  "mb": "2026-12-27"
+ },
+ "umbrella|rihanna featuring jay z": {
+  "fecha": "2007",
+  "mb": "2026-12-27"
+ },
+ "wadsyaname|nelly": {
+  "fecha": "2007",
+  "mb": "2026-12-27"
+ },
+ "control myself|ll cool j featuring jennifer lopez": {
+  "fecha": "2006",
+  "mb": "2026-12-27"
+ },
+ "i can t wait|sleepy brown featuring outkast": {
+  "fecha": "2004",
+  "mb": "2026-12-27"
+ },
+ "maneater radio version|nelly furtado": {
+  "fecha": "2006",
+  "mb": "2026-12-27"
+ },
+ "say somethin|mariah carey featuring snoop dogg": {
+  "fecha": "2006",
+  "mb": "2026-12-27"
+ },
+ "sos|rihanna": {
+  "fecha": "2006",
+  "mb": "2026-12-27"
+ },
+ "sos radio edit|rihanna": {
+  "fecha": "2006",
+  "mb": "2026-12-27"
+ },
+ "the saints are coming|u2": {
+  "fecha": "2006",
+  "mb": "2026-12-27"
+ },
+ "coal miner s daughter|loretta lynn": {
+  "fecha": "1970",
+  "mb": "2026-12-27"
+ },
+ "don t bother|shakira": {
+  "fecha": "2005",
+  "mb": "2026-12-27"
+ },
+ "don t forget about us|mariah carey": {
+  "fecha": "2005",
+  "mb": "2026-12-27"
+ },
+ "errtime|nelly": {
+  "fecha": "2005",
+  "mb": "2026-12-27"
+ },
+ "good is good|sheryl crow": {
+  "fecha": "2005",
+  "mb": "2026-12-27"
+ },
+ "if it s lovin that you want|rihanna": {
+  "fecha": "2005",
+  "mb": "2026-12-27"
+ },
+ "nada es para siempre|luis fonsi": {
+  "fecha": "2005",
+  "mb": "2026-12-27"
+ },
+ "pon de replay|rihanna": {
+  "fecha": "2005-05-24",
+  "mb": "2026-12-27"
+ },
+ "we belong together|mariah carey": {
+  "fecha": "2005",
+  "mb": "2026-12-27"
+ },
+ "battle hymn of the republic|andy williams": {
+  "fecha": "1968",
+  "mb": "2026-12-27"
+ },
+ "stop in the name of love|the hollies": {
+  "fecha": "1983",
+  "mb": "2026-12-27"
+ },
+ "i m coming home|johnny mathis": {
+  "fecha": "1973",
+  "mb": "2026-12-27"
+ },
+ "i like that|houston": {
+  "fecha": "2004",
+  "mb": "2026-12-27"
+ },
+ "locked up|akon": {
+  "fecha": "2004",
+  "mb": "2026-12-27"
+ },
+ "spend some time|eminem": {
+  "fecha": "2004-11-12",
+  "mb": "2026-12-27"
+ },
+ "whatchulookinat|whitney houston": {
+  "fecha": "2002",
+  "mb": "2026-12-27"
+ },
+ "darlin|the beach boys": {
+  "fecha": "1967",
+  "mb": "2026-12-27"
+ },
+ "fun fun fun|the beach boys": {
+  "fecha": "1964",
+  "mb": "2026-12-27"
+ },
+ "on an evening in roma|dean martin": {
+  "fecha": "1959",
+  "mb": "2026-12-27"
+ },
+ "all i have radio edit|jennifer lopez": {
+  "fecha": "2002-11-19",
+  "mb": "2026-12-27"
+ },
+ "change clothes|jay z": {
+  "fecha": "2003",
+  "mb": "2026-12-27"
+ },
+ "hold my hand|hootie": {
+  "fecha": "1994",
+  "mb": "2026-12-27"
+ },
+ "a rose is still a rose|aretha franklin": {
+  "fecha": "1998",
+  "mb": "2026-12-27"
+ },
+ "you won t forget me|la bouche": {
+  "fecha": "1998",
+  "mb": "2026-12-27"
+ },
+ "you wont forget me|la bouche": {
+  "fecha": "1998",
+  "mb": "2026-12-27"
+ },
+ "gangsta lovin|eve": {
+  "fecha": "2002",
+  "mb": "2026-12-27"
+ },
+ "imitation of life|r e m": {
+  "fecha": "2001",
+  "mb": "2026-12-27"
+ },
+ "loverboy|mariah carey": {
+  "fecha": "2001",
+  "mb": "2026-12-27"
+ },
+ "big pimpin|jay z": {
+  "fecha": "2000",
+  "mb": "2026-12-27"
+ },
+ "let me know i have a right|gloria gaynor": {
+  "fecha": "1979",
+  "mb": "2026-12-27"
+ },
+ "movin on|mya": {
+  "fecha": "1998",
+  "mb": "2026-12-27"
+ },
+ "bitter sweet symphony radio edit|the verve": {
+  "fecha": "1997-09-29",
+  "mb": "2026-12-27"
+ },
+ "children original version|robert miles": {
+  "fecha": "1996",
+  "mb": "2026-12-27"
+ },
+ "children radio edit|robert miles": {
+  "fecha": "1996",
+  "mb": "2026-12-27"
+ },
+ "the most beautiful girl in the world|prince": {
+  "fecha": "1994",
+  "mb": "2026-12-27"
+ },
+ "ode to my family|the cranberries": {
+  "fecha": "1994-10-03",
+  "mb": "2026-12-27"
+ },
+ "can t help falling in love|andy williams": {
+  "fecha": "1970",
+  "mb": "2026-12-27"
+ },
+ "no ordinary love|sade": {
+  "fecha": "1992",
+  "mb": "2026-12-27"
+ },
+ "people get ready|jeff beck": {
+  "fecha": "1985",
+  "mb": "2026-12-27"
+ },
+ "fall at your feet|crowded house": {
+  "fecha": "1991",
+  "mb": "2026-12-27"
+ },
+ "advice for the young at heart|tears for fears": {
+  "fecha": "1990",
+  "mb": "2026-12-27"
+ },
+ "get outta my dreams get into my car|billy ocean": {
+  "fecha": "1988",
+  "mb": "2026-12-27"
+ },
+ "pamela|toto": {
+  "fecha": "1988",
+  "mb": "2026-12-27"
+ },
+ "one vision|queen": {
+  "fecha": "1985",
+  "mb": "2026-12-27"
+ },
+ "california dreamin|the beach boys": {
+  "fecha": "1986",
+  "mb": "2026-12-27"
+ },
+ "foolish pride|daryl hall": {
+  "fecha": "1986",
+  "mb": "2026-12-27"
+ },
+ "since i lost my baby|the temptations": {
+  "fecha": "1965",
+  "mb": "2026-12-27"
+ },
+ "if this world were mine|marvin gaye": {
+  "fecha": "1968",
+  "mb": "2026-12-27"
+ },
+ "middle of the road|pretenders": {
+  "fecha": "1983",
+  "mb": "2026-12-27"
+ },
+ "against all odds take a look at me now|phil collins": {
+  "fecha": "1984",
+  "mb": "2026-12-27"
+ },
+ "treat her like a lady|the temptations": {
+  "fecha": "1984",
+  "mb": "2026-12-27"
+ },
+ "i guess that s why they call it the blues|elton john": {
+  "fecha": "1983",
+  "mb": "2026-12-27"
+ },
+ "it s a mistake|men at work": {
+  "fecha": "1983",
+  "mb": "2026-12-27"
+ },
+ "overkill|men at work": {
+  "fecha": "1983",
+  "mb": "2026-12-27"
+ },
+ "rock n roll is king|electric light orchestra": {
+  "fecha": "1983",
+  "mb": "2026-12-27"
+ },
+ "christmas dream|perry como": {
+  "fecha": "1974",
+  "mb": "2026-12-27"
+ },
+ "back on the chain gang|pretenders": {
+  "fecha": "1982",
+  "mb": "2026-12-27"
+ },
+ "rosanna|toto": {
+  "fecha": "1982",
+  "mb": "2026-12-27"
+ },
+ "touch and go|the cars": {
+  "fecha": "1980",
+  "mb": "2026-12-27"
+ },
+ "where did we go wrong|frankie valli": {
+  "fecha": "1980",
+  "mb": "2026-12-27"
+ },
+ "xanadu|olivia newton john": {
+  "fecha": "1980",
+  "mb": "2026-12-27"
+ },
+ "bad girls|donna summer": {
+  "fecha": "1979",
+  "mb": "2026-12-27"
+ },
+ "da ya think i m sexy|rod stewart": {
+  "fecha": "1978",
+  "mb": "2026-12-27"
+ },
+ "greased lightnin|john travolta": {
+  "fecha": "1978",
+  "mb": "2026-12-27"
+ },
+ "last dance|donna summer": {
+  "fecha": "1978",
+  "mb": "2026-12-27"
+ },
+ "you re all i need to get by|johnny mathis": {
+  "fecha": "1978",
+  "mb": "2026-12-27"
+ },
+ "all strung out on you|john travolta": {
+  "fecha": "1977",
+  "mb": "2026-12-27"
+ },
+ "whenever i m away from you|john travolta": {
+  "fecha": "1976",
+  "mb": "2026-12-27"
+ },
+ "could it be magic|donna summer": {
+  "fecha": "1976",
+  "mb": "2026-12-27"
+ },
+ "let her in|john travolta": {
+  "fecha": "1976",
+  "mb": "2026-12-27"
+ },
+ "love really hurts without you|billy ocean": {
+  "fecha": "1976",
+  "mb": "2026-12-27"
+ },
+ "you should be dancing|bee gees": {
+  "fecha": "1976",
+  "mb": "2026-12-27"
+ },
+ "love to love you baby|donna summer": {
+  "fecha": "1975",
+  "mb": "2026-12-27"
+ },
+ "love to love you baby single edit|donna summer": {
+  "fecha": "1975",
+  "mb": "2026-12-27"
+ },
+ "magic woman touch|the hollies": {
+  "fecha": "1973",
+  "mb": "2026-12-27"
+ },
+ "never can say goodbye|gloria gaynor": {
+  "fecha": "1974",
+  "mb": "2026-12-27"
+ },
+ "shining star|earth": {
+  "fecha": "1975",
+  "mb": "2026-12-27"
+ },
+ "the same love that made me laugh|bill withers": {
+  "fecha": "1974",
+  "mb": "2026-12-27"
+ },
+ "i know i m losing you|the temptations": {
+  "fecha": "1966",
+  "mb": "2026-12-27"
+ },
+ "and i love you so|perry como": {
+  "fecha": "1973",
+  "mb": "2026-12-27"
+ },
+ "band on the run|paul mccartney": {
+  "fecha": "1973-12-05",
+  "mb": "2026-12-27"
+ },
+ "jet|paul mccartney": {
+  "fecha": "1973-12-05",
+  "mb": "2026-12-27"
+ },
+ "lean on me|bill withers": {
+  "fecha": "1972",
+  "mb": "2026-12-27"
+ },
+ "papa was a rollin stone|the temptations": {
+  "fecha": "1972",
+  "mb": "2026-12-27"
+ },
+ "trouble man|marvin gaye": {
+  "fecha": "1972",
+  "mb": "2026-12-27"
+ },
+ "grandma s hands|bill withers": {
+  "fecha": "1971",
+  "mb": "2026-12-27"
+ },
+ "the weight|aretha franklin": {
+  "fecha": "1969",
+  "mb": "2026-12-27"
+ },
+ "it s impossible|perry como": {
+  "fecha": "1970",
+  "mb": "2026-12-27"
+ },
+ "touch me|the doors": {
+  "fecha": "1968",
+  "mb": "2026-12-27"
+ },
+ "first of may|bee gees": {
+  "fecha": "1969",
+  "mb": "2026-12-27"
+ },
+ "happy heart|andy williams": {
+  "fecha": "1969",
+  "mb": "2026-12-27"
+ },
+ "that s the way love is|marvin gaye": {
+  "fecha": "1969",
+  "mb": "2026-12-27"
+ },
+ "ain t nothing like the real thing|marvin gaye": {
+  "fecha": "1968",
+  "mb": "2026-12-27"
+ },
+ "don t look back|the temptations": {
+  "fecha": "1965",
+  "mb": "2026-12-27"
+ },
+ "uptight everything s alright|stevie wonder": {
+  "fecha": "1965",
+  "mb": "2026-12-27"
+ },
+ "almost there|andy williams": {
+  "fecha": "1964",
+  "mb": "2026-12-27"
+ },
+ "it ain t me babe|johnny cash with june carter cash": {
+  "fecha": "1964",
+  "mb": "2026-12-27"
+ },
+ "l o v e|nat king cole": {
+  "fecha": "1964",
+  "mb": "2026-12-27"
+ },
+ "the little drummer boy|johnny cash": {
+  "fecha": "1959",
+  "mb": "2026-12-27"
+ },
+ "today i met the boy i m gonna marry|darlene love": {
+  "fecha": "1963",
+  "mb": "2026-12-27"
+ },
+ "a fine fine boy|darlene love": {
+  "fecha": "1963",
+  "mb": "2026-12-27"
+ },
+ "it s my party|lesley gore": {
+  "fecha": "1963",
+  "mb": "2026-12-27"
+ },
+ "wait til my bobby gets home|darlene love": {
+  "fecha": "1963",
+  "mb": "2026-12-27"
+ },
+ "can t help falling in love|elvis presley": {
+  "fecha": "1961",
+  "mb": "2026-12-27"
+ },
+ "it s now or never|elvis presley": {
+  "fecha": "1960",
+  "mb": "2026-12-27"
+ },
+ "lose control|teddy swims": {
+  "fecha": "2023-06-10",
+  "mb": "2026-12-27"
+ },
+ "dejala que vuelva|piso 21": {
+  "fecha": "2017-10-20",
+  "mb": "2026-12-27"
+ },
+ "the chain|fleetwood mac": {
+  "fecha": "1977-02-04",
+  "mb": "2026-12-27"
+ },
+ "bones|imagine dragons": {
+  "fecha": "2022-03-11",
+  "mb": "2026-12-27"
+ },
+ "paint it black|the rolling stones": {
+  "fecha": "1966-06-20",
+  "mb": "2026-12-27"
+ },
+ "stan|eminem": {
+  "fecha": "2000-05-22",
+  "mb": "2026-12-27"
+ },
+ "una vaina loca|fuego": {
+  "fecha": "2011-08-10",
+  "mb": "2026-12-27"
+ },
+ "just the two of us|grover washington": {
+  "fecha": "1980",
+  "mb": "2026-12-27"
+ },
+ "boogie wonderland|earth": {
+  "fecha": "1979-03-20",
+  "mb": "2026-12-27"
+ },
+ "time after time|cyndi lauper with sarah mclachlan": {
+  "fecha": "2005-11-08",
+  "mb": "2026-12-27"
+ },
+ "hasta el amanecer|nicky jam": {
+  "fecha": "2016-01-15",
+  "mb": "2026-12-27"
+ },
+ "si no te quiere|ozuna": {
+  "fecha": "2014-10-04",
+  "visto": "2026-12-27"
+ },
+ "taco el flaco|jorsshh": {
+  "visto": "2026-12-27"
+ },
+ "cuida bem dela|marilia mendonca": {
+  "fecha": "2026-04-22",
+  "visto": "2026-12-27"
+ },
+ "eu nao sou terapia ao vivo|danilo e davi": {
+  "fecha": "2026-01-29",
+  "visto": "2026-12-27"
+ },
+ "falta voce|thiaguinho": {
+  "fecha": "2021-06-29",
+  "visto": "2026-12-27"
+ },
+ "audio ao vivo em brasilia|diego": {
+  "fecha": "2019-03-22",
+  "visto": "2026-12-27"
+ },
+ "cidade vizinha ao vivo|henrique": {
+  "fecha": "2018-07-21",
+  "visto": "2026-12-27"
+ },
+ "soy cordobes|rodrigo": {
+  "fecha": "1999-08-12",
+  "visto": "2026-12-27"
+ },
+ "la cumbia de los trapos|yerba brava": {
+  "fecha": "2000-01-01",
+  "visto": "2026-12-27"
+ },
+ "deja de llorar|el polaco": {
+  "fecha": "2002-01-01",
+  "visto": "2026-12-27"
+ },
+ "la ventanita|grupo sombras": {
+  "fecha": "2002-05-06",
+  "visto": "2026-12-27"
+ },
+ "fuiste|gilda": {
+  "fecha": "1995-07-06",
+  "visto": "2026-12-27"
+ },
+ "la cabana|la k onga": {
+  "fecha": "2005-11-04",
+  "visto": "2026-12-27"
+ },
+ "la cumbita|tambo tambo": {
+  "fecha": "2000-01-01",
+  "visto": "2026-12-27"
+ },
+ "despues de ti|leo mattioli": {
+  "fecha": "2000-05-08",
+  "visto": "2026-12-27"
+ },
+ "inocente|la delio valdez": {
+  "fecha": "2018-05-18",
+  "visto": "2026-12-27"
+ },
+ "la pollera amarilla|gladys la bomba tucumana": {
+  "fecha": "1992-11-12",
+  "visto": "2026-12-27"
+ },
+ "iluminara|la nueva luna": {
+  "fecha": "2017-12-29",
+  "visto": "2026-12-27"
+ },
+ "que bonito|banda xxi": {
+  "fecha": "1999-08-21",
+  "visto": "2026-12-27"
+ },
+ "nunca me faltes|antonio rios": {
+  "fecha": "1996-04-04",
+  "visto": "2026-12-27"
+ },
+ "yo tomo|amar azul": {
+  "fecha": "2000-01-01",
+  "visto": "2026-12-27"
+ },
+ "llego tu papi|sabroso": {
+  "fecha": "2000-01-01",
+  "visto": "2026-12-27"
+ },
+ "fragil|pinky sd": {
+  "visto": "2026-12-27"
+ },
+ "lloraras mas de diez veces|leo mattioli": {
+  "fecha": "2004-09-01",
+  "visto": "2026-12-27"
+ },
+ "manos de tijera|pinky sd": {
+  "visto": "2026-12-27"
+ },
+ "me vas a extranar en vivo|damas gratis": {
+  "fecha": "2018-09-07",
+  "visto": "2026-12-27"
+ },
+ "yo me enamore|amar azul": {
+  "fecha": "1998-01-01",
+  "visto": "2026-12-27"
+ },
+ "no te creas tan importante en vivo|damas gratis": {
+  "fecha": "2018-03-23",
+  "visto": "2026-12-27"
+ },
+ "pibe cantina|yerba brava": {
+  "fecha": "2000-01-01",
+  "visto": "2026-12-27"
+ },
+ "la cola|los palmeras": {
+  "fecha": "2016-12-16",
+  "visto": "2026-12-27"
+ },
+ "se me ha perdido un corazon|gilda": {
+  "fecha": "1997-03-25",
+  "visto": "2026-12-27"
+ },
+ "no es mi despedida|gilda": {
+  "fecha": "1997-03-25",
+  "visto": "2026-12-27"
+ },
+ "fuego y pasion|rodrigo": {
+  "fecha": "1999-08-12",
+  "visto": "2026-12-27"
+ },
+ "un finde crossover #2|big one": {
+  "fecha": "2023-04-04",
+  "visto": "2026-12-27"
+ },
+ "puteri4|doblep": {
+  "fecha": "2025-10-30",
+  "visto": "2026-12-27"
+ },
+ "pechos calientes|pinky sd": {
+  "visto": "2026-12-27"
+ },
+ "movidito movidito|sebastian": {
+  "fecha": "1990-04-04",
+  "visto": "2026-12-27"
+ },
+ "sinverguenza con angela torres|emanero": {
+  "visto": "2026-12-27"
+ },
+ "adios amor|la delio valdez": {
+  "fecha": "2023-08-06",
+  "visto": "2026-12-27"
+ },
+ "monaco|desakta2": {
+  "fecha": "2024-01-25",
+  "visto": "2026-12-27"
+ },
+ "q tal|damian cordoba": {
+  "visto": "2026-12-27"
+ },
+ "perra|los palmeras": {
+  "fecha": "2016-09-14",
+  "visto": "2026-12-27"
+ },
+ "el amor de mi vida|los angeles azules": {
+  "visto": "2026-12-27"
+ },
+ "como te voy a olvidar|los angeles azules": {
+  "fecha": "1996-01-01",
+  "visto": "2026-12-27"
+ },
+ "y ahora te vas|la nueva luna": {
+  "fecha": "1994-11-15",
+  "visto": "2026-12-27"
+ },
+ "demasiado ocean ahora que te vas en vivo|los herrera": {
+  "fecha": "2026-09-10",
+  "visto": "2026-12-27"
+ },
+ "la marca de la gorra|mala fama": {
+  "fecha": "2000-01-01",
+  "visto": "2026-12-27"
+ },
+ "la piel bien caliente|pinky sd": {
+  "visto": "2026-12-27"
+ },
+ "como le digo|rodrigo": {
+  "fecha": "1999-08-12",
+  "visto": "2026-12-27"
+ },
+ "ahora mirame|ulises bueno": {
+  "fecha": "2016-03-01",
+  "visto": "2026-12-27"
+ },
+ "una rafaga de amor|rafaga": {
+  "fecha": "1999-08-29",
+  "visto": "2026-12-27"
+ },
+ "conmigo te gusto|leo mattioli": {
+  "visto": "2026-12-27"
+ },
+ "entra en mi vida la de la mala suerte en vivo|desakta2": {
+  "fecha": "2025-06-26",
+  "visto": "2026-12-27"
+ },
+ "diganle|karina": {
+  "fecha": "2010-08-05",
+  "visto": "2026-12-27"
+ },
+ "adicto a ti|walter olmos": {
+  "fecha": "2000-05-07",
+  "visto": "2026-12-27"
+ },
+ "es mi culpa version cumbia|luciano pereyra": {
+  "fecha": "2025-12-05",
+  "visto": "2026-12-27"
+ },
+ "corazon mentiroso|karina": {
+  "fecha": "2009-01-01",
+  "visto": "2026-12-27"
+ },
+ "amor salvaje en vivo|chaqueno palavecino": {
+  "fecha": "2004-01-01",
+  "visto": "2026-12-27"
+ },
+ "atorrante con los palmeras|emanero": {
+  "fecha": "2023-07-05",
+  "visto": "2026-12-27"
+ },
+ "ni una sola palabra|tropitango": {
+  "visto": "2026-12-27"
+ },
+ "cool yule|louis armstrong": {
+  "fecha": "1953-01-01",
+  "visto": "2026-12-27"
+ },
+ "caroling caroling|nat king cole": {
+  "fecha": "1958-11-01",
+  "visto": "2026-12-27"
+ },
+ "you re a mean one mr grinch|thurl ravenscroft": {
+  "fecha": "1966-01-01",
+  "visto": "2026-12-27"
+ },
+ "silent night|teddy swims": {
+  "fecha": "2020-12-14",
+  "visto": "2026-12-27"
+ },
+ "adeste fideles|nat king cole": {
+  "fecha": "1960-01-01",
+  "visto": "2026-12-27"
+ },
+ "the man with the bag|kay starr": {
+  "visto": "2026-12-27"
+ },
+ "holiday road spotify singles holiday|kesha": {
+  "visto": "2026-12-27"
+ },
+ "a marshmallow world|darlene love": {
+  "fecha": "1963-11-22",
+  "visto": "2026-12-27"
+ },
+ "the prayer|celine dion": {
+  "fecha": "1998-01-01",
+  "visto": "2026-12-27"
+ },
+ "god rest ye merry gentlemen|bing crosby": {
+  "fecha": "1977-12-10",
+  "visto": "2026-12-27"
+ },
+ "the first noel|andy williams": {
+  "fecha": "1963-10-14",
+  "visto": "2026-12-27"
+ },
+ "i just died in your arms|cutting crew": {
+  "fecha": "1986-07-25",
+  "visto": "2026-12-27"
+ },
+ "baker street|gerry rafferty": {
+  "fecha": "1978-01-20",
+  "visto": "2026-12-27"
+ },
+ "africa|toto": {
+  "fecha": "1982-04-01",
+  "visto": "2026-12-27"
+ },
+ "luna|zoe": {
+  "fecha": "1986-01-01",
+  "visto": "2026-12-27"
+ },
+ "it s a heartache|bonnie tyler": {
+  "fecha": "2005-04-14",
+  "visto": "2026-12-27"
+ },
+ "aullando|wisin": {
+  "fecha": "2018-12-14",
+  "visto": "2026-12-27"
+ },
+ "pump up the jam|technotronic": {
+  "fecha": "1989-09-27",
+  "visto": "2026-12-27"
+ },
+ "ordinary world|duran duran": {
+  "fecha": "1981-06-15",
+  "visto": "2026-12-27"
+ },
+ "tomorrow can wait until tomorrow|mara solen": {
+  "fecha": "2026-12-03",
+  "visto": "2026-12-27"
+ },
+ "whiskey glasses|morgan wallen": {
+  "fecha": "2016",
+  "mb": "2026-12-27"
+ },
+ "let s groove|earth": {
+  "fecha": "1981",
+  "mb": "2026-12-27"
+ },
+ "crazy|aerosmith": {
+  "fecha": "1993-04-20",
+  "mb": "2026-12-27"
+ },
+ "bobo|j balvin": {
+  "fecha": "2016-05-13",
+  "mb": "2026-12-27"
+ },
+ "la rompe corazones|daddy yankee": {
+  "fecha": "2017-01-13",
+  "mb": "2026-12-27"
+ },
+ "guaya guaya|don omar": {
+  "fecha": "2014-08-12",
+  "mb": "2026-12-27"
+ },
+ "jailhouse rock|elvis presley": {
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
+ },
+ "suspicious minds|elvis presley": {
+  "fecha": "1970",
+  "mb": "2026-12-27"
+ },
+ "so am i|ava max": {
+  "fecha": "2019-03-07",
+  "mb": "2026-12-27"
+ },
+ "don t bring me down|electric light orchestra": {
+  "fecha": "1979",
+  "mb": "2026-12-27"
+ },
+ "mirame remix|nio garcia": {
+  "fecha": "2020-07-24",
+  "mb": "2026-12-27"
+ },
+ "on the low|burna boy": {
+  "fecha": "2018-11-16",
+  "mb": "2026-12-27"
+ },
+ "sitting waiting wishing|jack johnson": {
+  "fecha": "2004-12-28",
+  "mb": "2026-12-27"
+ },
+ "pam pam|wisin": {
+  "fecha": "2006-05-16",
+  "mb": "2026-12-27"
+ },
+ "no more tears|ozzy osbourne": {
+  "fecha": "1991-09-26",
+  "mb": "2026-12-27"
+ },
+ "presiento|morat": {
+  "fecha": "2018-10-25",
+  "mb": "2026-12-27"
+ },
+ "lights|ellie goulding": {
+  "fecha": "2010-03-01",
+  "mb": "2026-12-27"
+ },
+ "angelito|don omar": {
+  "fecha": "2006-05-23",
+  "mb": "2026-12-27"
+ },
+ "noche de travesura|hector el father": {
+  "fecha": "2006-09-26",
+  "mb": "2026-12-27"
+ },
+ "soldier|destiny s child": {
+  "fecha": "2004-11-10",
+  "mb": "2026-12-27"
+ },
+ "hasta que te conoci|juan gabriel": {
+  "fecha": "1986",
+  "mb": "2026-12-27"
+ },
+ "candle in the wind|elton john": {
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
+ },
+ "lose my breath|destiny s child": {
+  "fecha": "2004-10-01",
+  "mb": "2026-12-27"
+ },
+ "mad world|tears for fears": {
+  "fecha": "1982-09-20",
+  "mb": "2026-12-27"
+ },
+ "that s what friends are for|dionne warwick": {
+  "fecha": "1985-11-25",
+  "mb": "2026-12-27"
+ },
+ "all good things come to an end|nelly furtado": {
+  "fecha": "2006-06-07",
+  "mb": "2026-12-27"
+ },
+ "hot stuff|donna summer": {
+  "fecha": "1979-04-04",
+  "mb": "2026-12-27"
+ },
+ "i don t belong in this club|why don t we": {
+  "fecha": "2019-03-20",
+  "mb": "2026-12-27"
+ },
+ "money for nothing edit|dire straits": {
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
+ },
+ "gale song|the lumineers": {
+  "fecha": "2013-11-18",
+  "mb": "2026-12-27"
+ },
+ "can t stop loving you|phil collins": {
+  "fecha": "2001",
+  "mb": "2026-12-27"
+ },
+ "perros|cartel de santa": {
+  "fecha": "2002",
+  "mb": "2026-12-27"
+ },
+ "girl|destiny s child": {
+  "fecha": "2004-11-10",
+  "mb": "2026-12-27"
+ },
+ "palmar|caloncho": {
+  "fecha": "2013-06-18",
+  "mb": "2026-12-27"
+ },
+ "sara|starship": {
+  "fecha": "1985-09",
+  "mb": "2026-12-27"
+ },
+ "on the radio|donna summer": {
+  "fecha": "1979-10-15",
+  "mb": "2026-12-27"
+ },
+ "tiger|r3hab": {
+  "fecha": "2015-05-29",
+  "mb": "2026-12-27"
+ },
+ "she works hard for the money|donna summer": {
+  "fecha": "1983-07-13",
+  "mb": "2026-12-27"
+ },
+ "sweet sixteen|billy idol": {
+  "fecha": "1986-10-20",
+  "mb": "2026-12-27"
+ },
+ "ojala que llueva cafe|juan luis guerra 4 40": {
+  "fecha": "1989-01-01",
+  "mb": "2026-12-27"
+ },
+ "i won t hold you back|toto": {
+  "fecha": "1982-04-08",
+  "mb": "2026-12-27"
+ },
+ "i left my heart in san francisco|tony bennett": {
+  "fecha": "1962",
+  "mb": "2026-12-27"
+ },
+ "tratame suavemente|soda stereo": {
+  "fecha": "1984",
+  "mb": "2026-12-27"
+ },
+ "stand|r e m": {
+  "fecha": "1988-11-07",
+  "mb": "2026-12-27"
+ },
+ "primavera 0|soda stereo": {
+  "fecha": "1992",
+  "mb": "2026-12-27"
+ },
+ "can t hide love|earth": {
+  "fecha": "1975-11-11",
+  "mb": "2026-12-27"
+ },
+ "oh no|mos def": {
+  "fecha": "2000-11-28",
+  "mb": "2026-12-27"
+ },
+ "confusion|electric light orchestra": {
+  "fecha": "1979-05-21",
+  "mb": "2026-12-27"
+ },
+ "hoy se bebe remix|nio garcia": {
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
+ },
+ "kissing my love|bill withers": {
+  "fecha": "1972-05-20",
+  "mb": "2026-12-27"
+ },
+ "hell breaks loose|eminem": {
+  "fecha": "2009-12-04",
+  "mb": "2026-12-27"
+ },
+ "love theme|andy williams": {
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
+ },
+ "el rito|soda stereo": {
+  "fecha": "1986",
+  "mb": "2026-12-27"
+ },
+ "everything i need|men at work": {
+  "fecha": "1985-05",
+  "mb": "2026-12-27"
+ },
+ "soldier radio edit|destiny s child": {
+  "fecha": "2004-11-10",
+  "mb": "2026-12-27"
+ },
+ "what s going on|cyndi lauper": {
+  "fecha": "1986-09-05",
+  "mb": "2026-12-27"
+ },
+ "don t need a gun|billy idol": {
+  "fecha": "1986-10-20",
+  "mb": "2026-12-27"
+ },
+ "good heart|starship": {
+  "fecha": "1991-05-14",
+  "mb": "2026-12-27"
+ },
+ "i can t tell the bottom from the top|the hollies": {
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
+ },
+ "november rain|guns n roses": {
+  "visto": "2026-12-27",
+  "sinmb": "2026-12-27",
+  "v": 2
  }
 }
