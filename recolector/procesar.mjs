@@ -1,5 +1,5 @@
 // Junta lo que trajeron las fuentes, une la misma canción y arma los listados propios.
-import { clave, normArtista, primerArtista, limpiar, esNavidad, diasEntre } from './util.mjs';
+import { clave, normArtista, primerArtista, limpiar, esNavidad, diasEntre, reedicion } from './util.mjs';
 
 export function leerArtistas(json) {
   const lista = [];
@@ -9,15 +9,29 @@ export function leerArtistas(json) {
 }
 
 // El orden importa: gana la primera regla que coincide.
-const REGLAS = [[/banda sonora|soundtrack|score|cine y tv|television|musicales?\b|broadway/, 'Bandas sonoras'], [/infantil|children|kids|disney/, 'Infantil'], [/cristian|gospel|christian|worship/, 'Cristiana y gospel'],
+const REGLAS = [[/bandas? sonoras?|soundtrack|score|cine y tv|television|musicales?\b|broadway/, 'Bandas sonoras'], [/infantil|children|kids|disney|ninos|de cuna/, 'Infantil'], [/cristian|gospel|christian|worship|inspiracion|espiritual|liturgic|\bccm\b/, 'Cristiana y gospel'],
+  [/bollywood|\bindi[oa]\b|punjab|punyab|tamil|telugu|malabar|canares|marati|asames|bengali|oriya|gujarati|haryanvi|rayastani|gazal|carnatic|indostan|\barabe|egipcio|magreb|maghreb|norteafrican/, 'Árabe, India y Turquía'], [/coreano|k-?pop/, 'K-pop'], [/mandopop|tai-pop|malasio/, 'Músicas del mundo'],
   [/cuarteto/, 'Cuarteto'], [/rkt|turreo|cachengue/, 'RKT y turreo'], [/cumbia/, 'Cumbia'], [/tango|milonga/, 'Tango'], [/folklore|chacarera|zamba|chamame|folclor|raices/, 'Folklore'],
-  [/bachata/, 'Bachata'], [/merengue/, 'Merengue'], [/vallenato/, 'Vallenato'], [/salsa|tropical|timba|son cubano/, 'Salsa y tropical'], [/bolero|balada/, 'Boleros y baladas'], [/flamenco|rumba/, 'Flamenco'],
+  [/bachata/, 'Bachata'], [/merengue/, 'Merengue'], [/vallenato/, 'Vallenato'], [/salsa|tropical|timba|son cubano|\bcuba\b|el caribe|mambo/, 'Salsa y tropical'], [/bolero|balada/, 'Boleros y baladas'], [/flamenco|rumba/, 'Flamenco'],
   [/corrido|\bbanda\b|regional mexic|musica mexicana|norten|mariachi|ranchera|tejan/, 'Regional mexicano'], [/baile funk|funk carioca|funk brasil/, 'Funk brasileño'], [/sertanejo/, 'Sertanejo'], [/samba|pagode/, 'Samba y pagode'], [/mpb|bossa|forro|\baxe\b|brasil|brazil/, 'Brasileña'],
-  [/reggaeton|urbano|urban|dembow/, 'Reggaetón y urbano'], [/k-?pop|corean/, 'K-pop'], [/j-?pop|anime|japon/, 'J-pop y anime'], [/afro(?! ?house)|amapiano|african/, 'Afrobeat y africana'], [/arab|bollywood|india\b|turc|turk/, 'Árabe, India y Turquía'], [/reggae|\bska\b|dancehall|\bdub\b/, 'Reggae y dancehall'],
-  [/hip.?hop|\brap|trap/, 'Trap y rap'], [/r&b|r.b\b|soul|rnb/, 'R&B y soul'], [/funk|\bdisco\b/, 'Funk y disco'], [/drum.?.?n?.?bass|jungle/, 'Drum and bass'], [/dubstep|\bbass music/, 'Dubstep y bass'], [/breakbeat|\belectro\b/, 'Electro y breakbeat'], [/hardstyle|gabber/, 'Hardstyle y hardcore'], [/tech house/, 'Tech house'], [/techno/, 'Techno'], [/trance/, 'Trance'], [/deep house/, 'Deep house'], [/afro house/, 'Afro house'], [/progressive house/, 'Progressive house'], [/uk garage|2.?step/, 'UK garage'], [/house/, 'House'], [/electr|dance|edm|lo-?fi/, 'Electrónica'],
-  [/metal/, 'Metal'], [/punk|hardcore|\bemo\b/, 'Punk'], [/altern|indie/, 'Indie y alternativo'], [/rock/, 'Rock'], [/jazz|swing/, 'Jazz'], [/blues/, 'Blues'], [/country|bluegrass|americana/, 'Country'], [/clasica|classical|opera|barroc|orquest/, 'Clásica'],
-  [/new age|ambient|instrumental|relaj|meditac/, 'Ambient e instrumental'], [/cantautor|singer|\bfolk\b|acustic/, 'Cantautor y folk'], [/comedia|comedy|humor|spoken|hablad/, 'Humor y hablado'], [/pop en espanol|pop latin|latin pop/, 'Pop latino'], [/pop/, 'Pop'], [/latin/, 'Latina'], [/mundo|world|worldwide|celt|francesa|french|europ/, 'Músicas del mundo']];
+  [/reggaeton|urbano|\burban\b(?! cowboy)|dembow/, 'Reggaetón y urbano'], [/k-?pop|corean/, 'K-pop'], [/j-?pop|anime|japon/, 'J-pop y anime'], [/amapiano|gqom/, 'Amapiano y gqom'], [/afro[ -]?house/, 'Afro house'], [/afro|african|\bafrica\b|\balte\b|kizomba|kwaito|bongo flava/, 'Afrobeat y africana'], [/arab|bollywood|india\b|turc|turk/, 'Árabe, India y Turquía'], [/blues/, 'Blues'], [/reggae|\bska\b|dancehall|\bdub\b/, 'Reggae y dancehall'],
+  [/hip.?hop|\brap|trap/, 'Trap y rap'], [/r&b|r.b\b|soul|rnb|motown/, 'R&B y soul'], [/funk|\bdisco\b/, 'Funk y disco'], [/drum.?.?n?.?bass|jungle/, 'Drum and bass'], [/dubstep|\bbass music/, 'Dubstep y bass'], [/breakbeat|\belectro\b/, 'Electro y breakbeat'], [/hardstyle|gabber/, 'Hardstyle y hardcore'], [/tech house/, 'Tech house'], [/techno/, 'Techno'], [/trance/, 'Trance'], [/deep house/, 'Deep house'], [/afro house/, 'Afro house'], [/progressive house/, 'Progressive house'], [/\bgarage\b|2.?step/, 'UK garage'], [/guaracha/, 'Latin house y guaracha'], [/downtempo/, 'Trip hop y chillout'], [/\bidm\b/, 'IDM y ambient'], [/industrial/, 'Industrial y EBM'], [/new wave/, 'Synthpop'], [/house/, 'House'], [/electr|dance|edm|lo-?fi/, 'Electrónica'],
+  [/metal/, 'Metal'], [/punk|hardcore|\bemo\b/, 'Punk'], [/altern|indie|grunge/, 'Indie y alternativo'], [/rock/, 'Rock'], [/jazz|swing/, 'Jazz'], [/country|bluegrass|americana/, 'Country'], [/clasica|classical|opera|barroc|orquest/, 'Clásica'],
+  [/new age|ambient|instrumental|relaj|meditac/, 'Ambient e instrumental'], [/cantautor|singer|\bfolk\b|acustic/, 'Cantautor y folk'], [/comedia|comedy|humor|spoken|hablad/, 'Humor y hablado'], [/pop en espanol|pop latin|latin pop/, 'Pop latino'], [/pop|adultos|\bvocal\b|musica tranquila|standards/, 'Pop'], [/latin/, 'Latina'], [/mundo|world|worldwide|celt|francesa|french|europ|sudameric|chanson/, 'Músicas del mundo']];
 export const generoDeTexto = s => { const t = limpiar(s); return REGLAS.find(([r]) => r.test(t))?.[1] ?? 'Otros'; };
+
+// iTunes llama igual a artistas distintos (hay un Massacre de rock argentino y otro de death metal). Si la mayoría de lo que trajo
+// no puede ser del género declarado, esos temas son del otro: se usa el género que da iTunes y no cuentan como argentinos.
+const LATINO = /latin|tropical|espanol|urban|sudameric|raices|balada|bolero|mexican|cumbia|cuarteto|folklor|mundo|world/;
+const PUEDE = { 'Cuarteto': LATINO, 'Cumbia': LATINO, 'RKT y turreo': /latin|tropical|espanol|urban|cumbia|hip-?hop|\brap|dance|electr|house|mundo|raices|pop/, 'Folklore': /latin|espanol|raices|folk|sudameric|tropical|balada|mundo|world|tango|instrumental|pop/, 'Tango': /tango|latin|espanol|raices|mundo|world|jazz|clasic|classic|instrumental|balada|sudameric|pop|vocal/,
+  'Rock nacional': /rock|altern|espanol|latin|punk|pop|blues|ska|reggae|folk|sudameric|mundo|indie/, 'Trap y rap': /hip-?hop|\brap|trap|urban|latin|pop|espanol|altern|r&b|electr|dance|mundo/, 'Reggaetón y urbano': /urban|latin|pop|espanol|hip-?hop|\brap|tropical|dance|reggae|mundo/, 'Pop': /pop|latin|espanol|urban|balada|tropical|altern|mundo|sonora|dance/ };
+const noPuede = (a, g) => { const r = a && a.zona !== 'int' && PUEDE[a.genero], t = limpiar(g).trim(); return !!r && !!t && !r.test(t); };
+// Nombres tan generales que no alcanzan para clasificar: si hay un artista conocido en el tema, manda él.
+const GENERAL = new Set(['Otros', 'Latina', 'Pop latino', 'Salsa y tropical', 'Electrónica', 'Músicas del mundo']);
+
+const GENERAL_E = new Set(['House', 'Techno', 'Trance', 'Punk', 'Drum and bass', 'Afrobeat y africana']); // iTunes no baja al subgénero
+const GENERAL_AR = { 'Regional mexicano': 1, 'Folklore': 1, 'Cantautor y folk': /^(Folklore|Tango)$/, 'Rock': /^Rock nacional$/, 'Indie y alternativo': /^Rock nacional$/ };
+const mandaInvitado = (g, a) => GENERAL.has(g) || (a.electro !== undefined && GENERAL_E.has(g)) || (a.zona !== 'int' && (GENERAL_AR[g] === 1 || !!GENERAL_AR[g]?.test(a.genero)));
 
 export const puntos = (p, n) => p ? Math.max(0, 100 * (1 - Math.log(p) / Math.log(n + 1))) : 0;
 const mediana = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0; };
@@ -35,7 +49,7 @@ export function volvio(k, fuente, total, historial) {
   return null;
 }
 
-export function procesar({ lanzamientos, senales, artistas, config, fechas = {}, bpm = {}, historial = [], fuentes = [], dia, generado }) {
+export function procesar({ lanzamientos, senales, artistas, config, hasta = {}, fechas = {}, bpm = {}, historial = [], fuentes = [], dia, generado }) {
   const porArtista = new Map(artistas.map(a => [normArtista(a.nombre), a]));
   const temas = new Map();
   const obtener = x => {
@@ -68,16 +82,24 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
   const enIndice = amb => [...new Set(senales.filter(s => s.ambito === amb && !s.parcial && !s.fuente.startsWith('shazam')).map(s => s.fuente))];
   const base = { argentina: enIndice('argentina'), global: enIndice('global') };
 
+  const cuenta = new Map(), deQuien = o => porArtista.get(normArtista(o.a)) ?? porArtista.get(normArtista(primerArtista(o.a)));
+  for (const o of temas.values()) { const a = deQuien(o); if (!a || !o._g.trim()) continue; const c = cuenta.get(a) ?? [0, 0]; c[0]++; if (noPuede(a, o._g)) c[1]++; cuenta.set(a, c); }
+  const homonimo = a => { const c = cuenta.get(a); return !!c && c[1] >= 5 && c[1] >= c[0] * .5; };
+
   const salida = [];
   for (const o of temas.values()) {
     const partes = [o.a, ...o.a.split(/\s*(?:,|&| x )\s*/i)].map(normArtista);
     const conocidos0 = partes.map(p => porArtista.get(p)).filter(Boolean);
     const principal0 = porArtista.get(normArtista(o.a)) ?? porArtista.get(normArtista(primerArtista(o.a)));
     // Hay artistas de electrónica con nombres comunes (Wade, Marsh…): si iTunes dice que es de otro género, no es ese.
-    const otro = a => a?.electro && o._g.trim() && !/dance|electr|house|techno|trance|dubstep|jungle|hardcore|garage|ambient|downtempo|breakbeat/i.test(o._g);
+    const otro = a => a && homonimo(a) && noPuede(a, o._g) || a?.electro && o._g.trim() && !/dance|electr|house|techno|trance|dubstep|jungle|hardcore|garage|ambient|downtempo|breakbeat/i.test(o._g);
     const conocidos = conocidos0.filter(a => !otro(a)), principal = otro(principal0) ? undefined : principal0;
     const texto = limpiar(o.t + ' ' + o._g);
-    o.g = /\brkt\b/.test(limpiar(o.t)) ? 'RKT y turreo' : /version cumbia/.test(texto) ? 'Cumbia' : principal?.genero ?? conocidos[0]?.genero ?? generoDeTexto(o._g);
+    o.g = /\brkt\b/.test(limpiar(o.t)) ? 'RKT y turreo' : /version cumbia/.test(texto) ? 'Cumbia' : /version cuarteto|[([]cuarteto[)\]]/.test(texto) ? 'Cuarteto' : null;
+    if (!o.g) { // sin artista principal conocido, un invitado no le cambia el género a un tema que ya lo tiene claro
+      const g = generoDeTexto(o._g), inv = conocidos[0];
+      o.g = principal ? (['Cuarteto', 'Cumbia'].includes(principal.genero) && g === 'Trap y rap' && !LATINO.test(limpiar(o._g)) ? g : principal.genero) : inv && mandaInvitado(g, inv) ? inv.genero : g;
+    }
     if (o.g === 'Funk y disco' && /\b(mc|dj)\b/i.test(o.a)) o.g = 'Funk brasileño';
     if (o.g === 'Latina' && conocidos[0]) o.g = conocidos[0].genero;
     if (conocidos.some(c => c.zona === 'cba')) o.cba = 1;
@@ -90,6 +112,8 @@ export function procesar({ lanzamientos, senales, artistas, config, fechas = {},
     else if (extra?.fecha && !(extra.aprox && o.f)) { fecha(o, extra.fecha); if (extra.aprox) o.fa = 1; }
     if (bpm[o.id]) o.b = bpm[o.id];
     if (extra?.antesDe && !(o.f && o.f < extra.antesDe + '-01-01')) { o.f = null; o.antesDe = extra.antesDe; }
+
+    if (!o.fv && !extra?.mb && reedicion(o, hasta[normArtista(o.a)] ?? hasta[normArtista(primerArtista(o.a))])) o.fs = 1; // fecha de reedición: no entra en las listas por año hasta verificarla
 
     o.i = {};
     for (const amb of ['argentina', 'global']) if (base[amb].length) {

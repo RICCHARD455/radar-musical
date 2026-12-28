@@ -9,7 +9,7 @@ test('cada subgénero tiene artistas y etiquetas propias', () => {
   for (const g of B.ELECTRO) { assert.ok(lista[g].length >= 5, g); assert.notEqual(B.etiquetas(g)[0][0], g.toLowerCase() + ' '); assert.equal(B.canonico(g) ?? g, g, g); }
 });
 test('se escriben de cualquier manera', () => {
-  const B = crear(); for (const [x, y] of [['tecno', 'Techno'], ['Techno', 'Techno'], ['hard-techno', 'Hard techno'], ['DNB', 'Drum and bass'], ['drum & bass', 'Drum and bass'], ['tech-house', 'Tech house'], ['progre', 'Progressive house'], ['psy trance', 'Psytrance'], ['aleteo', 'Latin house y guaracha'], ['música electrónica', 'Electrónica'], ['lofi', 'Lo-fi y chillhop'], ['cumbia', null], ['trap', null], ['rock', null]]) assert.equal(B.canonico(x), y, x);
+  const B = crear(); for (const [x, y] of [['tecno', 'Techno'], ['Techno', 'Techno'], ['hard-techno', 'Hard techno'], ['DNB', 'Drum and bass'], ['drum & bass', 'Drum and bass'], ['tech-house', 'Tech house'], ['progre', 'Progressive house'], ['psy trance', 'Psytrance'], ['aleteo', 'Latin house y guaracha'], ['música electrónica', 'Electrónica'], ['lofi', 'Lo-fi y chillhop'], ['cumbia', 'Cumbia'], ['trap', 'Trap y rap'], ['rock', 'Rock'], ['cuarteto de nos', null]]) assert.equal(B.canonico(x), y, x);
 });
 test('techno no trae grupos de pop, aunque alguien les haya puesto la etiqueta', async () => {
   const canc = (artistName, primaryGenreName, trackName) => ({ kind: 'song', wrapperType: 'track', artistName, primaryGenreName, trackName, releaseDate: '2025-03-01T00:00:00Z' });

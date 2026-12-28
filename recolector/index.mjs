@@ -31,6 +31,7 @@ const listos = new Set(Object.values(electro).flat().filter(x => x[1] > 0).map(x
 // Fechas ya verificadas a mano contra MusicBrainz (también las usa la página).
 for (const [k, f] of Object.entries(await leer('docs/data/fechas.json', {}))) if (!fechas[k]?.mb || fechas[k].fecha.slice(0, 4) !== f.slice(0, 4)) fechas[k] = { fecha: f, mb: hoyAR() };
 // Primera semana en el Hot 100 y edición más vieja en Spotify: marcan qué fechas de iTunes hay que revisar primero.
+const hasta = await leer('config/hasta.json', {});
 const refs = await leer('datos/referencias.json', {});
 const empezo = Date.now(), base = await C.abrir(new URL('datos/catalogo/', raiz));
 const dia = hoyAR(), desde = hoyAR(new Date(Date.now() - config.aniosDeLanzamientos * 365.25 * 864e5));
@@ -107,7 +108,7 @@ const catalogo = base.todas();
 if (catalogo.length) fuentes.push({ n: 'Catálogo de canciones (iTunes y kworb)', ok: true, filas: catalogo.length, dia });
 for (const x of catalogo) lanzamientos.push({ titulo: x.t, artista: x.a, fecha: x.f, genero: x.g, foto: x.c, sp: x.sp, y: x.y, r: x.r, rt: x.rt, vt: x.vt, tipo: 'tema', fuente: 'iTunes', cat: 1 });
 
-const r = procesar({ lanzamientos, senales, artistas, config, fechas, bpm, historial, fuentes, dia, generado: new Date().toISOString() });
+const r = procesar({ lanzamientos, senales, artistas, config, hasta, fechas, bpm, historial, fuentes, dia, generado: new Date().toISOString() });
 await motor.agente('fechas', async () => { const x = await verificar({ temas: r.temas, fechas, refs, dia, cupo: 700, hasta: Math.min(Date.now() + (corta ? 10 : new Date().getUTCHours() < 15 ? 5 : 12) * 6e4, empezo + 66 * 6e4) }); return { hechas: x.miradas, nota: `${x.miradas} fechas verificadas, ${x.cambiadas} corregidas; faltan ${x.faltan}` }; });
 marcarNuevos(r, await leer('docs/data/radar.json', null));
 const parte = armarParte(r); r.destacados = parte.destacados;

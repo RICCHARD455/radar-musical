@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-28",
  "destacados": [
-  "98 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), 09 (Doja Cat), Waterloo (Ashley Park) y más.",
+  "99 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), Waterloo (Ashley Park), De enero a enero (Version Caporal) (Tambó Tambó) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: Fugitivo (El Sobrino) +145, BODYPAINTING (Emilia) +136, ZIZI (Ozuna) +133.",
   "Clásicos que suben: Como Eran las Cosas (Babasónicos), Flaca (Andrés Calamaro), Me Rehúso (Danny Ocean)."
@@ -9,8 +9,8 @@
  "fallas": [],
  "estrenos": [
   {
-   "t": "Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis)",
-   "a": "DG e Batidão Stronda, MC Livinho, Mc Don Juan & João Gomes",
+   "t": "Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis)",
+   "a": "DG e Batidão Stronda, MC Livinho, João Gomes & Tarcísio do Acordeon",
    "g": "Otros",
    "f": "2026-12-23"
   },
@@ -21,16 +21,17 @@
    "f": "2026-12-26"
   },
   {
-   "t": "09",
-   "a": "Doja Cat",
-   "g": "Pop",
-   "f": "2026-12-26"
-  },
-  {
    "t": "Waterloo",
    "a": "Ashley Park, Lily Collins, Philippine Leroy-Beaulieu & Minnie Driver",
    "g": "Otros",
    "f": "2026-12-24",
+   "ar": 1
+  },
+  {
+   "t": "De enero a enero (Version Caporal)",
+   "a": "Tambó Tambó",
+   "g": "Cumbia",
+   "f": "2026-12-27",
    "ar": 1
   },
   {
@@ -50,7 +51,7 @@
   {
    "t": "Kitni Hasrat Hai Humein (Trending Version)",
    "a": "Kumar Sanu, Sadhana Sargam, Nadeem - Shravan & Sameer Anjaan",
-   "g": "Pop",
+   "g": "Árabe, India y Turquía",
    "f": "2026-12-28"
   },
   {
@@ -72,6 +73,12 @@
    "f": "2026-12-28"
   },
   {
+   "t": "Sahiba",
+   "a": "Jubin Nautiyal",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-28"
+  },
+  {
    "t": "SOY LA GUARACHA",
    "a": "Dayvi",
    "g": "Latin house y guaracha",
@@ -82,6 +89,12 @@
    "a": "DJ Raahul Pai, Amit Trivedi, Mithoon & Diljit Dosanjh",
    "g": "Árabe, India y Turquía",
    "f": "2026-12-28"
+  },
+  {
+   "t": "[my letter]",
+   "a": "Frank Ocean",
+   "g": "Otros",
+   "f": "2026-12-27"
   },
   {
    "t": "Alone - in Unity",
@@ -104,7 +117,7 @@
   {
    "t": "Do Dil Mil Rahe Hai (Trending Version)",
    "a": "Kumar Sanu, Nadeem - Shravan & Anand Bakshi",
-   "g": "Pop",
+   "g": "Árabe, India y Turquía",
    "f": "2026-12-27"
   },
   {
@@ -122,7 +135,13 @@
   {
    "t": "Nee Chirunavvu (From \"King 100\")",
    "a": "Devi Sri Prasad, Shankar Mahadevan, Haripriya & Ramajogayya Sastry",
-   "g": "Otros",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Resenha do Rincon 1.0 (feat. Tierry, Jeninho, Thauane Fontinelle, CESINHA, Paulo Pires, Grego, Nando Moreno, Jho Jho Barreiro, Gabriel Sales & Breno Ferreira)",
+   "a": "Na Base do Agro, US Agroboy, Country Boy & Rincon",
+   "g": "Sertanejo",
    "f": "2026-12-27"
   },
   {
@@ -144,12 +163,6 @@
    "f": "2026-12-27"
   },
   {
-   "t": "Best of Bedrock 2026 (DJ Mix)",
-   "a": "John Digweed",
-   "g": "Progressive house",
-   "f": "2026-12-25"
-  },
-  {
    "t": "Everybody Loves a Mixtape, Vol. 19: Covers",
    "a": "Fatboy Slim",
    "g": "Electro y breakbeat",
@@ -165,6 +178,12 @@
    "t": "From the Vault (Volume 2)",
    "a": "Da Tweekaz",
    "g": "Hardstyle y hardcore",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "FYHTOP50 - Find Your Harmony Top 50 2026",
+   "a": "Andrew Rayel",
+   "g": "Trance",
    "f": "2026-12-25"
   },
   {
@@ -186,12 +205,6 @@
    "f": "2026-12-25"
   },
   {
-   "t": "The Best of Liquid Soul, Vol. 02",
-   "a": "Liquid Soul",
-   "g": "Psytrance",
-   "f": "2026-12-25"
-  },
-  {
    "t": "Ze Yade Man Nemiravad",
    "a": "Sarvin & Hoomankhoshnoodi",
    "g": "Pop",
@@ -200,13 +213,13 @@
   {
    "t": "Bethlehem",
    "a": "BisiManuel",
-   "g": "Otros",
+   "g": "Cristiana y gospel",
    "f": "2026-12-24"
   },
   {
    "t": "Omo Maria",
    "a": "BisiManuel",
-   "g": "Otros",
+   "g": "Cristiana y gospel",
    "f": "2026-12-24"
   },
   {
@@ -224,7 +237,7 @@
   {
    "t": "Tse'ke (feat. Nimza the Bull, Mdeshkayro & Mellow & Sleazy)",
    "a": "Blacko SA & 1OF1M",
-   "g": "Afrobeat y africana",
+   "g": "Amapiano y gqom",
    "f": "2026-12-24"
   },
   {
@@ -237,18 +250,6 @@
    "t": "CHASQUIDO RKT",
    "a": "elaggume & DobleP",
    "g": "RKT y turreo",
-   "f": "2026-12-23"
-  },
-  {
-   "t": "Deep House",
-   "a": "Imael Angel",
-   "g": "Latin house y guaracha",
-   "f": "2026-12-23"
-  },
-  {
-   "t": "FSOE 994 - Future Sound of Egypt Episode 994",
-   "a": "Aly & Fila, Aly & Fila FSOE Radio & Future Sound of Egypt",
-   "g": "House",
    "f": "2026-12-23"
   }
  ],
@@ -318,20 +319,20 @@
    "sube": 80
   },
   {
-   "t": "Te Imagino",
-   "a": "Myke Towers",
-   "g": "Reggaetón y urbano",
-   "f": "2026-10-21",
-   "ar": 1,
-   "sube": 60
-  },
-  {
    "t": "Los Diablos",
    "a": "Anuel AA, Cosculluela & Chris Jedi",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1,
    "sube": 89
+  },
+  {
+   "t": "Te Imagino",
+   "a": "Myke Towers",
+   "g": "Reggaetón y urbano",
+   "f": "2026-10-21",
+   "ar": 1,
+   "sube": 60
   }
  ],
  "suben": [

@@ -42,7 +42,7 @@ const pedirMB = async q => {
 };
 // Escucha a lo sumo `cupo` canciones por corrida: primero lo que suena, después lo más escuchado; antes las que tienen solo el año.
 export async function verificar({ temas, fechas, refs = {}, dia, cupo = 500, hasta = Infinity, pausa = 1100, buscar = pedirMB, desempatar = pedirDZ }) {
-  const pop = t => Math.max(t.rt || 0, t.vt || 0) + (t.s.length ? 1e12 : 0), corta = t => !t.f || t.f.length < 10;
+  const pop = t => Math.max(t.rt || 0, t.vt || 0) + (t.s.length ? 1e12 : 0), corta = t => !t.f || t.f.length < 10 || !!t.fs;
   const choca = t => chocan(t.f, refs[t.id]), urge = t => (choca(t) ? 2 : 0) + (corta(t) ? 1 : 0);
   const falta = t => t.tipo !== 'disco' && !t.nav && !fechas[t.id]?.mb && !(fechas[t.id]?.sinmb && fechas[t.id].v === 2) && (corta(t) ? pop(t) > 0 : pop(t) > 3e7 || choca(t));
   const l = temas.filter(falta).sort((a, b) => urge(b) - urge(a) || pop(b) - pop(a)).slice(0, cupo); let miradas = 0, cambiadas = 0, mal = 0;
@@ -50,9 +50,9 @@ export async function verificar({ temas, fechas, refs = {}, dia, cupo = 500, has
     if (mal >= 4 || Date.now() > hasta) break;
     try {
       const x = s => s.replace(/["\\]/g, ' '), ti = t.t.replace(/\s*[([](feat|ft|with|con|single|album|radio|remaster)[^)\]]*[)\]]/gi, '').trim() || t.t;
-      const m = primera(await buscar(`recording:"${x(ti)}" AND (artist:"${x(primerArtista(t.a))}" OR artist:"${x(entero(t.a))}")`), t.t, t.a, dia); let d = corregir(t.f, m, null, refs[t.id]);
+      const m = primera(await buscar(`recording:"${x(ti)}" AND (artist:"${x(primerArtista(t.a))}" OR artist:"${x(entero(t.a))}")`), t.t, t.a, dia); let d = corregir(t.fs ? t.f.slice(0, 4) : t.f, m, null, refs[t.id]);
       if (!d && m && t.f?.length < 10 && Date.parse(dia) - Date.parse(m) > 90 * 864e5) d = corregir(t.f, m, await desempatar(t.t, t.a).catch(() => null)); mal = 0; miradas++;
-      if (d && (d !== t.f || d.length === 4)) { if (d !== t.f) cambiadas++; fechas[t.id] = { fecha: d, mb: dia }; t.f = d; if (d.length === 4) t.fv = 1; delete t.fa; delete t.antesDe; } else fechas[t.id] = { ...fechas[t.id], visto: dia, sinmb: dia, v: 2 };
+      if (d && (d !== t.f || d.length === 4)) { if (d !== t.f) cambiadas++; fechas[t.id] = { fecha: d, mb: dia }; t.f = d; if (d.length === 4) t.fv = 1; delete t.fa; delete t.fs; delete t.antesDe; } else fechas[t.id] = { ...fechas[t.id], visto: dia, sinmb: dia, v: 2 };
     } catch { mal++; }
     await esperar(pausa);
   }

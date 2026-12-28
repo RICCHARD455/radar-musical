@@ -286,9 +286,6 @@
    "Lesley Gore",
    "Wham!",
    "Mariah Carey",
-   "Romeo Santos",
-   "Prince Royce",
-   "BTS",
    "Gigi Perez",
    "Djo",
    "Alex Warren",
@@ -560,6 +557,17 @@
    "Resistencia Suburbana",
    "Todos Tus Muertos",
    "Bahiano"
+  ]
+ },
+ "Bachata": {
+  "int": [
+   "Romeo Santos",
+   "Prince Royce"
+  ]
+ },
+ "K-pop": {
+  "int": [
+   "BTS"
   ]
  }
 }
