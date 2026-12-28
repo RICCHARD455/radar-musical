@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-28",
  "destacados": [
-  "99 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), Waterloo (Ashley Park), De enero a enero (Version Caporal) (Tambó Tambó) y más.",
+  "100 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), Waterloo (Ashley Park), De enero a enero (Version Caporal) (Tambó Tambó) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: Fugitivo (El Sobrino) +145, BODYPAINTING (Emilia) +136, ZIZI (Ozuna) +133.",
   "Clásicos que suben: Como Eran las Cosas (Babasónicos), Flaca (Andrés Calamaro), Me Rehúso (Danny Ocean)."
@@ -46,6 +46,13 @@
    "a": "Jorge Savoretti & Ronan Portela",
    "g": "Minimal",
    "f": "2026-12-23",
+   "ar": 1
+  },
+  {
+   "t": "Lo Que Tiraste Al Viento / Quien No Tuvo Un Amante",
+   "a": "Grupo Trinidad & El Combo 10",
+   "g": "Cumbia",
+   "f": "2026-12-18",
    "ar": 1
   },
   {
@@ -245,12 +252,6 @@
    "a": "Markus Schulz",
    "g": "Trance",
    "f": "2026-12-24"
-  },
-  {
-   "t": "CHASQUIDO RKT",
-   "a": "elaggume & DobleP",
-   "g": "RKT y turreo",
-   "f": "2026-12-23"
   }
  ],
  "top": [

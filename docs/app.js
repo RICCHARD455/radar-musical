@@ -5,7 +5,8 @@ const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[
 const guardar = (k, v) => { try { localStorage.setItem('radar-' + k, JSON.stringify(v)) } catch {} if (SINC.includes(k)) subir(k) };
 const SINC = ['pref', 'lista', 'listas', 'oidas'];
 const traer = (k, d) => { try { return JSON.parse(localStorage.getItem('radar-' + k)) ?? d } catch { return d } };
-const E = Object.assign({ z: 'pais', pais: '', prov: '', gen: [], ord: 'z', top: 'top', inte: '', est: '', fix: {}, app: 'sp', apps: null, tema: '', spw: 'app', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true, ta: '', act: '', pr: 'grammy|grabacion', div: '' }, traer('pref', {}));
+const E = Object.assign({ z: 'pais', pais: '', prov: '', gen: [], ord: 'z', top: 'top', inte: '', est: '', fix: {}, app: 'sp', apps: null, tema: '', spw: 'app', ini: 'novedades', an: '', me: '', oc: false, pd: 'dia', tv: '', mom: 'toda', cant: '25', conV: true, ta: '', act: '', pr: 'grammy|grabacion', div: '', vid: 66 }, traer('pref', {}));
+if (!(E.vid >= 40 && E.vid <= 100)) E.vid = 66;
 for (const k of ['an', 'me']) if (!/^(\d{2,4}|antes)?$/.test(E[k])) E[k] = '';
 if (!E.v2 || E.ord === 'r') { E.ord = 'z'; E.v2 = 1 } // la zona pasó a ordenar por lo que se escucha, no por origen
 /* El lugar lo elige cada persona: nunca se pide la ubicación del dispositivo. */
@@ -149,6 +150,11 @@ function accionElegir(q) {
 }
 /* En “Mis listas”, qué temas pasan a la playlist: arrancan todos marcados. */
 let sinPase = new Set(), paseDe = ''; const paraPasar = () => { if (paseDe !== E.act) { paseDe = E.act; sinPase = new Set() } return sinPase.size ? mia.filter(x => !sinPase.has(x.k)) : mia };
+// La tapa del primero de la lista, o de la canción elegida, tiñe el fondo de la pantalla.
+let ambU = ''; function ambiente() {
+  const t = temaSel || (cola?.l || []).slice(0, 12).map(temaDeCola).find(x => urlFoto(x)), u = t ? urlFoto(t) : ''; if (u === ambU || (!u && ambU)) return;
+  ambU = u; $('ambiente').innerHTML = u ? `<img src="${esc(u)}" alt="">` : ''; $('ambiente').firstChild?.addEventListener('error', e => e.target.remove());
+}
 function fila(t, pos, extra = '', bajo = '', podio = false) {
   const i = filas.length, bot = acciones(t);
   return `<li class="tema ${podio ? 'pod' : ''} ${oidas.has(t.id) ? 'oida' : ''} ${elegido === cl(t) ? 'sel' : ''}"><div class="pos ${pos > 9999 ? 'lar' : ''}">${casilla(t, i)}${N(pos)}${bajo ? `<small>${bajo}</small>` : ''}</div>${foto(t, podio ? 480 : 160)}<div class="t2"><div class="t">${esc(t.t)}</div><div class="a">${esc(t.a)}</div><div class="d">${extra}${enProv() && deAca(t) ? '<mark>De ' + esc(nomProv()) + '</mark> ' : ''}${[t.f || t.antesDe ? `<span data-fe>${fechaTexto(t)}</span>` : '', t.tipo === 'disco' ? 'Álbum' : '', t.g === 'Otros' ? '' : esc(t.g), cifra(t)].filter(Boolean).join(' · ')}</div></div>${medidas(t)}${botonMix(t, i) || '<span></span>'}${bot}${servicios(t)}</li>`;
@@ -321,7 +327,7 @@ const filaF = (t, i) => fila(t, i + 1, dia(t) && dias(t.f) <= 7 && dias(t.f) >= 
 const vacio = m => `<p class="vacio">${m}</p>`;
 // Las listas van enteras, del puesto 1 al último: al llegar abajo se agregan más renglones.
 let cola = null;
-const cortar = (l, f) => { cola = { l, f }; return `${propia && typeof Tono === 'object' && faltanMedir().length ? '<p class="movil"><button class="bt" data-x="tanda">Detectar las tonalidades que faltan</button> <span class="d avt" role="status"></span></p>' : ''}${eligiendo ? '' : '<p class="elg"><button class="bt" data-x="elegir">Elegir canciones para una playlist</button></p>'}<ol class="l">${l.slice(0, n).map(f).join('')}</ol><div id="sigue"></div><p class="fin" id="fin">${finLista()}</p>` };
+let masAcc = ''; const cortar = (l, f) => { cola = { l, f }; return `<div class="accs">${eligiendo ? '' : '<p class="elg"><button class="bt" data-x="elegir">Elegir canciones</button></p>'}${masAcc}${propia && typeof Tono === 'object' && faltanMedir().length ? '<p class="movil"><button class="bt" data-x="tanda">Detectar tonalidades</button> <span class="d avt" role="status"></span></p>' : ''}</div><ol class="l">${l.slice(0, n).map(f).join('')}</ol><div id="sigue"></div><p class="fin" id="fin">${finLista()}</p>` };
 const finLista = () => n >= cola.l.length ? `Fin de la lista: ${N(cola.l.length)}.` : `Del 1 al ${N(n)} de ${N(cola.l.length)}. Seguí bajando.`;
 const vigia = new IntersectionObserver(x => { if (!x.some(y => y.isIntersecting) || !cola || n >= cola.l.length) return; const ol = $('sigue').previousElementSibling, d = n; n += 100; ol.insertAdjacentHTML('beforeend', cola.l.slice(d, n).map((t, i) => cola.f(t, d + i)).join('')); $('fin').textContent = finLista(); vigia.unobserve($('sigue')); vigia.observe($('sigue')) }, { rootMargin: '1200px' });
 const plural = (c, u, v) => `${N(c)} ${c === 1 ? u : v}`;
@@ -382,12 +388,12 @@ function tapaAuto(n, l, px = 300) {
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = px; let h = 0; for (const x of n) h = (h * 31 + x.codePointAt(0)) >>> 0;
   const col = i => Rueda.color(cs.length ? cs[(i * 5) % cs.length] : Rueda.TODAS[(h + i * 7) % 24]); g.fillStyle = '#12141b'; g.fillRect(0, 0, px, px);
   for (let i = 0; i < 5; i++) { g.strokeStyle = col(i); g.lineWidth = px * .062; g.beginPath(); const a = (h % 360 + i * 67) * Math.PI / 180; g.arc(px * .78, px * .2, px * (.2 + i * .115), a, a + 3.4 + (h >> i) % 3 * .7); g.stroke() }
-  g.fillStyle = '#eef0f7'; g.textBaseline = 'bottom'; let z = px * .13; const partir = () => { g.font = `600 ${z}px Unbounded, sans-serif`; const o = []; let r = ''; for (const w of n.split(' ')) { const t = r ? r + ' ' + w : w; if (g.measureText(t).width > px * .86 && r) { o.push(r); r = w } else r = t } o.push(r); return o };
+  g.fillStyle = '#eef0f7'; g.textBaseline = 'bottom'; let z = px * .13; const partir = () => { g.font = `600 ${z}px -apple-system, BlinkMacSystemFont, Inter, sans-serif`; const o = []; let r = ''; for (const w of n.split(' ')) { const t = r ? r + ' ' + w : w; if (g.measureText(t).width > px * .86 && r) { o.push(r); r = w } else r = t } o.push(r); return o };
   let L = partir(); while ((L.length > 3 || L.some(x => g.measureText(x).width > px * .86)) && z > px * .05) { z *= .9; L = partir() }
   const alto = z * 1.12 * L.length, gr = g.createLinearGradient(0, px - alto - px * .22, 0, px); gr.addColorStop(0, '#12141b00'); gr.addColorStop(.45, '#12141bee'); gr.addColorStop(1, '#12141b'); g.fillStyle = gr; g.fillRect(0, px - alto - px * .22, px, px); g.fillStyle = '#eef0f7'; L.forEach((x, i) => g.fillText(x, px * .07, px * .94 - (L.length - 1 - i) * z * 1.12));
   const u = c.toDataURL('image/jpeg', .86); if (autoT.size > 80) autoT.clear(); autoT.set(k, u); return u;
 }
-document.fonts?.load('600 20px Unbounded').then(() => { autoT.clear(); if (D && vista() === 'dj') pintar() }).catch(() => {});
+document.fonts?.load('600 20px Inter').then(() => { autoT.clear(); if (D && vista() === 'dj') pintar() }).catch(() => {});
 const tapaDe = (n, px) => tapas[n] || tapaAuto(n, guardadas[n] || [], px);
 async function leerFoto(f) {
   if (!f || !/^image\//.test(f.type) || f.size > 3e7) throw 0; const b = await createImageBitmap(f, { imageOrientation: 'from-image' }), m = Math.min(b.width, b.height), c = document.createElement('canvas'); c.width = c.height = 500;
@@ -632,7 +638,7 @@ function ajustes() {
   const est = { si: 'Conectado: tus listas y ajustes se guardan en tu cuenta.', buscando: 'Conectando con tu cuenta…', no: 'Sin conexión con tu cuenta: por ahora se guarda solo en este dispositivo.' }[nube];
   return `<div class="aju"><section class="lug"><h2>Dónde vivís</h2>${camposLugar()}</section>${propia && !ENPC ? '<section><h2>Descargar la app</h2><p class="nota">Para Windows, Android y iPhone.</p><a class="bt" href="#descargar">Ver cómo descargarla</a></section>' : ''}${propia ? `<section><h2>Mi cuenta</h2>${ses() ? `<p class="nota">Entraste como ${esc(ses().mail)}.</p><p class="est">${est}</p>` : '<p class="nota">Entrá para tener tus listas, ajustes y canciones escuchadas en la PC y en el celular.</p>'}<a class="bt" href="#cuenta">${ses() ? 'Ver mi cuenta' : 'Entrar o crear cuenta'}</a></section>` : ''}<section><h2>Servicios de música</h2><p class="nota">Elegí dónde querés escuchar. Cada canción muestra un botón por servicio.</p><label><input type="checkbox" data-sv="todos" ${E.apps.length === COD.length ? 'checked' : ''}> Todos</label><div class="dos">${COD.map(k => `<label><input type="checkbox" data-sv="${k}" ${E.apps.includes(k) ? 'checked' : ''}> ${APPS[k][0]}</label>`).join('')}</div>${PC ? `<label>Abrir Spotify en <select id="spw">${op([['app', 'La aplicación de la PC'], ['web', 'El navegador']], E.spw)}</select></label><p class="nota">La primera vez el navegador pregunta si puede abrir Spotify: marcá “Permitir siempre”.</p>` : ''}</section>
   <section><h2>Usarla en el celular</h2>${qr(DIR)}${propia ? '<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>En iPhone, desde Safari: Compartir y Agregar a inicio.</li></ol><p class="nota">El código solo abre la página: después entrá con tu email y tu contraseña.</p>' : `<ol><li>Apuntá la cámara del celular al código y tocá el enlace.</li><li>Entrá con tu misma cuenta de Claude.</li><li>Tus listas y ajustes aparecen solos.</li></ol><p class="nota">El código solo abre la página: no contiene tu contraseña ni inicia sesión por vos.</p><p class="est">${est}</p>`}</section>
-  ${seccionAvisos()}${Actualizar.propia ? `<section><h2>Actualizaciones</h2><p class="nota">Radar musical ${Actualizar.VERSION}${Actualizar.programa() ? `. Programa para Windows ${esc(Actualizar.programa())}` : ''}.</p><label><input type="checkbox" id="autoact" ${Actualizar.solo() ? 'checked' : ''}> Descargar e instalar solas</label><button class="bt" data-x="actualizar">Buscar actualizaciones</button><p class="nota" id="eact" role="status" style="margin-top:10px">${esc(Actualizar.estado())}</p></section>` : ''}<section><h2>Pantalla</h2><label>Apariencia <select id="tema">${op([['', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], E.tema)}</select></label><label>Empezar en <select id="ini">${op([['novedades', 'Novedades'], ['canciones', 'Canciones'], ['ranking', 'Tops'], ['vuelven', 'Vuelven'], ['dj', 'Mis listas']], E.ini)}</select></label></section>
+  ${seccionAvisos()}${Actualizar.propia ? `<section><h2>Actualizaciones</h2><p class="nota">Radar musical ${Actualizar.VERSION}${Actualizar.programa() ? `. Programa para Windows ${esc(Actualizar.programa())}` : ''}.</p><label><input type="checkbox" id="autoact" ${Actualizar.solo() ? 'checked' : ''}> Descargar e instalar solas</label><button class="bt" data-x="actualizar">Buscar actualizaciones</button><p class="nota" id="eact" role="status" style="margin-top:10px">${esc(Actualizar.estado())}</p></section>` : ''}<section><h2>Pantalla</h2><label>Apariencia <select id="tema">${op([['', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']], E.tema)}</select></label><label for="vid">Transparencia del vidrio</label><input type="range" id="vid" min="40" max="100" step="2" value="${E.vid}"><div class="lado2"><span>Transparente</span><span>Opaco</span></div><label>Empezar en <select id="ini">${op([['novedades', 'Novedades'], ['canciones', 'Canciones'], ['ranking', 'Tops'], ['vuelven', 'Vuelven'], ['dj', 'Mis listas']], E.ini)}</select></label></section>
   <section><h2>Mis datos</h2><p class="nota">${plural(Object.keys(guardadas).length, 'lista guardada', 'listas guardadas')}, ${plural(mia.length, 'tema', 'temas')} en la lista abierta y ${plural(oidas.size, 'canción escuchada', 'canciones escuchadas')}.</p>${propia ? '<label for="cod">Pasar mis datos a otro dispositivo</label><textarea id="cod" placeholder="Pegá acá lo que copiaste en el otro dispositivo"></textarea><div class="seg"><button data-x="exportar">Copiar mis datos</button><button data-x="importar">Cargar lo pegado</button></div>' : ''}<div class="seg"><button data-x="oidas0">${borrar ? 'Tocá otra vez para confirmar' : 'Desmarcar todas las escuchadas'}</button></div><p class="nota" role="status" id="msj">${esc(msj)}</p></section></div>`;
 }
 const hayCuenta = propia && typeof Cuenta === 'object', ses = () => hayCuenta ? Cuenta.sesion() : null;
@@ -746,7 +752,7 @@ async function conectar() {
 
 function pintar() {
   if (!D) return;
-  const v = vista(); let h = ''; filas = []; cola = null; 
+  const v = vista(); let h = ''; filas = []; cola = null; masAcc = ''; 
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.querySelectorAll('#rap button').forEach(b => b.setAttribute('aria-pressed', b.dataset.est ? b.dataset.est === E.est : b.dataset.int === E.inte));
   document.body.dataset.v = v; { const c = [tonoF, E.oc].filter(Boolean).length; $('masf').firstElementChild.textContent = c ? `Filtros (${c})` : 'Filtros' }
@@ -754,7 +760,8 @@ function pintar() {
   $('gel').innerHTML = E.gen.map(g => `<button data-g="${esc(g)}" aria-label="Quitar ${esc(g)}">${esc(g)} ×</button>`).join('') + (E.gen.length > 1 ? '<button data-g="">Quitar todos</button>' : '');
   $('filtros').hidden = ['fuentes', 'ajustes', 'cuenta', 'lugar', 'descargar'].includes(v); v === 'ajustes' ? $('aj').setAttribute('aria-current', 'page') : $('aj').removeAttribute('aria-current'); $('cu').hidden = !hayCuenta; $('cu').textContent = ses() ? 'Cuenta' : 'Entrar';
   if (faltaFondo()) traerFondo();
-  document.documentElement.style.colorScheme = E.tema; pintarApps(); $('l-ord').hidden = v !== 'canciones';
+  document.documentElement.style.colorScheme = E.tema; document.documentElement.style.setProperty('--vid', E.vid);
+  { const o = E.tema ? E.tema === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; document.querySelector('meta[name=theme-color]')?.setAttribute('content', o ? '#000000' : '#f2f2f7') } pintarApps(); $('l-ord').hidden = v !== 'canciones';
   const T = D.temas.filter(pasa);
   if (v === 'novedades') h = novedades(T);
   else if (v === 'canciones') {
@@ -794,7 +801,7 @@ function pintar() {
     enRanking = L ? l.map(x => x.t0) : l; tituloRanking = tit;
     const bt = ([k, x]) => `<button data-top="${k}" aria-pressed="${E.top === k}">${x}</button>`;
     const GT = [['Tu lugar', [['top', 'Top general'], ['son', 'Más escuchadas'], ['bus', 'Más buscadas']]], ['Billboard', [['hot', 'Billboard Hot 100'], ['dis', 'Billboard 200'], ['can', 'Canciones por año'], ['alb', 'Álbumes por año']]], ['Y además', [['pre', 'Premios Grammy'], ['ele', 'Elegidas'], ['vos', 'Para vos']]]];
-    h = `<select id="topsel" aria-label="Qué top ver">${GT.map(([g, l]) => `<optgroup label="${g}">${op(l, E.top)}</optgroup>`).join('')}</select><div class="tops">${GT.map(([g, l]) => `<div role="group" aria-label="${g}">${l.map(bt).join('')}</div>`).join('')}</div>${L ? L[4] : ''}<div class="tit"><h2>${esc(tit)}</h2><details class="como"><summary>Cómo se calcula</summary><p class="nota">${nota}</p></details></div>${enRanking.some(t => t.tipo !== 'disco') ? `<div class="ctl"><label>Guardar <select id="cuantas">${[10, 25, 50, 100, 200].map(x => `<option ${x === cuantas ? 'selected' : ''} value="${x}">las primeras ${x}</option>`).join('')}</select></label><label>en <select id="dest"><option value="">Una lista nueva</option>${Object.keys(guardadas).map((k, i) => `<option value="${i}" ${destino === String(i) ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></label><button class="bt p" data-x="pasar">Guardar</button><a class="bt" href="#dj">Ver mis listas</a></div><p class="nota" role="status">${esc(msj)}</p>` : ''}`
+    h = `<select id="topsel" aria-label="Qué top ver">${GT.map(([g, l]) => `<optgroup label="${g}">${op(l, E.top)}</optgroup>`).join('')}</select><div class="tops">${GT.map(([g, l]) => `<div role="group" aria-label="${g}">${l.map(bt).join('')}</div>`).join('')}</div>${L ? L[4] : ''}<div class="tit"><h2>${esc(tit)}</h2><details class="como"><summary>Cómo se calcula</summary><p class="nota">${nota}</p></details></div>${masAcc = enRanking.some(t => t.tipo !== 'disco') ? `<details class="varias"><summary class="bt">Guardar las primeras…</summary><div class="ctl"><label>Guardar <select id="cuantas">${[10, 25, 50, 100, 200].map(x => `<option ${x === cuantas ? 'selected' : ''} value="${x}">las primeras ${x}</option>`).join('')}</select></label><label>en <select id="dest"><option value="">Una lista nueva</option>${Object.keys(guardadas).map((k, i) => `<option value="${i}" ${destino === String(i) ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></label><button class="bt p" data-x="pasar">Guardar</button><a class="bt" href="#dj">Ver mis listas</a></div></details>` : '', msj ? `<p class="nota" role="status">${esc(msj)}</p>` : ''}`
       + (!l.length ? vacio(nada) : L ? cortar(l, (x, i) => fila(x.t0, x.p, x.m, x.b, i < 3 && l.length > 5)) : cortar(l, (t, i) => fila(t, E.top === 'bus' ? puestoBuscada(t) : i + 1, (dia(t) && dias(t.f) <= 30 ? '<mark>Estreno</mark> ' : '') + (fuera && !enMiPais(t) && E.top !== 'ele' ? `<mark>Todavía no suena en ${esc(nomPais())}</mark> ` : ''), '', i < 3 && l.length > 5)));
   } else if (v === 'vuelven') {
     const M = { volvio: 'Volvió', sube: 'Está subiendo', buscada: 'La están buscando', suena: 'Sigue sonando' };
@@ -808,7 +815,7 @@ function pintar() {
   else if (v === 'descargar') h = descargar();
   else h = `${seccionMotor()}<h2>De dónde salen los datos</h2><p class="nota">Ninguna playlist entra en los rankings: se leen fechas de lanzamiento, posiciones y reproducciones.</p><table><tr><th>Fuente</th><th>Datos del</th><th>Filas</th></tr>${D.fuentes.map(f => `<tr><td>${esc(f.n)}${f.nota ? `<div class="d">${esc(f.nota)}</div>` : ''}</td><td>${f.ok ? (f.dia ? fechaCorta(f.dia).join(' ') : 'sin fecha') : 'falló'}</td><td>${N(f.filas)}</td></tr>`).join('')}</table>
     <h2>Lo que hay que saber</h2><p class="nota">Las reproducciones son de Spotify: las del último día publicado y el total acumulado mientras el tema estuvo en el ranking de esa zona. Por eso el total puede ser menor al que muestra Spotify.</p><p class="nota">“Año sin confirmar” es el año que da iTunes, que a veces está mal. Las fechas se verifican de a poco con MusicBrainz, que guarda la primera edición; si ves una mal, la corregís en la mesa de mezcla. “Aprox.” es un año cargado a mano, sin verificar. La tonalidad, la energía, el baile y el ánimo salen de ReccoBeats y de archivos públicos con mediciones de Spotify, que no tienen todos los temas. En la app podés pedir que calcule la que falta con la muestra de 30 segundos: lleva ≈ y puede errar. Las estrellas son la popularidad: 1 a 6 según lo escuchado en total (6 es más de 1.000 millones) o el puesto de hoy, lo que dé más. El color es la intensidad. Si falta la medición, la intensidad se estima por el promedio del género y lleva ≈. Billboard sale de un archivo público con todas las semanas (utdata/rwd-billboard-data); el top de cada año es una cuenta propia con esas semanas. Los premios se cargaron desde Wikipedia en diciembre de 2026. “Habla de” sale de contar palabras en la letra, que se lee en LRCLIB y no se guarda: es aproximado. El BPM sale de ReccoBeats, de Spotify o de escuchar la muestra; si viene al doble o a la mitad, la app lo acomoda según el género. Si algo está mal, lo corregís en la mesa de mezcla.</p><p class="nota">Shazam mide canciones que la gente quiere identificar: tiene su propio ranking, “Más buscadas”, y no suma al top general. TikTok, Amazon Music, TIDAL y SoundCloud no están incluidas como fuente.</p>`;
-  $('lista').innerHTML = h; barraElegir(); verificarVista(); vigia.disconnect(); if ($('sigue')) vigia.observe($('sigue')); mesa();
+  $('lista').innerHTML = h; ambiente(); barraElegir(); verificarVista(); vigia.disconnect(); if ($('sigue')) vigia.observe($('sigue')); mesa();
   queueMicrotask(buscarAfuera.bind(null, false));
 }
 for (const x of ['lista', 'mesa']) $(x).addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove() }, true);
@@ -846,6 +853,7 @@ $('q').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDe
 $('lista').onchange = e => { const i = e.target.id, sv = e.target.dataset.sv;
   if (i === 'pais' || i === 'prov') { elegirLugar(i, e.target.value); $(i)?.focus(); return }
   if (sv) { E.apps = sv === 'todos' ? (e.target.checked ? [...COD] : ['sp']) : COD.filter(k => k === sv ? e.target.checked : E.apps.includes(k)); revisarApps(); cambia(); $('lista').querySelector(`[data-sv=${sv}]`)?.focus(); return }
+  if (i === 'vid') return guardar('pref', E);
   if (i === 'autoact') return Actualizar.ponerSolo(e.target.checked);
   if (i === 'tema' || i === 'ini' || i === 'spw') { E[i] = e.target.value; cambia(); $(i).focus(); return }
   if (i === 'mus') { rutas = [...e.target.files].map(f => f.webkitRelativePath).filter(Boolean); msjS = ''; faltan = []; return pintar() }
@@ -862,7 +870,7 @@ $('lista').onclick = async e => {
   const cp = e.target.closest('a[data-copia]'); if (cp) { navigator.clipboard?.writeText(Llevar.texto(dividir(paraPasar(), E.div)[cp.dataset.copia][1].filter(x => !x.d))).then(() => avisar('Lista copiada. Pegala en TuneMyMusic.'), () => avisar('El navegador no dejó copiar: usá “Copiar como texto”.')); return }
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.c) return botonCuenta(d.c);
-  if (d.mix) { const t = filas[d.mix]; document.querySelector('.tema.sel')?.classList.remove('sel'); temaSel = t; elegido = cl(t); b.closest('.tema').classList.add('sel'); mesa(); $('mesa').scrollTop = 0; return }
+  if (d.mix) { const t = filas[d.mix]; document.querySelector('.tema.sel')?.classList.remove('sel'); temaSel = t; elegido = cl(t); b.closest('.tema').classList.add('sel'); mesa(); ambiente(); $('mesa').scrollTop = 0; return }
   if (d.ta !== undefined) { E.ta = d.ta; return cambia() }
   if (d.an !== undefined) { E.an = d.an; E.me = ''; cambia(); if (d.an && !$('lista').querySelector('[data-me]')) { calAbierto = false; pintar(); $('cal').scrollIntoView({ block: 'center' }) } else $('lista').querySelector(`[data-an="${d.an}"]`)?.focus({ preventScroll: true }); return }
   if (d.me !== undefined) { E.me = d.me; calAbierto = false; cambia(); $('cal').scrollIntoView({ block: 'center' }); return }
@@ -981,6 +989,7 @@ async function buscarAfuera(otra) {
   letrero(fin);
 }
 $('barel').onclick = e => { const b = e.target.closest('button'); if (b) accionElegir(b.dataset.el) };
+$('lista').addEventListener('input', e => { if (e.target.id === 'vid') { E.vid = +e.target.value; document.documentElement.style.setProperty('--vid', E.vid) } });
 $('barel').onchange = () => barraElegir();
 $('busq').onclick = e => { if (e.target.closest('button')) buscarAfuera(true) };
 function listarGeneros() {
