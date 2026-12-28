@@ -82,7 +82,9 @@
  },
  "die on this hill|sienna spiro": {
   "fecha": "2025-10-10",
-  "visto": "2026-12-24"
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
  },
  "die with a smile|lady gaga": {
   "fecha": "2024-08-16",
@@ -239,7 +241,9 @@
  },
  "love me not|ravyn lenae": {
   "fecha": "2024-05-03",
-  "visto": "2026-12-24"
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
  },
  "me rehuso|danny ocean": {
   "fecha": "2016-09-16",
@@ -322,7 +326,9 @@
  },
  "the reason|hoobastank": {
   "fecha": "2003-12-09",
-  "visto": "2026-12-24"
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
  },
  "treat you better|shawn mendes": {
   "fecha": "2016-06-03",
@@ -439,7 +445,10 @@
   "fecha": "2026-10-07"
  },
  "candy|plan b": {
-  "fecha": "2013-09-07"
+  "fecha": "2013-09-07",
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
  },
  "man i need|olivia dean": {
   "fecha": "2025-09-26"
@@ -2315,7 +2324,9 @@
   "visto": "2026-12-24"
  },
  "cinderella|mac miller": {
-  "visto": "2026-12-24"
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
  },
  "risk it all|bruno mars": {
   "fecha": "2026-02-27",
@@ -2508,7 +2519,9 @@
  },
  "amor|emmanuel cortes": {
   "fecha": "2023-07-28",
-  "visto": "2026-12-24"
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
  },
  "let down|radiohead": {
   "fecha": "1996-08-19",
@@ -3300,7 +3313,9 @@
  },
  "careless whisper|george michael": {
   "fecha": "1984-07-01",
-  "visto": "2026-12-26"
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
  },
  "self control|laura branigan": {
   "fecha": "1984-04-01",
@@ -6562,6 +6577,489 @@
  "feel this moment|pitbull": {
   "visto": "2026-12-27",
   "sinmb": "2026-12-27",
+  "v": 2
+ },
+ "e85|don toliver": {
+  "fecha": "2026-01-22",
+  "visto": "2026-12-28"
+ },
+ "thinkin bout me|morgan wallen": {
+  "fecha": "2023-03-03",
+  "visto": "2026-12-28"
+ },
+ "like that|future": {
+  "fecha": "2024-03-22",
+  "visto": "2026-12-28"
+ },
+ "body|summer walker": {
+  "fecha": "2019-10-04",
+  "visto": "2026-12-28"
+ },
+ "cowgirls|morgan wallen": {
+  "fecha": "2023-03-03",
+  "visto": "2026-12-28"
+ },
+ "untouchable|youngboy never broke again": {
+  "fecha": "2017-08-04",
+  "mb": "2026-12-28"
+ },
+ "controlla|drake": {
+  "fecha": "2016-04-29",
+  "visto": "2026-12-28"
+ },
+ "what i want|morgan wallen": {
+  "fecha": "2025-05-16",
+  "visto": "2026-12-28"
+ },
+ "valuable pain|youngboy never broke again": {
+  "visto": "2026-12-28"
+ },
+ "the hills|the weeknd": {
+  "fecha": "2015-05-27",
+  "visto": "2026-12-28"
+ },
+ "somebody loves me|partynextdoor": {
+  "fecha": "2025-02-14",
+  "visto": "2026-12-28"
+ },
+ "not like us|kendrick lamar": {
+  "fecha": "2024-05-04",
+  "visto": "2026-12-28"
+ },
+ "i m spent|drake": {
+  "fecha": "2026-05-15",
+  "visto": "2026-12-28"
+ },
+ "the feeling|steve lacy": {
+  "visto": "2026-12-28"
+ },
+ "sornero|blessd": {
+  "visto": "2026-12-28"
+ },
+ "666|panda black": {
+  "visto": "2026-12-28"
+ },
+ "white noise for babies|white noise": {
+  "visto": "2026-12-28"
+ },
+ "remain sleep|miroa": {
+  "fecha": "2026-09-29",
+  "visto": "2026-12-28"
+ },
+ "castle on the hill|ed sheeran": {
+  "fecha": "2017-01-06",
+  "visto": "2026-12-28"
+ },
+ "nice to each other|olivia dean": {
+  "fecha": "2025-05-30",
+  "visto": "2026-12-28"
+ },
+ "clean white noise loopable with no fade|white noise for babies": {
+  "fecha": "2017-01-08",
+  "visto": "2026-12-28"
+ },
+ "free your mind|prospa": {
+  "fecha": "2026-03-27",
+  "visto": "2026-12-28"
+ },
+ "willing and able|noah kahan": {
+  "fecha": "2026-04-24",
+  "visto": "2026-12-28"
+ },
+ "cae el sol|airbag": {
+  "fecha": "2011-05-01",
+  "visto": "2026-12-28"
+ },
+ "seguir viviendo sin tu amor|luis alberto spinetta": {
+  "fecha": "1986-01-01",
+  "visto": "2026-12-28"
+ },
+ "lamento boliviano|los enanitos verdes": {
+  "fecha": "1990-01-01",
+  "visto": "2026-12-28"
+ },
+ "tu carcel en vivo|los enanitos verdes": {
+  "visto": "2026-12-28"
+ },
+ "crimen|gustavo cerati": {
+  "fecha": "2006-03-28",
+  "visto": "2026-12-28"
+ },
+ "una nueva noche fria|callejeros": {
+  "fecha": "2007-02-16",
+  "visto": "2026-12-28"
+ },
+ "cuatro babys|maluma": {
+  "visto": "2026-12-28"
+ },
+ "adios|gustavo cerati": {
+  "fecha": "2006-04-04",
+  "visto": "2026-12-28"
+ },
+ "tratame suavemente izado 2007|soda stereo": {
+  "visto": "2026-12-28"
+ },
+ "un x100to|grupo frontera": {
+  "fecha": "2023-04-17",
+  "visto": "2026-12-28"
+ },
+ "fuego|intoxicados": {
+  "fecha": "2001-01-01",
+  "visto": "2026-12-28"
+ },
+ "lush life|zara larsson": {
+  "fecha": "2015-06-05",
+  "visto": "2026-12-28"
+ },
+ "legendary lovers|katy perry": {
+  "fecha": "2013-10-18",
+  "visto": "2026-12-28"
+ },
+ "kiss it better|rihanna": {
+  "fecha": "2016-01-28",
+  "visto": "2026-12-28"
+ },
+ "that s so true|gracie abrams": {
+  "fecha": "2024-10-16",
+  "visto": "2026-12-28"
+ },
+ "sunflower spider man into the spider verse|post malone": {
+  "fecha": "2018-10-09",
+  "visto": "2026-12-28"
+ },
+ "aeroplane|paal dabba": {
+  "fecha": "2026-10-24",
+  "visto": "2026-12-28"
+ },
+ "empire state of mind|jay z": {
+  "fecha": "2009-09-08",
+  "visto": "2026-12-28"
+ },
+ "baby|justin bieber": {
+  "visto": "2026-12-28"
+ },
+ "we found love|rihanna": {
+  "fecha": "2011-09-11",
+  "visto": "2026-12-28"
+ },
+ "traitor|olivia rodrigo": {
+  "fecha": "2021-05-21",
+  "visto": "2026-12-28"
+ },
+ "love the way you lie|eminem": {
+  "fecha": "2010-06-21",
+  "visto": "2026-12-28"
+ },
+ "gangsta s paradise|coolio": {
+  "fecha": "1995-08-08",
+  "visto": "2026-12-28"
+ },
+ "don t you forget about me|simple minds": {
+  "fecha": "1985-01-01",
+  "visto": "2026-12-28"
+ },
+ "asi fue|esto es fa": {
+  "visto": "2026-12-28"
+ },
+ "peter gunn live 1977 78|emerson": {
+  "fecha": "1977-11-01",
+  "visto": "2026-12-28"
+ },
+ "somewhere i belong|linkin park": {
+  "fecha": "2003-02-24",
+  "visto": "2026-12-28"
+ },
+ "la casa del sol naciente|frida boccara": {
+  "visto": "2026-12-28"
+ },
+ "waterloo|ashley park": {
+  "fecha": "2026-12-24",
+  "visto": "2026-12-28"
+ },
+ "gula|neton vega": {
+  "fecha": "2025-02-14",
+  "visto": "2026-12-28"
+ },
+ "te entiendo dichavate en vivo|los herrera": {
+  "fecha": "2026-08-20",
+  "visto": "2026-12-28"
+ },
+ "aanu ni|bisimanuel": {
+  "fecha": "2026-05-01",
+  "visto": "2026-12-28"
+ },
+ "insta famosa la bonita la placosa|neton vega": {
+  "fecha": "2026-12-17",
+  "visto": "2026-12-28"
+ },
+ "talk to you|anotr": {
+  "fecha": "2026-03-06",
+  "visto": "2026-12-28"
+ },
+ "i m with you|avril lavigne": {
+  "fecha": "2002-06-04",
+  "visto": "2026-12-28"
+ },
+ "i need a doctor|dr dre": {
+  "fecha": "2010",
+  "mb": "2026-12-28"
+ },
+ "drop the world|lil wayne": {
+  "fecha": "2009-02-27",
+  "mb": "2026-12-28"
+ },
+ "all girls are the same|juice wrld": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "call me maybe|carly rae jepsen": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "chop suey|system of a down": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "bodak yellow|cardi b": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "the a team|ed sheeran": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "nights like this|the kid laroi": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "i write sins not tragedies|panic at the disco": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "mine|bazzi": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "ribs|lorde": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "bailame remix|nacho": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "rock your body|justin timberlake": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "primera cita|carin leon": {
+  "fecha": "2023-04-20",
+  "mb": "2026-12-28"
+ },
+ "don t go breaking my heart|elton john": {
+  "fecha": "1976-06-25",
+  "mb": "2026-12-28"
+ },
+ "duele el corazon|enrique iglesias": {
+  "fecha": "2016-04-19",
+  "mb": "2026-12-28"
+ },
+ "que vuelvas|carin leon": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "blurred lines|robin thicke": {
+  "fecha": "2013-03-26",
+  "mb": "2026-12-28"
+ },
+ "my immortal|evanescence": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "forgot about dre|dr dre": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "el perdon|nicky jam": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "breakin dishes|rihanna": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "friday i m in love|the cure": {
+  "fecha": "1992-04-17",
+  "mb": "2026-12-28"
+ },
+ "truth hurts|lizzo": {
+  "fecha": "2016-03-09",
+  "mb": "2026-12-28"
+ },
+ "no pole|don toliver": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "aerials|system of a down": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "ispy|kyle": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "t n t|ac dc": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "crawling|linkin park": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "the motto|tiesto": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "heart to heart|mac demarco": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "yandel 150|yandel": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "bandido|myke towers": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "apologize|timbaland": {
+  "fecha": "2007-03-31",
+  "mb": "2026-12-28"
+ },
+ "sunday morning|maroon 5": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "the only exception|paramore": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "little lion man|mumford": {
+  "fecha": "2008-11-03",
+  "mb": "2026-12-28"
+ },
+ "finesse remix|bruno mars": {
+  "fecha": "2017-12-20",
+  "mb": "2026-12-28"
+ },
+ "jolene|dolly parton": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "wiggle|jason derulo": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "just can t get enough|black eyed peas": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "about damn time|lizzo": {
+  "fecha": "2022-04-11",
+  "mb": "2026-12-28"
+ },
+ "you should probably leave|chris stapleton": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "me dedique a perderte|alejandro fernandez": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "one more time|daft punk": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "chicago|michael jackson": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "sacrifice|elton john": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "like i can|sam smith": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "1979|the smashing pumpkins": {
+  "fecha": "1996-01-05",
+  "mb": "2026-12-28"
+ },
+ "ditto|newjeans": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "bangarang|skrillex": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "love again|dua lipa": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "hurricane|luke combs": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "hot to go|chappell roan": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
+  "v": 2
+ },
+ "it s time|imagine dragons": {
+  "visto": "2026-12-28",
+  "sinmb": "2026-12-28",
   "v": 2
  }
 }

@@ -1,36 +1,24 @@
 {
- "dia": "2026-12-27",
+ "dia": "2026-12-28",
  "destacados": [
-  "251 estrenos nuevos: Korin (feat. Burna Boy) (Seyi Vibez), Dualingo (Feid), GS VOL 2 (Feid), Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), BbY WOW (KAROL G), Sexo Nama (feat. De La Rose) (Anuel AA).",
-  "Los que más subieron: La Morocha (Luck Ra) +134, No Se Ve / Chingon (DesaKTa2) +108, Te hubieras ido antes (Huguito Flores el Super) +96.",
-  "Clásicos que suben: El Embrujo (Los Palmeras), Porque Te Amo (La Cumbia), Olvídala (Los Palmeras)."
+  "98 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), 09 (Doja Cat), Waterloo (Ashley Park) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
+  "Los que más subieron: Fugitivo (El Sobrino) +145, BODYPAINTING (Emilia) +136, ZIZI (Ozuna) +133.",
+  "Clásicos que suben: Como Eran las Cosas (Babasónicos), Flaca (Andrés Calamaro), Me Rehúso (Danny Ocean)."
  ],
  "fallas": [],
  "estrenos": [
-  {
-   "t": "Korin (feat. Burna Boy)",
-   "a": "Seyi Vibez",
-   "g": "Otros",
-   "f": "2026-12-17"
-  },
-  {
-   "t": "Dualingo",
-   "a": "Feid & Álvaro Díaz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "GS VOL 2",
-   "a": "Feid & Álvaro Díaz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-12-18"
-  },
   {
    "t": "Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Tarcísio do Acordeon, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis)",
    "a": "DG e Batidão Stronda, MC Livinho, Mc Don Juan & João Gomes",
    "g": "Otros",
    "f": "2026-12-23"
+  },
+  {
+   "t": "uni",
+   "a": "Doja Cat",
+   "g": "Pop",
+   "f": "2026-12-26"
   },
   {
    "t": "09",
@@ -39,36 +27,10 @@
    "f": "2026-12-26"
   },
   {
-   "t": "Él anda diciendo",
-   "a": "Esto es ¡FA!, Mex Urtizberea & Damas Gratis",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
-  },
-  {
-   "t": "Boots Via Sgidongo (feat. D33CEE & Mission)",
-   "a": "Shaun 012 & Sleazy027",
-   "g": "Afrobeat y africana",
-   "f": "2026-12-18"
-  },
-  {
-   "t": "Cómo Era? Vol. 1 (Tal Vez, Comerte a Besos, Hasta la Luna)",
-   "a": "Micanu & Luke",
-   "g": "Salsa y tropical",
-   "f": "2026-12-17",
-   "ar": 1
-  },
-  {
-   "t": "Remember",
-   "a": "Faithe Hindes",
-   "g": "Electrónica",
-   "f": "2026-12-16"
-  },
-  {
-   "t": "GIRLJUNK MIXTAPE",
-   "a": "Doja Cat",
-   "g": "Pop",
-   "f": "2026-12-26",
+   "t": "Waterloo",
+   "a": "Ashley Park, Lily Collins, Philippine Leroy-Beaulieu & Minnie Driver",
+   "g": "Otros",
+   "f": "2026-12-24",
    "ar": 1
   },
   {
@@ -86,23 +48,51 @@
    "ar": 1
   },
   {
-   "t": "Recuerdos de una noche",
-   "a": "Esto es ¡FA!, Mex Urtizberea & Damas Gratis",
-   "g": "Cumbia",
-   "f": "2026-12-18",
-   "ar": 1
+   "t": "Kitni Hasrat Hai Humein (Trending Version)",
+   "a": "Kumar Sanu, Sadhana Sargam, Nadeem - Shravan & Sameer Anjaan",
+   "g": "Pop",
+   "f": "2026-12-28"
   },
   {
-   "t": "Ss13",
-   "a": "Juan Deminicis",
-   "g": "Progressive house",
-   "f": "2026-12-13",
-   "ar": 1
+   "t": "La Vida Se Va (Sinego Remix)",
+   "a": "El Búho, Plu Con Pla & Miguel Guerra Guerrero",
+   "g": "Organic house y downtempo",
+   "f": "2026-12-28"
+  },
+  {
+   "t": "Papai que Banca (feat. MC Marks)",
+   "a": "Noobreak, MC Jvila, Hungria Hip Hop & Vinicius Cavalcante",
+   "g": "Brasileña",
+   "f": "2026-12-28"
+  },
+  {
+   "t": "Quem Perdeu Foi Tu",
+   "a": "DG e Batidão Stronda, Mari Fernandez, Mc Mari & DLIMA7",
+   "g": "Brasileña",
+   "f": "2026-12-28"
+  },
+  {
+   "t": "SOY LA GUARACHA",
+   "a": "Dayvi",
+   "g": "Latin house y guaracha",
+   "f": "2026-12-28"
+  },
+  {
+   "t": "Wedding Baraat Mashup",
+   "a": "DJ Raahul Pai, Amit Trivedi, Mithoon & Diljit Dosanjh",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-28"
   },
   {
    "t": "Alone - in Unity",
    "a": "Alan Walker",
    "g": "Pop",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Altos Prints na Mente",
+   "a": "DG e Batidão Stronda, Luan Pereira & DLIMA7",
+   "g": "Brasileña",
    "f": "2026-12-27"
   },
   {
@@ -154,45 +144,9 @@
    "f": "2026-12-27"
   },
   {
-   "t": "dorlaro folygun manipura gibier",
-   "a": "keraconstantine",
-   "g": "Trap y rap",
-   "f": "2026-12-26"
-  },
-  {
-   "t": "Tiki Taka",
-   "a": "TOMYDRIP, Frijo, H Miller & 7KIEF",
-   "g": "Reggaetón y urbano",
-   "f": "2026-12-26"
-  },
-  {
-   "t": "Woh Tassavur Ka Aalam (Trending Version)",
-   "a": "Udit Narayan, Alka Yagnik, Himesh Reshammiya & Sameer Anjaan",
-   "g": "Pop",
-   "f": "2026-12-26"
-  },
-  {
-   "t": "Beauty In Us (Club Mix) [Mixed]",
-   "a": "Miss Monique & Robbie Williams",
-   "g": "Melodic techno",
-   "f": "2026-12-25"
-  },
-  {
    "t": "Best of Bedrock 2026 (DJ Mix)",
    "a": "John Digweed",
    "g": "Progressive house",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "CAMMINO PER MOSCOVA (Remix)",
-   "a": "Pucho, Emi Blue & Mia",
-   "g": "Trap y rap",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Doubting Thomas",
-   "a": "Bismark music",
-   "g": "Cantautor y folk",
    "f": "2026-12-25"
   },
   {
@@ -208,52 +162,94 @@
    "f": "2026-12-25"
   },
   {
-   "t": "FINO",
-   "a": "1717177x & samp filtra",
-   "g": "Latina",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "FINO (Leaked Version)",
-   "a": "1717177x & samp filtra",
-   "g": "Latina",
-   "f": "2026-12-25"
-  },
-  {
    "t": "From the Vault (Volume 2)",
    "a": "Da Tweekaz",
    "g": "Hardstyle y hardcore",
    "f": "2026-12-25"
   },
   {
-   "t": "Grace Under Fire (Nighttime Mix)",
-   "a": "Robert Hood",
-   "g": "Techno",
+   "t": "Out the Blue (feat. Alice Gold) [Remix] / Functions On The Low 2026 (Mixed)",
+   "a": "Sub Focus, XTC, Ruff Sqwad & ATMOS",
+   "g": "Drum and bass",
    "f": "2026-12-25"
   },
   {
-   "t": "IMPULSIVE (Acoustic)",
-   "a": "Thekidszn",
+   "t": "Sub Culture 2026",
+   "a": "Sub Focus",
+   "g": "Drum and bass",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Sub Culture 2026 (DJ Mix)",
+   "a": "Sub Focus",
+   "g": "Drum and bass",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "The Best of Liquid Soul, Vol. 02",
+   "a": "Liquid Soul",
+   "g": "Psytrance",
+   "f": "2026-12-25"
+  },
+  {
+   "t": "Ze Yade Man Nemiravad",
+   "a": "Sarvin & Hoomankhoshnoodi",
    "g": "Pop",
    "f": "2026-12-25"
   },
   {
-   "t": "In the Palm of My Hand",
-   "a": "Nora En Pure",
-   "g": "Deep house",
-   "f": "2026-12-25"
+   "t": "Bethlehem",
+   "a": "BisiManuel",
+   "g": "Otros",
+   "f": "2026-12-24"
   },
   {
-   "t": "Last Song We Danced To (Slowed Down)",
-   "a": "Cheat Codes",
-   "g": "Electrónica",
-   "f": "2026-12-25"
+   "t": "Omo Maria",
+   "a": "BisiManuel",
+   "g": "Otros",
+   "f": "2026-12-24"
   },
   {
-   "t": "Last Song We Danced To (Sped Up)",
-   "a": "Cheat Codes",
-   "g": "Electrónica",
-   "f": "2026-12-25"
+   "t": "Red Bull Symphonic - Kelvin Momo (Live)",
+   "a": "Kelvin Momo, Adam Howard & Egoli Symphonic Orchestra",
+   "g": "Amapiano y gqom",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Tout Va Bien (feat. Mary Milton & WALLETTE)",
+   "a": "Ashley Park",
+   "g": "Pop",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Tse'ke (feat. Nimza the Bull, Mdeshkayro & Mellow & Sleazy)",
+   "a": "Blacko SA & 1OF1M",
+   "g": "Afrobeat y africana",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "Year in Review 2026 (DJ Mix)",
+   "a": "Markus Schulz",
+   "g": "Trance",
+   "f": "2026-12-24"
+  },
+  {
+   "t": "CHASQUIDO RKT",
+   "a": "elaggume & DobleP",
+   "g": "RKT y turreo",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "Deep House",
+   "a": "Imael Angel",
+   "g": "Latin house y guaracha",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "FSOE 994 - Future Sound of Egypt Episode 994",
+   "a": "Aly & Fila, Aly & Fila FSOE Radio & Future Sound of Egypt",
+   "g": "House",
+   "f": "2026-12-23"
   }
  ],
  "top": [
@@ -266,244 +262,240 @@
    "sube": 23
   },
   {
-   "t": "BbY WOW",
-   "a": "KAROL G, Judeline & rusowsky",
-   "g": "Reggaetón y urbano",
-   "f": "2026-08-05",
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
    "ar": 1,
-   "sube": 3
+   "sube": 35
   },
   {
    "t": "Sexo Nama (feat. De La Rose)",
    "a": "Anuel AA, De La Rose",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1
-  },
-  {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
-   "ar": 1
-  },
-  {
-   "t": "La Carretera / Quien Dice (En Vivo)",
-   "a": "DesaKTa2 & El Lauti",
-   "g": "Cuarteto",
-   "f": "2026-11-10",
    "ar": 1,
-   "cba": 1,
-   "sube": 2
+   "sube": 34
   },
   {
    "t": "Las mas bonitas son p#tas",
    "a": "Anuel AA",
    "g": "Trap y rap",
    "f": "2026-06-26",
-   "ar": 1
+   "ar": 1,
+   "sube": 18
   },
   {
-   "t": "Amores Como el Nuestro",
-   "a": "Los Charros & Daniel Cardozo",
-   "g": "Cumbia",
-   "f": "1996-10-01",
+   "t": "BbY WOW",
+   "a": "KAROL G, Judeline & rusowsky",
+   "g": "Reggaetón y urbano",
+   "f": "2026-08-05",
    "ar": 1,
-   "sube": 31
+   "sube": 9
   },
   {
    "t": "Amanece",
    "a": "Anuel AA & Haze",
    "g": "Trap y rap",
    "f": "2018-12-14",
-   "ar": 1
-  },
-  {
-   "t": "KOKO",
-   "a": "Omar Courtz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-02-19",
-   "ar": 1
+   "ar": 1,
+   "sube": 36
   },
   {
    "t": "Instagram (feat. Blessd & Wisin)",
    "a": "Anuel AA, Blessd, Wisin",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1
+   "ar": 1,
+   "sube": 60
+  },
+  {
+   "t": "KOKO",
+   "a": "Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-02-19",
+   "ar": 1,
+   "sube": 80
+  },
+  {
+   "t": "Te Imagino",
+   "a": "Myke Towers",
+   "g": "Reggaetón y urbano",
+   "f": "2026-10-21",
+   "ar": 1,
+   "sube": 60
+  },
+  {
+   "t": "Los Diablos",
+   "a": "Anuel AA, Cosculluela & Chris Jedi",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1,
+   "sube": 89
   }
  ],
  "suben": [
   {
-   "t": "La Morocha",
-   "a": "Luck Ra & BM",
-   "g": "Cuarteto",
-   "f": "2023-07-07",
+   "t": "Fugitivo",
+   "a": "El Sobrino",
+   "g": "RKT y turreo",
+   "f": "2026-04-11",
    "ar": 1,
-   "cba": 1,
-   "sube": 134
+   "sube": 145
   },
   {
-   "t": "No Se Ve / Chingon",
-   "a": "DesaKTa2",
-   "g": "Cuarteto",
-   "f": "2025",
+   "t": "BODYPAINTING",
+   "a": "Emilia",
+   "g": "Pop",
+   "f": "2026-10-29",
    "ar": 1,
-   "cba": 1,
-   "sube": 108
+   "sube": 136
   },
   {
-   "t": "Te hubieras ido antes",
-   "a": "Huguito Flores el Super",
-   "g": "Cumbia",
-   "f": "2020-04-02",
+   "t": "ZIZI",
+   "a": "Ozuna & Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-08-04",
    "ar": 1,
-   "sube": 96
+   "sube": 133
   },
   {
-   "t": "Me Duele Tu Nombre",
-   "a": "Pinky SD, Un Poco de Ruido, Q' Lokura",
-   "g": "Cuarteto",
-   "f": "2024",
+   "t": "DtMF",
+   "a": "Bad Bunny",
+   "g": "Reggaetón y urbano",
+   "f": "2025-01-05",
    "ar": 1,
-   "cba": 1,
-   "sube": 87
+   "sube": 133
   },
   {
-   "t": "No Podrás (En Vivo) [feat. Angela Leiva & La banda de Carlitos]",
-   "a": "Eugenia Quevedo, Angela Leiva, La banda de Carlitos",
-   "g": "Cuarteto",
-   "f": "2024-08-23",
+   "t": "Se Toco El T#tito Con Mi Gl*ck",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-11-20",
    "ar": 1,
-   "cba": 1,
-   "sube": 83
+   "sube": 126
   },
   {
-   "t": "HOLA PERDIDA",
-   "a": "Luck Ra & KHEA",
-   "g": "Cuarteto",
-   "f": "2024-01-05",
-   "ar": 1,
-   "cba": 1,
-   "sube": 76
-  },
-  {
-   "t": "Mil Preguntas",
-   "a": "Q' Lokura & Luck Ra",
-   "g": "Cuarteto",
-   "f": "2024-04-11",
-   "ar": 1,
-   "cba": 1,
-   "sube": 74
-  },
-  {
-   "t": "Sabes",
-   "a": "Los del Fuego",
-   "g": "Cumbia",
-   "f": null,
-   "ar": 1,
-   "sube": 71
-  },
-  {
-   "t": "Ya No Vuelvas (Versión Cuarteto)",
-   "a": "Luck Ra, La K'onga & Ke personajes",
-   "g": "Cuarteto",
-   "f": "2022-12-01",
-   "ar": 1,
-   "cba": 1,
-   "sube": 70
-  },
-  {
-   "t": "Estaba aquí pensando",
-   "a": "Un Poco de Ruido, Pinky SD, DesaKTa2",
-   "g": "Cuarteto",
-   "f": null,
-   "ar": 1,
-   "cba": 1,
-   "sube": 64
-  }
- ],
- "clasicos": [
-  {
-   "t": "El Embrujo",
-   "a": "Los Palmeras & Coti",
-   "g": "Cumbia",
-   "f": "2009",
-   "ar": 1,
-   "sube": 150
-  },
-  {
-   "t": "Porque Te Amo",
-   "a": "La Cumbia",
-   "g": "Latina",
-   "f": "1998-10-10",
+   "t": "capaz (merenguetón)",
+   "a": "Alleh & Yorghaki",
+   "g": "Reggaetón y urbano",
+   "f": "2024-11-20",
    "ar": 1,
    "sube": 124
   },
   {
-   "t": "Olvídala",
-   "a": "Los Palmeras, Axel",
-   "g": "Cumbia",
-   "f": "1999-03-15",
+   "t": "COQUETA",
+   "a": "Fuerza Regida & Grupo Frontera",
+   "g": "Regional mexicano",
+   "f": "2024-12-19",
    "ar": 1,
-   "sube": 93
+   "sube": 116
   },
   {
-   "t": "Qué Ironía",
-   "a": "Rodrigo",
-   "g": "Cuarteto",
-   "f": "1999-08-12",
+   "t": "VeLDÁ",
+   "a": "Bad Bunny, Omar Courtz & Dei V",
+   "g": "Reggaetón y urbano",
+   "f": "2025-01-05",
    "ar": 1,
-   "cba": 1,
-   "sube": 92
+   "sube": 105
   },
   {
-   "t": "Yo Tomo Licor",
-   "a": "Amar Azul",
-   "g": "Cumbia",
-   "f": "2009-06-09",
+   "t": "VAMO A VEL",
+   "a": "ROA & Anuel AA",
+   "g": "Reggaetón y urbano",
+   "f": "2026-09-18",
    "ar": 1,
-   "sube": 83
+   "sube": 102
   },
   {
-   "t": "Una Calle Nos Separa",
-   "a": "Néstor En Bloque",
-   "g": "Salsa y tropical",
-   "f": "2004",
+   "t": "Malas Ideas",
+   "a": "Ozuna & De La Rose",
+   "g": "Reggaetón y urbano",
+   "f": "2026-11-23",
    "ar": 1,
-   "sube": 77
+   "sube": 98
+  }
+ ],
+ "clasicos": [
+  {
+   "t": "Como Eran las Cosas",
+   "a": "Babasónicos",
+   "g": "Rock nacional",
+   "f": "2008-04-28",
+   "ar": 1,
+   "sube": 149
   },
   {
-   "t": "Tan Solo Amantes",
-   "a": "Leo Mattioli",
-   "g": "Cumbia",
-   "f": "2004-08-27",
+   "t": "Flaca",
+   "a": "Andrés Calamaro & Alejandro Sanz",
+   "g": "Rock nacional",
+   "f": "1997-09-07",
    "ar": 1,
-   "sube": 75
+   "sube": 123
   },
   {
-   "t": "Tu Historia Entre Mis Dedos",
-   "a": "Mário Luis",
-   "g": "Cumbia",
-   "f": "2009-10-18",
+   "t": "Me Rehúso",
+   "a": "Danny Ocean",
+   "g": "Reggaetón y urbano",
+   "f": "2016-09-16",
+   "ar": 1,
+   "sube": 110
+  },
+  {
+   "t": "A las Nueve",
+   "a": "No Te Va Gustar",
+   "g": "Rock nacional",
+   "f": "2012-10-18",
+   "ar": 1,
+   "sube": 108
+  },
+  {
+   "t": "Por Mil Noches",
+   "a": "Airbag",
+   "g": "Rock nacional",
+   "f": "2013-11-27",
+   "ar": 1,
+   "sube": 107
+  },
+  {
+   "t": "Creo",
+   "a": "Callejeros",
+   "g": "Rock nacional",
+   "f": "2006-03-21",
+   "ar": 1,
+   "sube": 84
+  },
+  {
+   "t": "Nunca quise",
+   "a": "Intoxicados",
+   "g": "Rock nacional",
+   "f": "2001",
+   "ar": 1,
+   "sube": 80
+  },
+  {
+   "t": "El Teléfono",
+   "a": "Héctor \"El Father\", Wisin & Yandel",
+   "g": "Reggaetón y urbano",
+   "f": "2006-11-07",
    "ar": 1,
    "sube": 74
   },
   {
-   "t": "Una Cerveza",
-   "a": "Ráfaga",
-   "g": "Cumbia",
-   "f": "2016-01-20",
+   "t": "Pasos Al Costado",
+   "a": "Turf & Milo j",
+   "g": "Rock nacional",
+   "f": "2004",
    "ar": 1,
-   "sube": 70
+   "sube": 67
   },
   {
-   "t": "No Me Arrepiento de Este Amor",
-   "a": "Gilda",
-   "g": "Cumbia",
-   "f": "1994",
+   "t": "Bicho de Ciudad",
+   "a": "Los Piojos",
+   "g": "Rock nacional",
+   "f": "2007-07-31",
    "ar": 1,
-   "sube": 68
+   "sube": 35
   }
  ]
 }
