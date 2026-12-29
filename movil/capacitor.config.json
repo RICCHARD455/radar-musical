@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.ricchard455.radarmusical",
+  "appName": "Radar musical",
+  "webDir": "www",
+  "backgroundColor": "#f2f2f7",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" },
+  "plugins": { "SplashScreen": { "launchShowDuration": 300, "launchAutoHide": true } }
+}

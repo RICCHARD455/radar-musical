@@ -1,10 +1,10 @@
 {
  "dia": "2026-12-28",
  "destacados": [
-  "100 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), Waterloo (Ashley Park), De enero a enero (Version Caporal) (Tambó Tambó) y más.",
+  "102 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), Waterloo (Ashley Park), De enero a enero (Version Caporal) (Tambó Tambó) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
-  "Los que más subieron: Fugitivo (El Sobrino) +145, BODYPAINTING (Emilia) +136, ZIZI (Ozuna) +133.",
-  "Clásicos que suben: Como Eran las Cosas (Babasónicos), Flaca (Andrés Calamaro), Me Rehúso (Danny Ocean)."
+  "Los que más subieron: en la cara (En Vivo) (Olivia Wald) +62, OA TA TA (Callejero Fino) +57, Piel (Tiago PZK) +52.",
+  "Clásicos que suben: Amor Clasificado (Rodrigo), Paisaje (Gilda), Una Calle Nos Separa (Néstor En Bloque)."
  ],
  "fallas": [],
  "estrenos": [
@@ -268,24 +268,21 @@
    "a": "Anuel AA, Ovy On The Drums",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1,
-   "sube": 35
+   "ar": 1
   },
   {
    "t": "Sexo Nama (feat. De La Rose)",
    "a": "Anuel AA, De La Rose",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1,
-   "sube": 34
+   "ar": 1
   },
   {
    "t": "Las mas bonitas son p#tas",
    "a": "Anuel AA",
    "g": "Trap y rap",
    "f": "2026-06-26",
-   "ar": 1,
-   "sube": 18
+   "ar": 1
   },
   {
    "t": "BbY WOW",
@@ -293,203 +290,157 @@
    "g": "Reggaetón y urbano",
    "f": "2026-08-05",
    "ar": 1,
-   "sube": 9
+   "sube": 3
   },
   {
    "t": "Amanece",
    "a": "Anuel AA & Haze",
    "g": "Trap y rap",
    "f": "2018-12-14",
-   "ar": 1,
-   "sube": 36
+   "ar": 1
   },
   {
    "t": "Instagram (feat. Blessd & Wisin)",
    "a": "Anuel AA, Blessd, Wisin",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1,
-   "sube": 60
+   "ar": 1
   },
   {
    "t": "KOKO",
    "a": "Omar Courtz",
    "g": "Reggaetón y urbano",
    "f": "2026-02-19",
+   "ar": 1
+  },
+  {
+   "t": "La Carretera / Quien Dice (En Vivo)",
+   "a": "DesaKTa2 & El Lauti",
+   "g": "Cuarteto",
+   "f": "2026-11-10",
    "ar": 1,
-   "sube": 80
+   "cba": 1,
+   "sube": 3
   },
   {
    "t": "Los Diablos",
    "a": "Anuel AA, Cosculluela & Chris Jedi",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1,
-   "sube": 89
-  },
-  {
-   "t": "Te Imagino",
-   "a": "Myke Towers",
-   "g": "Reggaetón y urbano",
-   "f": "2026-10-21",
-   "ar": 1,
-   "sube": 60
+   "ar": 1
   }
  ],
  "suben": [
   {
-   "t": "Fugitivo",
-   "a": "El Sobrino",
+   "t": "en la cara (En Vivo)",
+   "a": "Olivia Wald & Q' Lokura",
+   "g": "Cuarteto",
+   "f": "2024-09-10",
+   "ar": 1,
+   "cba": 1,
+   "sube": 62
+  },
+  {
+   "t": "OA TA TA",
+   "a": "Callejero Fino, Lea in the Mix",
    "g": "RKT y turreo",
-   "f": "2026-04-11",
+   "f": "2026-08-20",
    "ar": 1,
-   "sube": 145
+   "sube": 57
   },
   {
-   "t": "BODYPAINTING",
-   "a": "Emilia",
-   "g": "Pop",
-   "f": "2026-10-29",
-   "ar": 1,
-   "sube": 136
-  },
-  {
-   "t": "ZIZI",
-   "a": "Ozuna & Omar Courtz",
+   "t": "Piel",
+   "a": "Tiago PZK & Ke personajes",
    "g": "Reggaetón y urbano",
-   "f": "2026-08-04",
+   "f": "2024-02-01",
    "ar": 1,
-   "sube": 133
+   "sube": 52
   },
   {
-   "t": "DtMF",
-   "a": "Bad Bunny",
-   "g": "Reggaetón y urbano",
-   "f": "2025-01-05",
+   "t": "Ya No Vuelvas (Versión Cuarteto)",
+   "a": "Luck Ra, La K'onga & Ke personajes",
+   "g": "Cuarteto",
+   "f": "2022-12-01",
    "ar": 1,
-   "sube": 133
+   "cba": 1,
+   "sube": 51
   },
   {
-   "t": "Se Toco El T#tito Con Mi Gl*ck",
-   "a": "Anuel AA",
-   "g": "Trap y rap",
-   "f": "2026-11-20",
+   "t": "No Se Ve / Chingon",
+   "a": "DesaKTa2",
+   "g": "Cuarteto",
+   "f": "2025",
    "ar": 1,
-   "sube": 126
+   "cba": 1,
+   "sube": 45
   },
   {
-   "t": "capaz (merenguetón)",
-   "a": "Alleh & Yorghaki",
-   "g": "Reggaetón y urbano",
-   "f": "2024-11-20",
+   "t": "Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo)",
+   "a": "Ke personajes",
+   "g": "Cumbia",
+   "f": null,
    "ar": 1,
-   "sube": 124
+   "sube": 45
   },
   {
-   "t": "COQUETA",
-   "a": "Fuerza Regida & Grupo Frontera",
-   "g": "Regional mexicano",
-   "f": "2024-12-19",
+   "t": "No Puedo Fingirlo",
+   "a": "Ulises Bueno & DesaKTa2",
+   "g": "Cuarteto",
+   "f": "2024-03-08",
    "ar": 1,
-   "sube": 116
+   "cba": 1,
+   "sube": 43
   },
   {
-   "t": "VeLDÁ",
-   "a": "Bad Bunny, Omar Courtz & Dei V",
-   "g": "Reggaetón y urbano",
-   "f": "2025-01-05",
+   "t": "Conmigo Te Gustó",
+   "a": "Pinky SD, Un Poco de Ruido, Uriel Lozano",
+   "g": "Cumbia",
+   "f": null,
    "ar": 1,
-   "sube": 105
+   "sube": 36
   },
   {
-   "t": "VAMO A VEL",
-   "a": "ROA & Anuel AA",
-   "g": "Reggaetón y urbano",
-   "f": "2026-09-18",
+   "t": "Si No Es Muy Tarde - Versión Cumbia",
+   "a": "Luciano Pereyra, Ezequiel Y La Clave, Un Poco de Ruido & Pinky SD",
+   "g": "Cumbia",
+   "f": "2025-04-04",
    "ar": 1,
-   "sube": 102
+   "sube": 35
   },
   {
-   "t": "Malas Ideas",
-   "a": "Ozuna & De La Rose",
-   "g": "Reggaetón y urbano",
-   "f": "2026-11-23",
+   "t": "No se va",
+   "a": "La T y la M",
+   "g": "Cumbia",
+   "f": "2023-04-13",
    "ar": 1,
-   "sube": 98
+   "sube": 35
   }
  ],
  "clasicos": [
   {
-   "t": "Como Eran las Cosas",
-   "a": "Babasónicos",
-   "g": "Rock nacional",
-   "f": "2008-04-28",
+   "t": "Amor Clasificado",
+   "a": "Rodrigo & Andrés Calamaro",
+   "g": "Cuarteto",
+   "f": "1999-08-12",
    "ar": 1,
-   "sube": 149
+   "cba": 1,
+   "sube": 65
   },
   {
-   "t": "Flaca",
-   "a": "Andrés Calamaro & Alejandro Sanz",
-   "g": "Rock nacional",
-   "f": "1997-09-07",
+   "t": "Paisaje",
+   "a": "Gilda",
+   "g": "Cumbia",
+   "f": "1995-07-06",
    "ar": 1,
-   "sube": 123
+   "sube": 61
   },
   {
-   "t": "Me Rehúso",
-   "a": "Danny Ocean",
-   "g": "Reggaetón y urbano",
-   "f": "2016-09-16",
-   "ar": 1,
-   "sube": 110
-  },
-  {
-   "t": "A las Nueve",
-   "a": "No Te Va Gustar",
-   "g": "Rock nacional",
-   "f": "2012-10-18",
-   "ar": 1,
-   "sube": 108
-  },
-  {
-   "t": "Por Mil Noches",
-   "a": "Airbag",
-   "g": "Rock nacional",
-   "f": "2013-11-27",
-   "ar": 1,
-   "sube": 107
-  },
-  {
-   "t": "Creo",
-   "a": "Callejeros",
-   "g": "Rock nacional",
-   "f": "2006-03-21",
-   "ar": 1,
-   "sube": 84
-  },
-  {
-   "t": "Nunca quise",
-   "a": "Intoxicados",
-   "g": "Rock nacional",
-   "f": "2001",
-   "ar": 1,
-   "sube": 80
-  },
-  {
-   "t": "El Teléfono",
-   "a": "Héctor \"El Father\", Wisin & Yandel",
-   "g": "Reggaetón y urbano",
-   "f": "2006-11-07",
-   "ar": 1,
-   "sube": 74
-  },
-  {
-   "t": "Pasos Al Costado",
-   "a": "Turf & Milo j",
-   "g": "Rock nacional",
+   "t": "Una Calle Nos Separa",
+   "a": "Néstor En Bloque",
+   "g": "Salsa y tropical",
    "f": "2004",
    "ar": 1,
-   "sube": 67
+   "sube": 45
   },
   {
    "t": "Bicho de Ciudad",
@@ -498,6 +449,56 @@
    "f": "2007-07-31",
    "ar": 1,
    "sube": 35
+  },
+  {
+   "t": "Muero Por Ti",
+   "a": "La Repandilla & Valesk' Naconda",
+   "g": "Cumbia",
+   "f": "2011-12-21",
+   "ar": 1,
+   "sube": 31
+  },
+  {
+   "t": "Intento",
+   "a": "Ulises Bueno",
+   "g": "Cuarteto",
+   "f": "2015-10-13",
+   "ar": 1,
+   "cba": 1,
+   "sube": 28
+  },
+  {
+   "t": "More",
+   "a": "Zion, Jory Boy, Ken-Y",
+   "g": "Reggaetón y urbano",
+   "f": "2012-08-20",
+   "ar": 1,
+   "sube": 20
+  },
+  {
+   "t": "Dile",
+   "a": "Don Omar",
+   "g": "Reggaetón y urbano",
+   "f": "2003-06-10",
+   "ar": 1,
+   "sube": 20
+  },
+  {
+   "t": "Eterno Amor",
+   "a": "Los Manseros Santiagueños",
+   "g": "Folklore",
+   "f": "2008-01-02",
+   "ar": 1,
+   "sube": 14
+  },
+  {
+   "t": "Ocho Cuarenta",
+   "a": "Rodrigo",
+   "g": "Cuarteto",
+   "f": "1998-08-11",
+   "ar": 1,
+   "cba": 1,
+   "sube": 12
   }
  ]
 }

@@ -1,7 +1,7 @@
 // Radar musical para Windows. Muestra la página publicada: cada cambio de la web llega solo, sin reinstalar.
 // El programa en sí se actualiza desde las versiones de GitHub: avisa, y la persona decide cuándo descargar y reiniciar.
-const { app, BrowserWindow, Menu, ipcMain, session, shell } = require('electron');
-const path = require('node:path');
+const { app, BrowserWindow, Menu, ipcMain, nativeTheme, session, shell } = require('electron');
+const path = require('node:path'), fs = require('node:fs');
 const { INICIO, esPropia, vaAfuera, descargaPropia } = require('./reglas.js');
 const crearActualizador = require('./actualizador.js');
 const HORA = 36e5;
@@ -11,9 +11,18 @@ let win = null, cargada = 0;
 const afuera = u => { if (vaAfuera(u)) shell.openExternal(u).catch(() => {}) };
 const abrir = () => win.loadURL(INICIO).catch(() => {}); // el fallo se atiende en did-fail-load
 
+// La app ocupa toda la ventana: los botones de minimizar, agrandar y cerrar son los de Windows, dibujados sobre la app.
+const ALTO = 44, botones = oscuro => ({ color: '#00000000', symbolColor: oscuro ? '#ffffff' : '#1c1c1e', height: ALTO });
+
+// Se recuerda si la app quedó en claro o en oscuro, para abrir ya con ese color.
+const notaTema = () => path.join(app.getPath('userData'), 'tema.txt');
+const ultimoTema = () => { try { return fs.readFileSync(notaTema(), 'utf8') === 'oscuro' } catch { return nativeTheme.shouldUseDarkColors } };
+
 function crear() {
+  const oscuro = ultimoTema(); nativeTheme.themeSource = oscuro ? 'dark' : 'light'; // solo mientras se ve el logo
   win = new BrowserWindow({
-    width: 1200, height: 820, minWidth: 380, minHeight: 500, backgroundColor: '#12141b', title: 'Radar musical', autoHideMenuBar: true,
+    width: 1200, height: 820, minWidth: 380, minHeight: 500, backgroundColor: oscuro ? '#000000' : '#f2f2f7', title: 'Radar musical', autoHideMenuBar: true,
+    titleBarStyle: 'hidden', titleBarOverlay: botones(oscuro),
     webPreferences: { preload: path.join(__dirname, 'puente.js'), nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, devTools: !app.isPackaged }
   });
   const w = win.webContents;
@@ -26,7 +35,9 @@ function crear() {
   // Si quedó abierta muchas horas, al volver a mirarla trae lo último.
   win.on('focus', () => { if (cargada && Date.now() - cargada > 6 * HORA) { cargada = Date.now(); w.reload() } });
   win.on('closed', () => { win = null });
-  abrir();
+  // Primero el logo, que está en el programa y aparece al instante; la página lo sigue mostrando hasta tener los datos.
+  win.loadFile(path.join(__dirname, 'inicio.html')).catch(() => {}).then(() => { if (win) abrir() });
+  w.on('did-navigate', (_e, u) => { if (!u.endsWith('/inicio.html')) nativeTheme.themeSource = 'system' });
 }
 
 let act = null;
@@ -41,10 +52,14 @@ const permitido = e => !!win && e.senderFrame === win.webContents.mainFrame && e
 ipcMain.handle('act:estado', e => permitido(e) ? act?.estado() ?? null : null);
 for (const k of ['buscar', 'descargar', 'instalar']) ipcMain.handle('act:' + k, e => { if (permitido(e)) act?.[k](true) });
 
+// La página avisa si está en claro o en oscuro, para que los botones se lean.
+ipcMain.on('ventana:tema', (e, oscuro) => { if (!permitido(e) || typeof oscuro !== 'boolean') return; try { win.setTitleBarOverlay(botones(oscuro)); win.setBackgroundColor(oscuro ? '#000000' : '#f2f2f7'); fs.writeFile(notaTema(), oscuro ? 'oscuro' : 'claro', () => {}) } catch {} });
+
 function probar() {
   setTimeout(() => app.exit(4), 60000);
   const w = win.webContents;
   w.on('did-finish-load', async () => {
+    if (w.getURL().endsWith('/inicio.html')) return;
     if (!esPropia(w.getURL())) return app.exit(3);
     for (let i = 0; i < 25; i++) { await new Promise(r => setTimeout(r, 1000)); if (await w.executeJavaScript("/Datos del/.test(document.getElementById('res')?.textContent || '')").catch(() => false)) return app.exit(0) }
     app.exit(5);

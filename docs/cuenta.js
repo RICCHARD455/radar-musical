@@ -23,7 +23,7 @@ const Cuenta = (() => {
     });
   }
   async function datos(ruta, o) { try { return await pedir('/rest/v1/' + ruta, { ...o, t: await llave() }) } catch (e) { if (e.e !== 401) throw e; return pedir('/rest/v1/' + ruta, { ...o, t: await llave(true) }) } }
-  const vuelta = () => '?redirect_to=' + encodeURIComponent(location.origin + location.pathname);
+  const vuelta = () => '?redirect_to=' + encodeURIComponent(window.radarMovil?.web || location.origin + location.pathname);
   return {
     sesion: leer,
     avisos: (f, b) => pedir('/rest/v1/rpc/' + f, { b }),

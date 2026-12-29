@@ -59,6 +59,14 @@ Agentes automáticos (`recolector/motor.mjs`), cada uno con una tarea: estrenos,
 - **Fechas:** `recolector/fechas.mjs` compara iTunes con MusicBrainz y, si no coinciden, con Deezer. Las verificadas a mano están en `docs/data/fechas.json`.
 - **Avisos al celular:** en Supabase, pegá `supabase/avisos.sql` en SQL Editor. Después, en GitHub, guardá la llave secreta de Supabase en **Settings > Secrets and variables > Actions** con el nombre `SUPABASE_SECRETA`. No la escribas en ningún archivo.
 
+## Apps para App Store y Google Play
+
+La carpeta `movil/` arma las dos apps con Capacitor a partir de la misma página. `movil.yml` (en Actions, “Crear las apps de Android y iPhone”) genera un APK para probar en un celular Android y comprueba que la de iPhone compile. Con los secretos `ANDROID_LLAVE` (el archivo `.jks` en base64, con alias `radar`) y `ANDROID_CLAVE`, arma también el paquete firmado para Google Play. Los proyectos de Android y iPhone no se guardan: se generan cada vez con `npm run armar`.
+
+- El identificador es `io.github.ricchard455.radarmusical`. Después de publicar no se puede cambiar.
+- En Supabase, corré `supabase/borrar.sql`: las dos tiendas exigen poder borrar la cuenta desde la app.
+- La política de privacidad es `docs/privacidad.html`.
+
 ## Límites
 
 - `docs/data/radar.json` trae datos reales del 23/12/2026, leídos una vez. La primera actualización los reemplaza.

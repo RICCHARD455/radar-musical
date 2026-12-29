@@ -1,3 +1,7 @@
 docs/data/paises/
 node_modules/
 escritorio/dist/
+movil/www/
+movil/android/
+movil/ios/
+node_modules/
