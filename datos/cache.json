@@ -1973,7 +1973,8 @@
   "nick cave": 3691438,
   "cetu javu": 157647712,
   "adriano celentano": 16346483,
-  "el prieto": 409085536
+  "el prieto": 409085536,
+  "trap capos": 1362352212
  },
  "seguidos": {
   "1208": "1208",
@@ -2437,7 +2438,12 @@
   "cetu javu": "Cetu Javu",
   "foster the people": "Foster the People",
   "adriano celentano": "Adriano Celentano",
-  "el prieto": "El Prieto"
+  "el prieto": "El Prieto",
+  "kings of leon": "Kings of Leon",
+  "lewis capaldi": "Lewis Capaldi",
+  "trap capos": "Trap Capos",
+  "one direction": "One Direction",
+  "tom odell": "Tom Odell"
  },
  "fotos": {
   "0PjgMYH2gUExosQEpz9DsY": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e8eb0d62e5006e77a94635d9",
@@ -2887,7 +2893,11 @@
   "6s2wpWPFPAgKg2LXxi1Oee": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026a68798b2ac41fde44823eb5",
   "3ZhV3K4tmdYofyLKPS5KqF": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0285a09efa7b28fd0715932d1d",
   "271Pz4W7ZZTIJKHvf9PI4x": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0206293742682cde71aaf0a98d",
-  "42qNWdLKCI41S4uzfamhFM": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026173e498401502583046f42c"
+  "42qNWdLKCI41S4uzfamhFM": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026173e498401502583046f42c",
+  "02v8THMbfueHaN1vp6rkvE": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02bdc7a0484a594f13048268c5",
+  "2EjXfH91m7f8HiJN1yQg97": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027845f74d6db14b400fa61cd3",
+  "2rnvFmtBu8L32HcFXgBf9F": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0277ecc981b6490db46a2aecae",
+  "3w1h7uNU1Dfk2tOaHiIGat": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0258f920f157b29869020a0f0d"
  },
  "sinMuestra": {
   "que lloro la pregunta como estas te vas|la juntada de los artistas": "2026-12-26",
@@ -2912,6 +2922,7 @@
   "sornero|blessd": "2026-12-28",
   "asi fue|esto es fa": "2026-12-28",
   "체포하겠어|illit": "2026-12-28",
-  "in 09|ter pri sam": "2026-12-28"
+  "in 09|ter pri sam": "2026-12-28",
+  "mirame|blessd": "2026-12-29"
  }
 }
