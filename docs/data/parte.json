@@ -1,19 +1,13 @@
 {
- "dia": "2026-12-28",
+ "dia": "2026-12-29",
  "destacados": [
-  "102 estrenos nuevos: Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis) (DG e Batidão Stronda), uni (Doja Cat), Waterloo (Ashley Park), De enero a enero (Version Caporal) (Tambó Tambó) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
+  "39 estrenos nuevos: uni (Doja Cat), Waterloo (Ashley Park), De enero a enero (Version Caporal) (Tambó Tambó), Lo Que Tiraste Al Viento / Quien No Tuvo Un Amante (Grupo Trinidad) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA).",
   "Los que más subieron: en la cara (En Vivo) (Olivia Wald) +62, OA TA TA (Callejero Fino) +57, Piel (Tiago PZK) +52.",
   "Clásicos que suben: Amor Clasificado (Rodrigo), Paisaje (Gilda), Una Calle Nos Separa (Néstor En Bloque)."
  ],
  "fallas": [],
  "estrenos": [
-  {
-   "t": "Resenha 081 (feat. Sofia Reis, Camila Miranda, Mc Don Juan, Mc Mari, Davi Motta, Iguzin, DLIMA7, J. Eskine, Luan Pereira, Iguinho e Lulinha, Vitor Fernandes, Du Love & Mc Elvis)",
-   "a": "DG e Batidão Stronda, MC Livinho, João Gomes & Tarcísio do Acordeon",
-   "g": "Otros",
-   "f": "2026-12-23"
-  },
   {
    "t": "uni",
    "a": "Doja Cat",
@@ -35,25 +29,23 @@
    "ar": 1
   },
   {
-   "t": "Layers 1",
-   "a": "Ariel Rodz, Franco Cinelli, Jorge Savoretti & Ronan Portela",
-   "g": "Minimal",
-   "f": "2026-12-23",
-   "ar": 1
-  },
-  {
-   "t": "Speziale Spaziale (Ronan Portela Remix) [Edit]",
-   "a": "Jorge Savoretti & Ronan Portela",
-   "g": "Minimal",
-   "f": "2026-12-23",
-   "ar": 1
-  },
-  {
    "t": "Lo Que Tiraste Al Viento / Quien No Tuvo Un Amante",
    "a": "Grupo Trinidad & El Combo 10",
    "g": "Cumbia",
    "f": "2026-12-18",
    "ar": 1
+  },
+  {
+   "t": "her (from her pov) (feat. salem ilese & Taylor Felt)",
+   "a": "JVKE",
+   "g": "Pop",
+   "f": "2026-12-29"
+  },
+  {
+   "t": "So Good (feat. Kuuda) [Chinonegro Remix]",
+   "a": "CamelPhat & Josh Gigante",
+   "g": "Melodic techno",
+   "f": "2026-12-29"
   },
   {
    "t": "Kitni Hasrat Hai Humein (Trending Version)",
@@ -104,45 +96,9 @@
    "f": "2026-12-27"
   },
   {
-   "t": "Alone - in Unity",
-   "a": "Alan Walker",
-   "g": "Pop",
-   "f": "2026-12-27"
-  },
-  {
    "t": "Altos Prints na Mente",
    "a": "DG e Batidão Stronda, Luan Pereira & DLIMA7",
    "g": "Brasileña",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Dai Dai (Spanish Version Rvssian Remix) [feat. Burna Boy]",
-   "a": "Shakira & Rvssian",
-   "g": "Pop",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Do Dil Mil Rahe Hai (Trending Version)",
-   "a": "Kumar Sanu, Nadeem - Shravan & Anand Bakshi",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Le petit cours de baoulé (feat. Reine Ablaa)",
-   "a": "Le Prince d'Eredou",
-   "g": "Músicas del mundo",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "loin",
-   "a": "keraconstantine",
-   "g": "Trap y rap",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Nee Chirunavvu (From \"King 100\")",
-   "a": "Devi Sri Prasad, Shankar Mahadevan, Haripriya & Ramajogayya Sastry",
-   "g": "Árabe, India y Turquía",
    "f": "2026-12-27"
   },
   {
@@ -152,69 +108,9 @@
    "f": "2026-12-27"
   },
   {
-   "t": "Resenha Que Faltava (feat. Ws Do Piseiro, DJ DAVI DOGDOG, MC TH & MC Gibi)",
-   "a": "MC Ryan SP, Nego Trufa, MC Fioti & MC Delux",
-   "g": "Latina",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "The World of MONSTER",
-   "a": "Vishal Mishra",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Wo Ladki - KING Version (From \"KING\")",
-   "a": "Sachin-Jigar, Anu Malik, Javed Akhtar, Abhijeet Bhattacharya & Rana Majumdar",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Everybody Loves a Mixtape, Vol. 19: Covers",
-   "a": "Fatboy Slim",
-   "g": "Electro y breakbeat",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Everybody Loves A Mixtape, Vol. 19: Covers (DJ Mix)",
-   "a": "Fatboy Slim",
-   "g": "Electro y breakbeat",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "From the Vault (Volume 2)",
-   "a": "Da Tweekaz",
-   "g": "Hardstyle y hardcore",
-   "f": "2026-12-25"
-  },
-  {
    "t": "FYHTOP50 - Find Your Harmony Top 50 2026",
    "a": "Andrew Rayel",
    "g": "Trance",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Out the Blue (feat. Alice Gold) [Remix] / Functions On The Low 2026 (Mixed)",
-   "a": "Sub Focus, XTC, Ruff Sqwad & ATMOS",
-   "g": "Drum and bass",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Sub Culture 2026",
-   "a": "Sub Focus",
-   "g": "Drum and bass",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Sub Culture 2026 (DJ Mix)",
-   "a": "Sub Focus",
-   "g": "Drum and bass",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Ze Yade Man Nemiravad",
-   "a": "Sarvin & Hoomankhoshnoodi",
-   "g": "Pop",
    "f": "2026-12-25"
   },
   {
@@ -248,10 +144,106 @@
    "f": "2026-12-24"
   },
   {
-   "t": "Year in Review 2026 (DJ Mix)",
-   "a": "Markus Schulz",
-   "g": "Trance",
-   "f": "2026-12-24"
+   "t": "Deep House",
+   "a": "Imael Angel",
+   "g": "Latin house y guaracha",
+   "f": "2026-12-23"
+  },
+  {
+   "t": "Deep House Bad Times",
+   "a": "Imael Angel",
+   "g": "Latin house y guaracha",
+   "f": "2026-12-21"
+  },
+  {
+   "t": "Often",
+   "a": "Miroa",
+   "g": "Ambient e instrumental",
+   "f": "2026-12-20"
+  },
+  {
+   "t": "Bass Hook",
+   "a": "Imael Angel",
+   "g": "Latin house y guaracha",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "BOROKO KENG 2",
+   "a": "Mellow & Sleazy",
+   "g": "Amapiano y gqom",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Lone Whitethorn (feat. Anna B Savage) [Steven Wilson Remix]",
+   "a": "Orbital",
+   "g": "Rave y acid house",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Lone Whitethorn (Steven Wilson remix)",
+   "a": "Orbital",
+   "g": "Rave y acid house",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "You See This Clip (feat. NLE Choppa)",
+   "a": "logan uncharted",
+   "g": "Trap y rap",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Beats in Space 233: Hot Chip",
+   "a": "Hot Chip",
+   "g": "Synthpop",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Beats In Space 233: Hot Chip (DJ Mix)",
+   "a": "Hot Chip",
+   "g": "Synthpop",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Farlands",
+   "a": "Tim Reaper",
+   "g": "Jungle y breakcore",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Farlands EP",
+   "a": "Tim Reaper",
+   "g": "Jungle y breakcore",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "First Ever",
+   "a": "Rito Riba & Siddhant Kaushal",
+   "g": "Músicas del mundo",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Sure Gets Old",
+   "a": "glaive",
+   "g": "Hyperpop",
+   "f": "2026-12-17"
+  },
+  {
+   "t": "Perreo Cumbianchero (feat. Lezcano Alan)",
+   "a": "1emanuel",
+   "g": "Salsa y tropical",
+   "f": "2026-12-16"
+  },
+  {
+   "t": "AHOM live",
+   "a": "Apparat",
+   "g": "IDM y ambient",
+   "f": "2026-12-15"
+  },
+  {
+   "t": "How to Get Sex on Social Media?",
+   "a": "Bhaskar",
+   "g": "Slap house y brazilian bass",
+   "f": "2026-12-15"
   }
  ],
  "top": [
@@ -264,15 +256,15 @@
    "sube": 23
   },
   {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
+   "t": "Sexo Nama (feat. De La Rose)",
+   "a": "Anuel AA, De La Rose",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
   },
   {
-   "t": "Sexo Nama (feat. De La Rose)",
-   "a": "Anuel AA, De La Rose",
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
