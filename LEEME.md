@@ -77,6 +77,6 @@ La carpeta `movil/` arma las dos apps con Capacitor a partir de la misma página
 
 El código QR se dibuja con [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) de Kazuhiko Arase (licencia MIT).
 
-## Mashups e historias (desde la 1.9.0)
+## Combinar, mashups e historias (desde la 1.9.0)
 
-En Mis listas. `docs/mezclar.js` tiene las cuentas: qué canción va encima de otra, las historias (`ARCOS`), las familias de palabras y la lectura de lo que se escribe en el buscador. `docs/data/palabras.json` guarda hasta 12 palabras sueltas por canción, nunca la letra; el recolector lo completa de a unas 500 canciones por vuelta.
+En DJ, pestaña Combinar. “Frases” compara las letras en el dispositivo (LRCLIB, de a una y con pausa) y no las guarda. `docs/mezclar.js` tiene las cuentas: qué canción va encima de otra, las historias (`ARCOS`), las familias de palabras y la lectura de lo que se escribe en el buscador. `docs/data/palabras.json` guarda hasta 12 palabras sueltas por canción, nunca la letra; el recolector lo completa de a unas 500 canciones por vuelta.

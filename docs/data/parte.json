@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-30",
  "destacados": [
-  "63 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MoneyMan (Beny Jr), MeloMiel (Beny Jr) y más.",
+  "71 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MoneyMan (Beny Jr), MeloMiel (Beny Jr) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: La Diabla (DesaKTa2) +89, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, No Puedo Fingirlo (Ulises Bueno) +38.",
   "Clásicos que suben: Amores Como el Nuestro (Los Charros), Voy a Olvidarme de Mí (Mário Luis), Vine Hasta Aquí (Los Piojos)."
@@ -39,16 +39,68 @@
    "f": "2026-12-29"
   },
   {
+   "t": "HEMDI",
+   "a": "Beny Jr",
+   "g": "Trap y rap",
+   "f": "2026-12-29"
+  },
+  {
    "t": "Pinky Secreto",
    "a": "Beny Jr",
    "g": "Trap y rap",
    "f": "2026-12-29"
   },
   {
-   "t": "HEMDI",
+   "t": "Gucci",
    "a": "Beny Jr",
    "g": "Trap y rap",
    "f": "2026-12-29"
+  },
+  {
+   "t": "Dualingo",
+   "a": "Feid & Álvaro Díaz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Iluminará / Y Ahora Te Vas (Arena Buenos Aires 2026)",
+   "a": "La K'onga & El Mago Y La Nueva",
+   "g": "Cuarteto",
+   "f": "2026-12-30",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Inquebrantable",
+   "a": "Ulises Bueno",
+   "g": "Cuarteto",
+   "f": "2026-12-30",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Sin Limites",
+   "a": "DesaKTa2",
+   "g": "Cuarteto",
+   "f": "2026-12-30",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "Todas Mis Versiones",
+   "a": "Valentina Márquez",
+   "g": "Cuarteto",
+   "f": "2026-12-30",
+   "ar": 1,
+   "cba": 1
+  },
+  {
+   "t": "X Siempre",
+   "a": "Simon Aguirre",
+   "g": "Cuarteto",
+   "f": "2026-12-30",
+   "ar": 1,
+   "cba": 1
   },
   {
    "t": "Veinte Veintiséis",
@@ -228,48 +280,6 @@
    "a": "Lata Mangeshkar, Kumar Sanu, Nusrat Fateh Ali Khan & Anand Bakshi",
    "g": "Árabe, India y Turquía",
    "f": "2026-12-30"
-  },
-  {
-   "t": "Emraan Hashmi Mashup",
-   "a": "Mithoon, Shilpa Rao, Harshit Saxena, Shafaqat Ali, Armaan Malik, Himesh Reshammiya, Tulsi Kumar, Mohit Chauhan, KK, Sunidhi Chauhan, Arijit Singh & Antara Mitra",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "Fin d’année",
-   "a": "Rhk & MK",
-   "g": "Trap y rap",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "FSOE 995 - Future Sound of Egypt Episode 995",
-   "a": "Aly & Fila, Aly & Fila FSOE Radio & Future Sound of Egypt",
-   "g": "House",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "New Year Party Non-Stop Mashup 2026",
-   "a": "Arijit Singh, Nikhita Gandhi, Meet Bros, Neeraj Shridhar, Tulsi Kumar, Shilpa Rao, Sachet Tandon, Mitraz, Badshah, Aastha, Yo Yo Honey Singh, Simar Kaur, Himesh Reshammiya, Kamaal Khan, Mika Singh, Shefali Alvares, Amar Jalal, IP Singh, Yohani, Harjot Kaur, Mellow D, Bob, Javed Bashir, Nandini Srikar & Shekhar Ravjiani",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "Prince Theme (From \"KING\")",
-   "a": "Anirudh Ravichander & Heisenberg",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "Rehja Re 2.0 (From \"Golmaal 5\")",
-   "a": "Vishal & Shekhar, Tanishk Bagchi, Javed Ali & Kumaar",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "South West North East (Spijt Komt Later)",
-   "a": "Isabèl Usher, Armin van Buuren & EV",
-   "g": "Trance",
-   "f": "2026-12-30"
   }
  ],
  "top": [
@@ -296,19 +306,19 @@
    "ar": 1
   },
   {
-   "t": "Las mas bonitas son p#tas",
-   "a": "Anuel AA",
-   "g": "Trap y rap",
-   "f": "2026-06-26",
-   "ar": 1
-  },
-  {
    "t": "BbY WOW",
    "a": "KAROL G, Judeline & rusowsky",
    "g": "Reggaetón y urbano",
    "f": "2026-08-05",
    "ar": 1,
    "sube": 3
+  },
+  {
+   "t": "Las mas bonitas son p#tas",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-06-26",
+   "ar": 1
   },
   {
    "t": "Amanece",
@@ -339,10 +349,10 @@
    "ar": 1
   },
   {
-   "t": "Te Imagino",
-   "a": "Myke Towers",
-   "g": "Reggaetón y urbano",
-   "f": "2026-10-21",
+   "t": "Se Toco El T#tito Con Mi Gl*ck",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-11-20",
    "ar": 1
   }
  ],

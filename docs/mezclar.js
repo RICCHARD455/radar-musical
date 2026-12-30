@@ -54,6 +54,10 @@ const Mezclar = (() => {
   // La misma canción suele estar en varias ediciones: queda la primera.
   const sinRepetir = (l, tope = Infinity) => { const ya = new Set(), A = {}; return l.filter(({ f }) => { const a = pl(f.ar.split(/,|&/)[0]), k = nucleo(f.ti) + '|' + a; if (ya.has(k) || (A[a] || 0) >= tope) return false; ya.add(k); A[a] = (A[a] || 0) + 1; return true }) };
 
+  // Que un cuarteto no traiga primero country: suma si son del mismo género o, al menos, del mismo mundo (latino o no).
+  const LATINO = /Cuarteto|Cumbia|RKT|Cachengue|Regga|[Ll]atin|Folklore|Tango|nacional|mexicano|Bachata|Salsa|Merengue|Vallenato|Bolero|Flamenco/;
+  const afin = (a, b) => !a.g || !b.g ? 0 : a.g === b.g ? 16 : LATINO.test(a.g) === LATINO.test(b.g) ? 9 : 0;
+
   /* Mashup: tonalidad y tempo mandan; el resto ordena. */
   function mashups(base, pool, { max = 100, margen = .08 } = {}) {
     if (!base.c || !base.b) return []; const sal = [], yo = nucleo(base.ti);
@@ -65,9 +69,58 @@ const Mezclar = (() => {
       const h = (base.h || []).filter(x => f.h?.includes(x)), w = enComun(base, f).slice(0, 2);
       if (h.length) { p += 10; por.push(`las dos hablan de ${h.join(' y ').toLowerCase()}`) }
       if (w.length) { p += 8; por.push(`comparten “${w.join('” y “')}”`) }
-      p += f.p || 0; sal.push({ f, p: Math.round(Math.min(100, p)), por });
+      p += (f.p || 0) + afin(base, f); sal.push({ f, p: Math.round(Math.min(100, p / 1.12)), por });
     }
     return sinRepetir(sal.sort((a, b) => b.p - a.p || (b.f.p || 0) - (a.f.p || 0)), 3).slice(0, max);
+  }
+
+  /* Por tonalidad: cada tipo de pase dice para qué sirve. El golpe de energía sube uno o dos semitonos: no se superpone, se entra de golpe. */
+  const PASES = { larga: 'Mezcla larga', animo: 'Cambia el ánimo', golpe: 'Golpe de energía' };
+  function pase(a, b) {
+    const d = (num(b) - num(a) + 12) % 12; if (a.slice(-1) !== b.slice(-1)) return d ? null : { t: 'animo', p: 33, txt: `${b}: mismo número, ${b.endsWith('B') ? 'se pone más alegre' : 'se pone más oscura'}` };
+    return d === 0 ? { t: 'larga', p: 42, txt: `${b}: misma tonalidad, podés superponerlas` } : d === 1 ? { t: 'larga', p: 37, txt: `${b}: vecina, sube apenas` } : d === 11 ? { t: 'larga', p: 35, txt: `${b}: vecina, baja apenas` } : d === 7 ? { t: 'golpe', p: 32, txt: `${b}: sube un semitono, entrá con un corte` } : d === 2 ? { t: 'golpe', p: 31, txt: `${b}: sube un tono, entrá con un corte` } : null;
+  }
+  function porTono(base, pool, { tipo = '', max = 150, margen = .08 } = {}) {
+    if (!base.c || !base.b) return []; const sal = [], yo = nucleo(base.ti);
+    for (const f of pool) {
+      if (f.k === base.k || !f.c || !f.b) continue; const s = pase(base.c, f.c); if (!s || (tipo && s.t !== tipo)) continue; const t = tempo(base.b, f.b); if (Math.abs(t.x) > margen || nucleo(f.ti) === yo) continue;
+      // En el golpe conviene que la que entra sea igual de intensa o más.
+      const n = base.n && f.n ? (s.t === 'golpe' ? (f.n >= base.n ? 10 : -8) : Math.max(0, 9 - 4 * Math.abs(base.n - f.n))) : 0;
+      sal.push({ f, tipo: s.t, p: s.p + 27 * (1 - Math.abs(t.x) / margen) - (t.k === 1 ? 0 : 5) + n + (f.p || 0) * 2 + afin(base, f) * 1.3, por: [s.txt, textoTempo(base.b, f.b, t)] });
+    }
+    return sinRepetir(sal.sort((a, b) => b.p - a.p), 3).slice(0, max);
+  }
+  // Una línea sobre cómo se llevan dos canciones, aunque no combinen.
+  function llevarse(a, b) { if (!a.c || !a.b || !b.c || !b.b) return { p: 0, por: ['sin tonalidad o BPM medidos'] }; const h = armonia(a.c, b.c), t = tempo(a.b, b.b), ok = Math.abs(t.x) <= .08; return { p: (h ? h.p : 0) + (ok ? 27 * (1 - Math.abs(t.x) / .08) : 0), ok: !!h && ok, por: [h ? h.txt : `${b.c}: no combina con ${a.c}, usala solo con un corte`, ok ? textoTempo(a.b, b.b, t) : `${b.b} BPM: tempo muy distinto`] } }
+  // Por palabra clave: las del título y las de la letra de tu canción, y las que significan lo mismo.
+  function porClave(base, pool, { max = 150, armonica = true } = {}) {
+    const D = new Map(), yo = nucleo(base.ti), sal = []; for (const [l, p] of [[significa(base.ti), 3], [base.w || [], 1.6]]) for (const w of l) { if (!(D.get(w)?.[1] >= p)) D.set(w, [w, p]); for (const y of familia(w)) if (!D.has(y)) D.set(y, [w, p * .7]) }
+    if (!D.size) return [];
+    for (const f of pool) {
+      if (f.k === base.k) continue; const H = new Map(), ver = (w, x, donde) => { const d = D.get(w); if (d && !(H.get(d[0])?.p >= d[1] * x)) H.set(d[0], { p: d[1] * x, txt: `“${w}” ${donde}` }) };
+      for (const w of pl(f.ti).split(' ')) ver(w, 1, 'en el título'); if (f.w) for (const w of f.w) ver(w, .7, 'en la letra');
+      if (!H.size) continue; const j = llevarse(base, f); if ((armonica && !j.ok) || nucleo(f.ti) === yo) continue;
+      const V = [...H.values()].sort((a, b) => b.p - a.p); sal.push({ f, claves: V.slice(0, 3).map(x => x.txt), p: V.reduce((s, x) => s + x.p, 0) * 12 + j.p * .7 + (f.p || 0) * 2 + afin(base, f), por: j.por });
+    }
+    return sinRepetir(sal.sort((a, b) => b.p - a.p), 3).slice(0, max);
+  }
+
+  /* Por frases: compara dos letras y busca las que cantan igual, con el segundo en que las canta cada una. La letra se usa en el momento y no se guarda. */
+  function lineas(r) {
+    const partir = (s, x) => { const c = x.replace(/[([][^)\]]*[)\]]/g, ' ').split(/[^\p{L}\p{N}'’]+/u).filter(Boolean); return { s, c, w: c.map(y => pl(y).replace(/ /g, '')) } };
+    if (typeof r?.syncedLyrics === 'string' && /\[\d+:\d/.test(r.syncedLyrics)) return r.syncedLyrics.split('\n').map(l => /^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)$/.exec(l)).filter(m => m && m[3].trim()).map(m => partir(+m[1] * 60 + +m[2], m[3]));
+    return String(r?.plainLyrics || '').split('\n').filter(l => l.trim()).map(l => partir(null, l));
+  }
+  const RELLENO = /^(oh+|ah+|eh+|uh+|yeah|yeh|ye|hey|la|na|ay|uoh|woh|baby|bebe|mami|papi)$/;
+  function frases(A, B, tope = 3) {
+    const G = L => { const m = new Map(); for (const l of L) for (let n = 1; n <= 5; n++) for (let i = 0; i + n <= l.w.length; i++) { const k = l.w.slice(i, i + n).join(' '), x = m.get(k); if (x) { x.v++; x.ult = l.s } else m.set(k, { n, v: 1, pri: l.s, ult: l.s, txt: l.c.slice(i, i + n).join(' ').toLowerCase() }) } return m };
+    const a = G(A), b = G(B), sal = [];
+    for (const [k, x] of a) {
+      const y = b.get(k); if (!y) continue; const w = k.split(' '), u = w.filter(z => z.length > 3 && !VACIAS.has(z) && !RELLENO.test(z)), h = w.filter(z => !RELLENO.test(z)).length;
+      if (!u.length || h < Math.min(2, x.n) || (x.n === 1 && (x.v < 2 || y.v < 2))) continue;
+      sal.push({ k, n: x.n, txt: x.txt, a: x.ult, b: y.pri, p: x.n * 10 + u.length * 4 + Math.min(4, x.v) + Math.min(4, y.v) });
+    }
+    const q = []; for (const x of sal.sort((x, y) => y.p - x.p)) if (!q.some(y => (' ' + y.k + ' ').includes(' ' + x.k + ' '))) q.push(x); return q.slice(0, tope);
   }
 
   /* Historias: cada arco es una lista de escenas, y cada escena dice de qué tienen que hablar las canciones. */
@@ -87,8 +140,8 @@ const Mezclar = (() => {
     const w = enComun(a, b)[0]; if (w) { p += 7; por.push(`comparten “${w}”`) }
     return { p, por, suave: !!d && x <= .06 };
   }
-  function historia(pool, { arco = 'amor', cuantas = 12, base = null, azar = Math.random } = {}) {
-    const E = ARCOS[arco] ? ARCOS[arco][1] : [[arco, arco]], de = {}, n = Math.max(cuantas, E.length);
+  function historia(pool, { arco = 'amor', cuantas = 12, base = null, azar = Math.random, cand = null } = {}) {
+    const E = cand ? [['', '*']] : ARCOS[arco] ? ARCOS[arco][1] : [[arco, arco]], de = cand ? { '*': cand } : {}, n = Math.max(cuantas, E.length);
     for (const [, h] of E) de[h] ??= sinRepetir(pool.filter(f => f.c && f.b && f.h?.includes(h) && f.k !== base?.k).map(f => ({ f, p: (f.p || 0) * 5 + (f.hl ? 9 : 0) + (f.h[0] === h ? 5 : 0) + azar() * 16 })).sort((a, b) => b.p - a.p)).slice(0, 350);
     // Se siguen a la vez los 14 mejores caminos, para no quedar encerrado en una tonalidad sin salida.
     let H = [{ l: base ? [{ f: base, por: ['tu canción'], esc: 'Arranca con', suave: true }] : [], p: 0, ya: new Set(base ? [nucleo(base.ti)] : []), A: {} }];
@@ -101,6 +154,19 @@ const Mezclar = (() => {
       const nuevo = new Set(); H = S.sort((x, y) => y[1].p - x[1].p).filter(([, x]) => { const k = x.f.k; if (nuevo.has(k)) return false; nuevo.add(k); return true }).slice(0, 14).map(([c, x, esc, h]) => ({ l: [...c.l, { f: x.f, por: x.s.por, suave: x.s.suave, esc, h }], p: x.p, ya: new Set([...c.ya, nucleo(x.f.ti)]), A: { ...c.A, [x.a]: (c.A[x.a] || 0) + 1 } }));
     }
     return H[0].l;
+  }
+
+  // Una palabra y sale la mezcla: las canciones que la dicen, en el orden en que mejor se pasa de una a otra.
+  function mezclaPalabra(palabra, pool, { cuantas = 10, azar = Math.random } = {}) {
+    const l = porPalabra(palabra, pool.filter(f => f.c && f.b), { max: 260 }), de = new Map(l.map(x => [x.f.k, x.por]));
+    return historia([], { cand: l.map(x => ({ f: x.f, p: x.p + azar() * 14 })), cuantas }).map(x => ({ ...x, donde: de.get(x.f.k) }));
+  }
+  // Con qué pase conviene ir de una a otra, y cuántos semitonos mover la segunda.
+  function tipoPase(a, b) {
+    const t = tempo(a.b, b.b), ok = t && Math.abs(t.x) <= .08, h = armonia(a.c, b.c); if (!ok) return { tipo: 'corte', semi: 0, txt: 'Corte con eco: los tempos son distintos' };
+    if (h && !h.semi) return { tipo: 'larga', semi: 0, txt: 'Mezcla larga: 16 golpes juntas, y a la mitad cambiás los graves' };
+    const p = a.c && b.c ? pase(a.c, b.c) : null; if (p?.t === 'golpe') return { tipo: 'corte', semi: 0, txt: 'Golpe de energía: cortá con eco y entrá arriba' };
+    return h ? { tipo: 'larga', semi: h.semi, txt: `Mezcla larga, con la segunda ${h.semi > 0 ? 'subida' : 'bajada'} un semitono` } : { tipo: 'corte', semi: 0, txt: 'Corte con eco: las tonalidades chocan' };
   }
 
   /* Búsqueda por texto: entiende palabras en cualquier orden, sin tildes, con errores de tipeo, año, década, BPM, tonalidad y género. */
@@ -140,6 +206,6 @@ const Mezclar = (() => {
     if (!enT && !enA) return q.pal.every(p => tx.includes(` ${p} `)) ? 95 : 35;
     return enA && (` ${a} `).includes(` ${f} `) ? 84 : enA && (' ' + a).includes(' ' + f) ? 78 : t.startsWith(f) ? 72 : enT ? 58 : 50;
   }
-  return { pl, nucleo, deTitulo, directa, armonia, tempo, familia, porPalabra, mashups, historia, paso, ARCOS, TEMAS, leer, texto, tiene, corrector, puntaje };
+  return { mezclaPalabra, tipoPase, afin, PASES, porTono, porClave, llevarse, lineas, frases, pl, nucleo, deTitulo, directa, armonia, tempo, familia, porPalabra, mashups, historia, paso, ARCOS, TEMAS, leer, texto, tiene, corrector, puntaje };
 })();
 if (typeof module === 'object') module.exports = Mezclar;

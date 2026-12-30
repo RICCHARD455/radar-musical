@@ -51,16 +51,20 @@ const Tono = (() => {
   function acomodar(b, g) { const c = centro(g); if (!(b > 0)) return 0; if (c) { while (b > c * 1.47) b /= 2; while (b < c * .7) b *= 2 } else if (b >= 176 && !RAPIDOS.test(g || '')) b /= 2; else if (b < 58) b *= 2; return Math.round(b) }
   const medir = (d, hz, g) => { const k = deMuestras(d, hz), b = pulso(d, hz, centro(g) || 112); return k || b ? { c: k?.c, b: b ? Math.round(b) : 0 } : null };
   const pl = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[([].*$/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  async function detectar(t, pais = 'AR') {
+  // La muestra oficial de 30 segundos de esa canción.
+  async function muestra(t, pais = 'AR') {
     const ar = t.a.split(/,|&| feat/)[0].trim(), r = await fetch('https://itunes.apple.com/search?' + new URLSearchParams({ term: t.t.replace(/[([].*$/, '') + ' ' + ar, country: pais, media: 'music', entity: 'song', limit: 25 }));
     if (!r.ok) throw new Error('red');
     const x = (await r.json()).results.find(x => /^https:\/\/[\w.-]+\.apple\.com\//.test(x.previewUrl) && pl(x.artistName).includes(pl(ar)) && (pl(x.trackName) === pl(t.t) || pl(x.trackName).startsWith(pl(t.t) + ' ')));
-    if (!x) return null;
-    const a = await fetch(x.previewUrl); if (!a.ok) throw new Error('red');
+    return x?.previewUrl || null;
+  }
+  async function detectar(t, pais) {
+    const u = await muestra(t, pais); if (!u) return null;
+    const a = await fetch(u); if (!a.ok) throw new Error('red');
     const b = await new OfflineAudioContext(1, 1, 11025).decodeAudioData(await a.arrayBuffer()), d = new Float32Array(b.length);
     for (let c = 0; c < b.numberOfChannels; c++) { const y = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] += y[i] }
     return medir(d, b.sampleRate, t.g);
   }
-  return { detectar, medir, deMuestras, pulso, acomodar, centro, pl };
+  return { muestra, golpes, detectar, medir, deMuestras, pulso, acomodar, centro, pl };
 })();
 if (typeof module === 'object') module.exports = Tono;

@@ -36,3 +36,25 @@ test('búsqueda: palabras sueltas, año, BPM, tonalidad, género y errores de ti
 test('de la letra quedan solo palabras sueltas repetidas, sin el orden', () => {
   const p = palabrasDeLetra('Zorro noche zorro que que noche unica luna luna'); assert.deepEqual(p, ['luna', 'noche', 'zorro']); assert.ok(palabrasDeLetra(Array.from({ length: 40 }, (_, i) => ('pal' + String.fromCharCode(97 + i % 26) + 'x ').repeat(2)).join('')).length <= 12);
 });
+test('por tonalidad: tipos de pase y golpe de energía', () => {
+  const base = f('Base', 'A', '8A', 100), r = M.porTono(base, ['8A', '9A', '7A', '8B', '10A', '3A', '1A', '12B'].map(c => f('T' + c, 'Art' + c, c, 100)));
+  assert.deepEqual(Object.fromEntries(r.map(x => [x.f.c, x.tipo])), { '8A': 'larga', '9A': 'larga', '7A': 'larga', '8B': 'animo', '10A': 'golpe', '3A': 'golpe' });
+  assert.ok(M.porTono(base, r.map(x => x.f), { tipo: 'golpe' }).every(x => x.tipo === 'golpe')); assert.match(r.find(x => x.f.c === '3A').por[0], /semitono/);
+});
+test('a igual tonalidad y tempo, primero lo del mismo mundo', () => {
+  const g = (t, g) => f(t, t, '8A', 100, { g }), r = M.mashups(g('Base', 'Cuarteto'), [g('Uno', 'Country'), g('Dos', 'Cumbia'), g('Tres', 'Cuarteto')]); assert.deepEqual(r.map(x => x.f.ti), ['Tres', 'Dos', 'Uno']);
+});
+test('por palabra clave: título, letra y sinónimos, con o sin tonalidad', () => {
+  const b = f('Noche', 'A', '8A', 100, { w: ['fuego'] }), P = [f('Tonight', 'B', '8A', 100), f('Otra', 'C', '9A', 101, { w: ['fuego'] }), f('Noche larga', 'D', '2B', 140), f('Nada', 'E', '8A', 100)];
+  assert.deepEqual(M.porClave(b, P).map(x => x.f.ti).sort(), ['Otra', 'Tonight']); assert.equal(M.porClave(b, P, { armonica: false }).length, 3);
+});
+test('frases en común, con el minuto de cada una', () => {
+  const A = M.lineas({ syncedLyrics: '[00:10.00] zapallo verde\n[01:05.50] Hoy cruzo el puente rojo\n[02:41.00] cruzo el puente rojo\n[02:50.00]' }), B = M.lineas({ syncedLyrics: '[00:38.20] y cruzo el puente rojo otra vez\n[01:00.00] oh oh oh' });
+  const r = M.frases(A, B); assert.equal(r.length, 1); assert.deepEqual([r[0].txt, r[0].a, r[0].b], ['cruzo el puente rojo', 161, 38.2]);
+  assert.equal(M.frases(M.lineas({ plainLyrics: 'oh oh la la\nque no' }), M.lineas({ plainLyrics: 'oh oh la la\nque no' })).length, 0); assert.equal(M.frases(M.lineas({ plainLyrics: 'mesa azul' }), M.lineas({ plainLyrics: 'la mesa azul' }))[0].a, null); assert.deepEqual(M.lineas(null), []);
+});
+test('una palabra arma la mezcla en orden, y cada pase tiene su tipo', () => {
+  const P = Array.from({ length: 30 }, (_, i) => f(`Noche ${'abcdefghijklmnopqrstuvwxyzABCD'[i]}${i}`, 'Z' + i, (i % 12 + 1) + 'A', 96 + i % 6)); P.push(f('Sin medir noche', 'Q', '', 0), f('Otra cosa', 'R', '8A', 98));
+  const l = M.mezclaPalabra('noche', P, { cuantas: 8, azar: () => .5 }); assert.equal(l.length, 8); assert.ok(l.every(x => x.suave && /noche/i.test(x.f.ti) && x.donde[0] === 'en el título')); assert.deepEqual(M.mezclaPalabra('zzz', P), []);
+  const t = (c, b) => M.tipoPase(f('A', 'A', '8A', 100), f('B', 'B', c, b)); assert.equal(t('9A', 101).tipo, 'larga'); assert.equal(t('10A', 100).tipo, 'corte'); assert.equal(t('1A', 100).semi, 1); assert.equal(t('8A', 128).tipo, 'corte');
+});
