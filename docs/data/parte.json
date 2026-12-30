@@ -1,7 +1,7 @@
 {
  "dia": "2026-12-30",
  "destacados": [
-  "61 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MoneyMan (Beny Jr), MeloMiel (Beny Jr) y más.",
+  "63 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MoneyMan (Beny Jr), MeloMiel (Beny Jr) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: La Diabla (DesaKTa2) +89, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, No Puedo Fingirlo (Ulises Bueno) +38.",
   "Clásicos que suben: Amores Como el Nuestro (Los Charros), Voy a Olvidarme de Mí (Mário Luis), Vine Hasta Aquí (Los Piojos)."
@@ -164,9 +164,23 @@
    "ar": 1
   },
   {
+   "t": "Sal y Agua (Cover)",
+   "a": "Adrián y Los Dados Negros & Deborah Chauque",
+   "g": "Cumbia",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
    "t": "Tacuarembó",
    "a": "Salta La Banca",
    "g": "Rock nacional",
+   "f": "2026-12-24",
+   "ar": 1
+  },
+  {
+   "t": "Tpqefm",
+   "a": "El Sobrino",
+   "g": "RKT y turreo",
    "f": "2026-12-24",
    "ar": 1
   },
@@ -256,18 +270,6 @@
    "a": "Isabèl Usher, Armin van Buuren & EV",
    "g": "Trance",
    "f": "2026-12-30"
-  },
-  {
-   "t": "Tudo Na Faixa Silili (feat. TrapLaudo & DJ Kaioken)",
-   "a": "Mc Alan JR, Jojo Maronttinni, Mc GP & Mc Don Juan",
-   "g": "Brasileña",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "Club Remixes Selection, Vol. 8",
-   "a": "Giorgio Moroder",
-   "g": "Italo disco",
-   "f": "2026-12-29"
   }
  ],
  "top": [

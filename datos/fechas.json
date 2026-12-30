@@ -216,8 +216,8 @@
   "visto": "2026-12-23"
  },
  "loca|tan bionica": {
-  "fecha": "2010-01-01",
-  "visto": "2026-12-23"
+  "fecha": "2010",
+  "mb": "2026-12-30"
  },
  "obsesionario en la mayor|tan bionica": {
   "fecha": "2010",
@@ -232,8 +232,8 @@
   "visto": "2026-12-23"
  },
  "un osito de peluche de taiwan|los autenticos decadentes": {
-  "fecha": "2003-01-01",
-  "visto": "2026-12-23"
+  "fecha": "2003-11",
+  "mb": "2026-12-30"
  },
  "loser|tame impala": {
   "fecha": "2025-09-01",
@@ -695,8 +695,9 @@
  },
  "aprenderas a llorar|los palmeras": {
   "fecha": "2004-10-25",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "la noche sin ti|los huayra": {
   "fecha": "2007-04-09",
@@ -1444,8 +1445,8 @@
   "visto": "2026-12-23"
  },
  "nocaute|jorge": {
-  "fecha": "2012-01-01",
-  "visto": "2026-12-23"
+  "fecha": "2014-11-03",
+  "mb": "2026-12-30"
  },
  "eu te seguro ao vivo|panda": {
   "fecha": "2025-09-18",
@@ -1470,17 +1471,15 @@
   "visto": "2026-12-23"
  },
  "os anjos cantam|jorge": {
-  "fecha": "2012-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "fecha": "2015-03-16",
+  "mb": "2026-12-30"
  },
  "brand new chanel|slayyyter": {
   "visto": "2026-12-23"
  },
  "arruma um bao|israel": {
-  "fecha": "2016-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "fecha": "2024-10-03",
+  "mb": "2026-12-30"
  },
  "cuida do pet|oldilla": {
   "visto": "2026-12-23"
@@ -1491,7 +1490,9 @@
  },
  "apaga apaga apaga ao vivo|danilo e davi": {
   "fecha": "2016-01-01",
-  "visto": "2026-12-23"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "ain t in la|adela": {
   "fecha": "2026-07-22",
@@ -1524,13 +1525,15 @@
  },
  "hackearam me|marilia mendonca": {
   "fecha": "2016-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "coracao partido corazon partio ao vivo|grupo menos e mais": {
   "fecha": "2018-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "sweet child o mine|guns n roses": {
   "fecha": "1988-05-11",
@@ -1985,8 +1988,9 @@
  },
  "se parece mas a ti|jambao": {
   "fecha": "2007-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "odio cuando te vas|anuel aa": {
   "visto": "2026-12-23"
@@ -3110,7 +3114,9 @@
   "visto": "2026-12-26"
  },
  "no se ve chingon|desakta2": {
-  "visto": "2026-12-26"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "en privado en vivo|q lokura": {
   "fecha": "2025-12-16",
@@ -6677,19 +6683,21 @@
   "visto": "2026-12-28"
  },
  "lamento boliviano|los enanitos verdes": {
-  "fecha": "1990-01-01",
-  "visto": "2026-12-28"
+  "fecha": "1994",
+  "mb": "2026-12-30"
  },
  "tu carcel en vivo|los enanitos verdes": {
-  "visto": "2026-12-28"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "crimen|gustavo cerati": {
   "fecha": "2006-03-28",
   "visto": "2026-12-28"
  },
  "una nueva noche fria|callejeros": {
-  "fecha": "2007-02-16",
-  "visto": "2026-12-28"
+  "fecha": "2003",
+  "mb": "2026-12-30"
  },
  "cuatro babys|maluma": {
   "visto": "2026-12-28"
@@ -9598,7 +9606,9 @@
  },
  "si no te hubieras ido|marco antonio solis": {
   "fecha": "1998-01-01",
-  "visto": "2026-12-30"
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
  },
  "everybody s changing|keane": {
   "fecha": "2003-05-12",
@@ -11398,5 +11408,487 @@
   "visto": "2026-12-30",
   "sinmb": "2026-12-30",
   "v": 2
+ },
+ "so far away|dire straits": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "when all is said and done|abba": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "disco eterno|soda stereo": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "goodnight saigon|billy joel": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "how come you don t call me|alicia keys": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "keg in the closet|kenny chesney": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "tonight she comes|the cars": {
+  "fecha": "1985-10-01",
+  "mb": "2026-12-30"
+ },
+ "bang and blame|r e m": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "family man|daryl hall": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "money changes everything|cyndi lauper": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "take her home|kenny chesney": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "running|no doubt": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "clarity tiesto remix|zedd": {
+  "fecha": "2013-02-12",
+  "mb": "2026-12-30"
+ },
+ "broken|lund": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "i m alive|kenny chesney": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "sorry suzanne|the hollies": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "who s that girl|eurythmics": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "let s get away|t i": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "dangerous|busta rhymes": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "world where you live|crowded house": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "ain t 2 proud 2 beg|tlc": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "million voices|armin van buuren": {
+  "fecha": "2019-10-25",
+  "mb": "2026-12-30"
+ },
+ "reality|kenny chesney": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "you got that right|lynyrd skynyrd": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "monkey|george michael": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "planeador|soda stereo": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "electrolite|r e m": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "when i look to the sky|train": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "that s why i m here|kenny chesney": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "waiting for your love|toto": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "why can t this night go on forever|journey": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "the other side|aerosmith": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "who you think i am|mf doom": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "tequila robin schulz remix|dan shay": {
+  "fecha": "2019-03-21",
+  "mb": "2026-12-30"
+ },
+ "my own dance|kesha": {
+  "fecha": "2019-11-21",
+  "mb": "2026-12-30"
+ },
+ "leaving las vegas|sheryl crow": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "holyanna|toto": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "crash|gwen stefani": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "you re all i need to get by|aretha franklin": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "just one look|the hollies": {
+  "fecha": "1964-07-20",
+  "mb": "2026-12-30"
+ },
+ "i m not the one|the cars": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "dear lie|tlc": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "cast your fate to the wind|vince guaraldi trio": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "heart turns to stone|foreigner": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "can t cry anymore|sheryl crow": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "you sure love to ball|marvin gaye": {
+  "fecha": "1973-08-28",
+  "mb": "2026-12-30"
+ },
+ "damaged|tlc": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "stop stop stop|the hollies": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "jennifer eccles|the hollies": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "possession obsession|daryl hall": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "my baby|pretenders": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "come go with me|the beach boys": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "you have placed a chill in my heart|eurythmics": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "right by your side|eurythmics": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "what about your friends album radio edit|tlc": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "supernature|cerrone": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "tomorrow doesn t matter tonight|starship": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "king midas in reverse|the hollies": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "boy blue|cyndi lauper": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "before i go|starship": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "do it again put ya hands up|jay z": {
+  "fecha": "1999-12-13",
+  "mb": "2026-12-30"
+ },
+ "girl get up|doechii": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "what you saying|lil uzi vert": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "silent treatment|freya skye": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "smile|morgan wallen": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "enjoy the show single version|the weeknd": {
+  "fecha": "2025-01-29",
+  "mb": "2026-12-30"
+ },
+ "america has a problem|beyonce": {
+  "fecha": "2022-07-29",
+  "mb": "2026-12-30"
+ },
+ "peru|fireboy dml": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "por las noches|peso pluma": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "lil bit|nelly": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "hallucinogenics|matt maeson": {
+  "fecha": "2018-04-27",
+  "mb": "2026-12-30"
+ },
+ "here comes the night|dj snake": {
+  "fecha": "2016-08-05",
+  "mb": "2026-12-30"
+ },
+ "pocas horas|alejo park": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "thunder young dumb broke medley|imagine dragons": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "a team|travis scott": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "yo quiero si tu te enamoras|gente de zona": {
+  "fecha": "2014-08-19",
+  "mb": "2026-12-30"
+ },
+ "c u b a|calvin harris": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "prometo olvidarte remix|tony dize": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "de ti depende|jory boy": {
+  "fecha": "2014-06-16",
+  "mb": "2026-12-30"
+ },
+ "te perdiste mi amor radio edit|thalia": {
+  "fecha": "2012-03-19",
+  "mb": "2026-12-30"
+ },
+ "senorita|reykon": {
+  "fecha": "2010-09-25",
+  "mb": "2026-12-30"
+ },
+ "superlove avicii vs lenny kravitz|avicii": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "knock knock|mac miller": {
+  "fecha": "2010-08-13",
+  "mb": "2026-12-30"
+ },
+ "heaven|john legend": {
+  "fecha": "2006-10-21",
+  "mb": "2026-12-30"
+ },
+ "the one|mary j blige": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "technologic radio edit|daft punk": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "99 problems|jay z": {
+  "fecha": "2003-11-14",
+  "mb": "2026-12-30"
+ },
+ "you raise me up|josh groban": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "free|mya": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "fallen|mya": {
+  "fecha": "2003-07-16",
+  "mb": "2026-12-30"
+ },
+ "you won t forget me radio version|la bouche": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "achilipu|el gran combo de puerto rico": {
+  "fecha": "2010-03-30",
+  "mb": "2026-12-30"
+ },
+ "sweet dreams|la bouche": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "paper doll|p m dawn": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "end of the line|the traveling wilburys": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "the lady in red|chris de burgh": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "oh l amour|erasure": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "suddenly|billy ocean": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "power of love|laura branigan": {
+  "fecha": "1987-08-25",
+  "mb": "2026-12-30"
+ },
+ "spanish eddie|laura branigan": {
+  "visto": "2026-12-30",
+  "sinmb": "2026-12-30",
+  "v": 2
+ },
+ "ti amo|laura branigan": {
+  "fecha": "1984-04-01",
+  "mb": "2026-12-30"
  }
 }
