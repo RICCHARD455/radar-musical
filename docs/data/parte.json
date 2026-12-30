@@ -1,7 +1,7 @@
 {
- "dia": "2026-12-29",
+ "dia": "2026-12-30",
  "destacados": [
-  "51 estrenos nuevos: uni (Doja Cat), Waterloo (Ashley Park), Mi Playlist Favorita (The La Planta), De enero a enero (Version Caporal) (Tambó Tambó) y más.",
+  "38 estrenos nuevos: Veinte Veintiséis (Q' Lokura), Cuando Nadie Ve | Varieté #11 (Tincho), No Más (Grupo Red), Ojo de Agua (Don Osvaldo) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: TÚ SIN YO (Maria Becerra) +78, SI ESTÁS CON ALGUIEN (Omar Courtz) +75, Otra Noche en Miami (Bad Bunny) +62.",
   "Clásicos que suben: Había una Vez... (Indio Solari), Cicatrices (Airbag), Encantadora (Yandel)."
@@ -9,16 +9,46 @@
  "fallas": [],
  "estrenos": [
   {
-   "t": "uni",
-   "a": "Doja Cat",
-   "g": "Pop",
-   "f": "2026-12-26"
+   "t": "Veinte Veintiséis",
+   "a": "Q' Lokura",
+   "g": "Cuarteto",
+   "f": "2026-12-22",
+   "ar": 1,
+   "cba": 1
   },
   {
-   "t": "Waterloo",
-   "a": "Ashley Park, Lily Collins, Philippine Leroy-Beaulieu & Minnie Driver",
-   "g": "Otros",
-   "f": "2026-12-24",
+   "t": "Cuando Nadie Ve | Varieté #11",
+   "a": "Tincho & Javi & Agapornis",
+   "g": "Cumbia",
+   "f": "2026-12-30",
+   "ar": 1
+  },
+  {
+   "t": "No Más",
+   "a": "Grupo Red",
+   "g": "Cumbia",
+   "f": "2026-12-30",
+   "ar": 1
+  },
+  {
+   "t": "Ojo de Agua",
+   "a": "Don Osvaldo",
+   "g": "Rock nacional",
+   "f": "2026-12-30",
+   "ar": 1
+  },
+  {
+   "t": "Tu Eres Todopoderoso",
+   "a": "Grupo Red",
+   "g": "Cumbia",
+   "f": "2026-12-30",
+   "ar": 1
+  },
+  {
+   "t": "Anti Social Cool Kid 2",
+   "a": "Beny Jr",
+   "g": "Trap y rap",
+   "f": "2026-12-29",
    "ar": 1
   },
   {
@@ -29,18 +59,72 @@
    "ar": 1
   },
   {
-   "t": "De enero a enero (Version Caporal)",
-   "a": "Tambó Tambó",
-   "g": "Cumbia",
-   "f": "2026-12-27",
+   "t": "Buena Vista",
+   "a": "El Sobrino",
+   "g": "RKT y turreo",
+   "f": "2026-12-24",
    "ar": 1
   },
   {
-   "t": "Lo Que Tiraste Al Viento / Quien No Tuvo Un Amante",
-   "a": "Grupo Trinidad & El Combo 10",
+   "t": "Brindo | ASADO EN LO DE TOTE #23",
+   "a": "ASADO EN LO DE TOTE, Tote & Benja Torres",
    "g": "Cumbia",
-   "f": "2026-12-18",
+   "f": "2026-12-23",
    "ar": 1
+  },
+  {
+   "t": "2026 Party Anthems",
+   "a": "Super Subu, Anirudh Ravichander, D. Imman, A. R. Rahman, Vishnu Edavan, Sivakarthikeyan, Arunraja Kamaraj, HEISENBERG & Arivu",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "ALUCINADA",
+   "a": "cjnobeat, DJ Ery & Yuri Redicopa",
+   "g": "R&B y soul",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "Cosmic Tales I (DJ Mix)",
+   "a": "Purple Disco Machine",
+   "g": "Nu disco y french house",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "Dil Pardesi Ho Gaya (Trending Version)",
+   "a": "Lata Mangeshkar, Kumar Sanu, Nusrat Fateh Ali Khan & Anand Bakshi",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "Fin d’année",
+   "a": "Rhk & MK",
+   "g": "Trap y rap",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "FSOE 995 - Future Sound of Egypt Episode 995",
+   "a": "Aly & Fila, Aly & Fila FSOE Radio & Future Sound of Egypt",
+   "g": "House",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "Prince Theme (From \"KING\")",
+   "a": "Anirudh Ravichander & Heisenberg",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "South West North East (Spijt Komt Later)",
+   "a": "Isabèl Usher, Armin van Buuren & EV",
+   "g": "Trance",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "Tudo Na Faixa Silili (feat. TrapLaudo & DJ Kaioken)",
+   "a": "Mc Alan JR, Jojo Maronttinni, Mc GP & Mc Don Juan",
+   "g": "Brasileña",
+   "f": "2026-12-30"
   },
   {
    "t": "Club Remixes Selection, Vol. 8",
@@ -97,130 +181,28 @@
    "f": "2026-12-28"
   },
   {
+   "t": "Estoy en tu Puerta (feat. 17.maskiff, santos77 & 47kodeina) [Deluxe]",
+   "a": "1717177x",
+   "g": "Latina",
+   "f": "2026-12-28"
+  },
+  {
    "t": "FINO",
    "a": "samp filtra & 1717177x",
    "g": "Latina",
    "f": "2026-12-28"
   },
   {
-   "t": "Kitni Hasrat Hai Humein (Trending Version)",
-   "a": "Kumar Sanu, Sadhana Sargam, Nadeem - Shravan & Sameer Anjaan",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-28"
-  },
-  {
-   "t": "La Vida Se Va (Sinego Remix)",
-   "a": "El Búho, Plu Con Pla & Miguel Guerra Guerrero",
-   "g": "Organic house y downtempo",
-   "f": "2026-12-28"
-  },
-  {
-   "t": "Papai que Banca (feat. MC Marks)",
-   "a": "Noobreak, MC Jvila, Hungria Hip Hop & Vinicius Cavalcante",
-   "g": "Brasileña",
-   "f": "2026-12-28"
-  },
-  {
-   "t": "Quem Perdeu Foi Tu",
-   "a": "DG e Batidão Stronda, Mari Fernandez, Mc Mari & DLIMA7",
-   "g": "Brasileña",
-   "f": "2026-12-28"
-  },
-  {
-   "t": "Sahiba",
-   "a": "Jubin Nautiyal",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-28"
-  },
-  {
-   "t": "SOY LA GUARACHA",
-   "a": "Dayvi",
-   "g": "Latin house y guaracha",
-   "f": "2026-12-28"
-  },
-  {
-   "t": "Wedding Baraat Mashup",
-   "a": "DJ Raahul Pai, Amit Trivedi, Mithoon & Diljit Dosanjh",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-28"
-  },
-  {
-   "t": "[my letter]",
-   "a": "Frank Ocean",
-   "g": "Otros",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Altos Prints na Mente",
-   "a": "DG e Batidão Stronda, Luan Pereira & DLIMA7",
-   "g": "Brasileña",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "Resenha do Rincon 1.0 (feat. Tierry, Jeninho, Thauane Fontinelle, CESINHA, Paulo Pires, Grego, Nando Moreno, Jho Jho Barreiro, Gabriel Sales & Breno Ferreira)",
-   "a": "Na Base do Agro, US Agroboy, Country Boy & Rincon",
-   "g": "Sertanejo",
-   "f": "2026-12-27"
-  },
-  {
-   "t": "FYHTOP50 - Find Your Harmony Top 50 2026",
-   "a": "Andrew Rayel",
-   "g": "Trance",
+   "t": "Tiempos Dificiles (feat. Sindicato Argentino del Hip Hop & Full Nelson)",
+   "a": "D'shon el Villano",
+   "g": "Latina",
    "f": "2026-12-25"
   },
   {
-   "t": "Bethlehem",
-   "a": "BisiManuel",
-   "g": "Cristiana y gospel",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Omo Maria",
-   "a": "BisiManuel",
-   "g": "Cristiana y gospel",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Red Bull Symphonic - Kelvin Momo (Live)",
-   "a": "Kelvin Momo, Adam Howard & Egoli Symphonic Orchestra",
-   "g": "Amapiano y gqom",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Tout Va Bien (feat. Mary Milton & WALLETTE)",
-   "a": "Ashley Park",
-   "g": "Pop",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Tse'ke (feat. Nimza the Bull, Mdeshkayro & Mellow & Sleazy)",
-   "a": "Blacko SA & 1OF1M",
-   "g": "Amapiano y gqom",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Deep House",
-   "a": "Imael Angel",
-   "g": "Latin house y guaracha",
+   "t": "Ojos Que No Ven/El Parrandero/No Vuelvas a Mi (feat. Los Del Palmar)",
+   "a": "En Clase",
+   "g": "Salsa y tropical",
    "f": "2026-12-23"
-  },
-  {
-   "t": "Deep House Bad Times",
-   "a": "Imael Angel",
-   "g": "Latin house y guaracha",
-   "f": "2026-12-21"
-  },
-  {
-   "t": "Often",
-   "a": "Miroa",
-   "g": "Ambient e instrumental",
-   "f": "2026-12-20"
-  },
-  {
-   "t": "Bass Hook",
-   "a": "Imael Angel",
-   "g": "Latin house y guaracha",
-   "f": "2026-12-19"
   },
   {
    "t": "Proud of Me",
@@ -229,28 +211,40 @@
    "f": "2026-12-19"
   },
   {
-   "t": "BOROKO KENG 2",
-   "a": "Mellow & Sleazy",
-   "g": "Amapiano y gqom",
-   "f": "2026-12-18"
-  },
-  {
    "t": "Bottom Feeders (feat. Ghozy & Plan B)",
    "a": "LC-513",
    "g": "Trap y rap",
    "f": "2026-12-18"
   },
   {
-   "t": "Lone Whitethorn (feat. Anna B Savage) [Steven Wilson Remix]",
-   "a": "Orbital",
-   "g": "Rave y acid house",
+   "t": "Shawty (Low Low Low) (extended mix)",
+   "a": "Alok & Cat Dealers",
+   "g": "Slap house y brazilian bass",
    "f": "2026-12-18"
   },
   {
-   "t": "Lone Whitethorn (Steven Wilson remix)",
-   "a": "Orbital",
-   "g": "Rave y acid house",
+   "t": "You See This Clip (feat. NLE Choppa)",
+   "a": "logan uncharted",
+   "g": "Trap y rap",
    "f": "2026-12-18"
+  },
+  {
+   "t": "Asco a la Gorra (feat. Lezcano Alan)",
+   "a": "1emanuel",
+   "g": "Salsa y tropical",
+   "f": "2026-12-16"
+  },
+  {
+   "t": "Los Fierros Estan de Estreno (feat. Lezcano Alan)",
+   "a": "1emanuel",
+   "g": "Salsa y tropical",
+   "f": "2026-12-16"
+  },
+  {
+   "t": "Rantantan (feat. Lezcano Alan)",
+   "a": "1emanuel",
+   "g": "Salsa y tropical",
+   "f": "2026-12-16"
   }
  ],
  "top": [
@@ -279,19 +273,19 @@
    "sube": 2
   },
   {
+   "t": "Las mas bonitas son p#tas",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-06-26",
+   "ar": 1
+  },
+  {
    "t": "BbY WOW",
    "a": "KAROL G, Judeline & rusowsky",
    "g": "Reggaetón y urbano",
    "f": "2026-08-05",
    "ar": 1,
    "sube": 3
-  },
-  {
-   "t": "Las mas bonitas son p#tas",
-   "a": "Anuel AA",
-   "g": "Trap y rap",
-   "f": "2026-06-26",
-   "ar": 1
   },
   {
    "t": "Amanece",

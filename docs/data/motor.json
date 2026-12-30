@@ -1,19 +1,19 @@
 {
- "generado": "2026-12-29T22:36:43.890Z",
+ "generado": "2026-12-30T11:49:03.831Z",
  "ronda": "completa",
  "agentes": {
   "estrenos": {
    "n": "Cazador de estrenos",
    "que": "Revisa qué publicó cada artista que seguimos",
-   "cuando": "2026-12-29T22:16:08.268Z",
+   "cuando": "2026-12-30T11:20:19.770Z",
    "ok": 1,
-   "hechas": 101017,
-   "nota": "101017 lanzamientos revisados"
+   "hechas": 101654,
+   "nota": "101654 lanzamientos revisados"
   },
   "rankings": {
    "n": "Rankings",
    "que": "Lee los puestos y las reproducciones de cada plataforma",
-   "cuando": "2026-12-29T22:16:08.269Z",
+   "cuando": "2026-12-30T11:20:19.770Z",
    "ok": 1,
    "hechas": 1700,
    "nota": "1700 puestos leídos de 4 de 4 fuentes"
@@ -22,39 +22,39 @@
    "n": "Catálogo",
    "que": "Suma la discografía de más artistas",
    "ok": 1,
-   "cuando": "2026-12-29T22:17:17.099Z",
-   "hechas": 0,
-   "nota": "0 artistas leídos, faltan 0 de 1300"
+   "cuando": "2026-12-30T11:36:04.859Z",
+   "hechas": 250,
+   "nota": "250 artistas leídos, faltan 0 de 1300"
   },
   "fechas": {
    "n": "Fechas",
    "que": "Verifica cuándo salió cada canción con más de una fuente",
    "ok": 1,
-   "cuando": "2026-12-29T22:29:22.999Z",
-   "hechas": 115,
-   "nota": "115 fechas verificadas, 13 corregidas; faltan 20580"
+   "cuando": "2026-12-30T11:41:09.148Z",
+   "hechas": 79,
+   "nota": "79 fechas verificadas, 16 corregidas; faltan 20519"
   },
   "oido": {
    "n": "Oído",
    "que": "Escucha la muestra y calcula BPM y tonalidad",
    "ok": 1,
-   "cuando": "2026-12-29T22:36:20.432Z",
-   "hechas": 9,
-   "nota": "9 canciones escuchadas, 1 sin muestra"
+   "cuando": "2026-12-30T11:48:38.237Z",
+   "hechas": 10,
+   "nota": "10 canciones escuchadas, 1 sin muestra"
   },
   "perfil": {
    "n": "Perfil",
    "que": "Mide energía, baile y ánimo, y de qué habla la letra",
    "ok": 1,
-   "cuando": "2026-12-29T22:35:26.181Z",
-   "hechas": 354,
-   "nota": "4 canciones medidas y 350 letras miradas"
+   "cuando": "2026-12-30T11:47:41.241Z",
+   "hechas": 370,
+   "nota": "20 canciones medidas y 350 letras miradas"
   },
   "electronica": {
    "n": "Electrónica",
    "que": "Identifica a los artistas de cada subgénero",
    "ok": 1,
-   "cuando": "2026-12-29T21:54:21.746Z",
+   "cuando": "2026-12-30T10:58:12.973Z",
    "hechas": 0,
    "nota": "533 de 533 artistas identificados"
   },
@@ -62,7 +62,7 @@
    "n": "Billboard y premios",
    "que": "Arma los tops de la semana y de cada año",
    "ok": 1,
-   "cuando": "2026-12-29T22:36:31.876Z",
+   "cuando": "2026-12-30T11:48:51.077Z",
    "hechas": 300,
    "nota": "Billboard del 26/12/2026"
   },
@@ -70,17 +70,17 @@
    "n": "Versiones para DJ",
    "que": "Busca remixes, extended y mashups",
    "ok": 1,
-   "cuando": "2026-12-29T21:54:37.167Z",
-   "hechas": 29,
-   "nota": "29 versiones nuevas, 630 en total"
+   "cuando": "2026-12-30T10:58:21.329Z",
+   "hechas": 8,
+   "nota": "8 versiones nuevas, 638 en total"
   },
   "paises": {
    "n": "Países",
    "que": "Lee qué suena en cada país",
    "ok": 1,
-   "cuando": "2026-12-29T22:36:43.889Z",
-   "hechas": 102,
-   "nota": "102 países con ranking"
+   "cuando": "2026-12-30T11:49:03.831Z",
+   "hechas": 104,
+   "nota": "104 países con ranking"
   }
  }
 }

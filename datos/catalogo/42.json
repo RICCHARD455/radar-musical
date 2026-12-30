@@ -1,5 +1,7 @@
 {
 "la juntada de los artistas":[
+{"t":"Hacela Corta Morocho","a":"La Juntada De Los Artistas & Sasha Belén","f":"2026-08-28","g":"Música latina","c":"Music211/v4/60/0a/b6/600ab65f-dc72-a29e-8f88-88d99d7ae8af/1200214954444.jpg"},
+{"t":"Quien Dice","a":"La Juntada De Los Artistas & El Lauti","f":"2026-10-19","g":"Música latina","c":"Music211/v4/d6/7a/c7/d67ac7f1-403a-14da-6159-a7e439f05f6d/1200220342280.jpg"},
 {"t":"Pudiste Ser Mejor (Rolling in the Deep)","a":"La Juntada De Los Artistas & Sofi B","f":"2026-04-27","g":"Música latina","c":"Music211/v4/20/03/53/2003536f-8fa3-68cf-a637-7f27b4071d25/8718521211820.jpg"},
 {"t":"Veneno de Serpiente","a":"La Juntada De Los Artistas & G Sony","f":"2025-11-25","g":"Salsa y tropical","c":"Music221/v4/7c/ea/91/7cea91e1-4371-b33a-a820-38c8a86ae7ca/0.jpg"},
 {"t":"Amarte Así (Live)","a":"La Juntada De Los Artistas & Nico Mattioli","f":"2026-07-24","g":"Música latina","c":"Music211/v4/4d/80/83/4d80837d-8ced-94a3-38ac-024b95323752/8721628656609.png"},
@@ -55,7 +57,6 @@
 {"t":"La Pupera de María","a":"La Juntada De Los Artistas & DesaKTa2","f":"2026-07-30","g":"Música latina","c":"Music221/v4/72/e7/7a/72e77af1-bd98-e4ac-728f-2292d75b8fa3/1200214718619.jpg"},
 {"t":"Por Que Olvidar","a":"La Juntada De Los Artistas & Agrupación Marilyn","f":"2026-05-18","g":"Música latina","c":"Music221/v4/d2/7f/72/d27f72a4-9252-db9b-004c-ed7c25358460/820233441421.jpg"},
 {"t":"Durmiendo solo","a":"La Juntada De Los Artistas & El Super de Huguito","f":"2026-10-04","g":"Música latina","c":"Music211/v4/1f/9e/5b/1f9e5bb4-9f59-c457-dc07-51a874d262f0/1200220239597.jpg"},
-{"t":"Quien Dice","a":"La Juntada De Los Artistas & El Lauti","f":"2026-10-19","g":"Música latina","c":"Music211/v4/d6/7a/c7/d67ac7f1-403a-14da-6159-a7e439f05f6d/1200220342280.jpg"},
 {"t":"Linda Brasilera","a":"La Juntada De Los Artistas & El Lauti","f":"2026-12-15","g":"Música latina","c":"Music221/v4/06/2d/a7/062da71f-a139-8a50-bf44-99a5b4ed7c97/1200220636198.jpg"},
 {"t":"Murmullo Descuidado (Careless Whisper)","a":"La Juntada De Los Artistas & Willy Campero","f":"2026-07-20","g":"Música latina","c":"Music221/v4/e1/c7/13/e1c71306-a72b-d674-eb36-5f5d39c1ef01/1200214617806.jpg"},
 {"t":"Olvídala (En Vivo en C Art Media)","a":"La Juntada De Los Artistas & Onda Sabanera","f":"2026-07-07","g":"Música latina","c":"Music211/v4/9d/a2/b9/9da2b9a1-fdea-af0f-a63f-41b61027050b/1200214478261.jpg"},
@@ -78,8 +79,7 @@
 {"t":"Su Florcita","a":"La Juntada De Los Artistas & Agrupación Marilyn","f":"2026-05-18","g":"Música latina","c":"Music221/v4/d2/7f/72/d27f72a4-9252-db9b-004c-ed7c25358460/820233441421.jpg"},
 {"t":"Pobre Corazón","a":"La Juntada De Los Artistas & Onda Sabanera","f":"2026-03-24","g":"Música latina","c":"Music221/v4/5a/d4/f5/5ad4f589-cf4b-cf64-5892-3ef8e86b8286/8721466346779.png"},
 {"t":"Por Ese Hombre","a":"La Juntada De Los Artistas, Aneley & Onda Sabanera","f":"2026-03-04","g":"Música latina","c":"Music211/v4/82/9f/98/829f98b9-b151-8ec4-c2cf-ca81f6a30447/8721466148328.png"},
-{"t":"Bebiendo lágrimas","a":"La Juntada De Los Artistas & El Super de Huguito","f":"2026-10-04","g":"Música latina","c":"Music211/v4/1f/9e/5b/1f9e5bb4-9f59-c457-dc07-51a874d262f0/1200220239597.jpg"},
-{"t":"Todo lo Perdí Por Ti / Lost On You","a":"La Juntada De Los Artistas, Candu DomÍnguez & G Sony","f":"2026-09-05","g":"Música latina","c":"Music211/v4/a2/e8/e7/a2e8e717-67de-872f-9cec-a3a9a4d52a22/1200220731206.jpg"}],
+{"t":"Bebiendo lágrimas","a":"La Juntada De Los Artistas & El Super de Huguito","f":"2026-10-04","g":"Música latina","c":"Music211/v4/1f/9e/5b/1f9e5bb4-9f59-c457-dc07-51a874d262f0/1200220239597.jpg"}],
 "pappo s blues":[
 {"t":"Desconfío","a":"Pappo's Blues","f":"1970-01-01","g":"Rock","c":"Music126/v4/fb/7c/dd/fb7cddaf-75e6-60e7-dbb3-0c53ad49587f/9c704026-8c0e-46f4-8100-62f4ba51a8c1.jpg"},
 {"t":"Ruta 66 (feat. Pappo's Blues)","a":"Pappo","f":"2000-12-19","g":"Blues rock","c":"Music114/v4/9e/41/ac/9e41ac7f-617e-8d64-ea90-feb4b49fdbcf/193483424774.jpg"},
