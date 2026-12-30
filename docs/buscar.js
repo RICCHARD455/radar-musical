@@ -116,6 +116,12 @@ const Buscador = (() => {
     if (mal === van) throw { red: true };
     return sal;
   }
+  // Cualquier título o artista, en la tienda del país y en la de Estados Unidos.
+  async function texto(x, tienda) {
+    const r = await Promise.allSettled([...new Set([tienda || 'AR', 'US'])].map(c => pedirI('search?' + new URLSearchParams({ term: x, country: c, media: 'music', entity: 'song', limit: 100 })))), ya = new Set();
+    if (r.every(y => y.status === 'rejected')) throw { red: true };
+    return r.flatMap(y => y.value ?? []).filter(y => y.kind === 'song' && y.releaseDate && !ya.has(y.trackId) && ya.add(y.trackId)).map(y => ({ t: y.trackName, a: y.artistName, f: y.releaseDate.slice(0, 10), tipo: 'tema', c: tapa(y.artworkUrl100), g: canonico(y.primaryGenreName || '') || 'Otros' }));
+  }
   /* Artistas que MusicBrainz ubica en una provincia o estado (dónde se formaron o dónde trabajan). */
   const EN = { Inglaterra: 'England', Escocia: 'Scotland', Gales: 'Wales', 'Irlanda del Norte': 'Northern Ireland' };
   async function locales({ pais, prov, sigue }) {
@@ -123,5 +129,5 @@ const Buscador = (() => {
     for (let o = 0; o < 400; o += 100) { const r = await mb(`artist?fmt=json&limit=100&offset=${o}&query=` + encodeURIComponent(`(area:"${z}" OR beginarea:"${z}") AND country:${pais}`), sigue); l.push(...r.artists.map(a => String(a.name))); if (r.count <= o + 100) break }
     return l;
   }
-  return { itunes, musicbrainz, etiquetas, locales, canonico, interpretar, reedicion, ELECTRO, LIBRES };
+  return { itunes, texto, musicbrainz, etiquetas, locales, canonico, interpretar, reedicion, ELECTRO, LIBRES };
 })();

@@ -124,10 +124,12 @@ for (const [x, id] of [...r.temas.filter(t => t.s.length && !t.c && t.sp).map(t 
 const porSp = new Map(r.temas.filter(t => t.sp).map(t => [t.sp, t]));
 for (const x of djs) { const t = porSp.get(idSp(x.u)); if (t?.rt) { x.rt = t.rt; x.r = t.r; } }
 const analisis = await leer('datos/analisis.json', {});
-await motor.agente('perfil', async () => { const x = await analizar({ temas: r.temas, dj: djs, datos: analisis, dia, ...(corta && { lotes: 40, letras: 80 }) }); return { hechas: x.audio + x.letras, nota: `${x.audio} canciones medidas y ${x.letras} letras miradas` }; });
+await motor.agente('perfil', async () => { const x = await analizar({ temas: r.temas, dj: djs, datos: analisis, dia, hasta: empezo + 76 * 6e4, ...(corta && { lotes: 40, letras: 80 }) }); return { hechas: x.audio + x.letras, nota: `${x.audio} canciones medidas y ${x.letras} letras miradas` }; });
 // Lo que suena y nadie midió: se escucha la muestra de 30 segundos y se calculan tonalidad y BPM.
 await motor.agente('oido', async () => { const m = await leer('docs/data/medidas.json', {}), x = await medir({ raiz, temas: r.temas, medidas: m, dia, cache, cupo: 400, hasta: Math.min(Date.now() + (corta ? 12 : new Date().getUTCHours() < 15 ? 8 : 30) * 6e4, empezo + 74 * 6e4) }); await writeFile(new URL('docs/data/medidas.json', raiz), '{\n' + Object.entries(m).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n'); return { hechas: x.bien, nota: `${x.bien} canciones escuchadas, ${x.sin} sin muestra` }; });
 await writeFile(new URL('datos/analisis.json', raiz), JSON.stringify(analisis));
+// Palabras sueltas de cada letra, para "Palabra clave" en Mis listas.
+await writeFile(new URL('docs/data/palabras.json', raiz), '{\n' + Object.entries(analisis.pa ?? {}).filter(x => x[1].length).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}\n');
 await writeFile(new URL('docs/data/dj.json', raiz), '[\n' + djs.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
 await writeFile(new URL('docs/data/parte.json', raiz), JSON.stringify(parte, null, 1));
 // Billboard, lo mejor de cada año y premios. Si falla, queda publicado lo anterior.

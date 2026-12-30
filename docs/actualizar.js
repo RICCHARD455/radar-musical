@@ -1,6 +1,6 @@
 // Aviso de actualización. En la app de Windows maneja la descarga y el reinicio; en el navegador y el celular, la versión nueva de la página.
 const Actualizar = (() => {
-  const VERSION = '1.8.1', PC = window.radarPC, propia = !window.radarMovil && /github\.io$|^localhost$/.test(location.hostname); // en el celular actualiza la tienda
+  const VERSION = '1.9.2', PC = window.radarPC, propia = !window.radarMovil && /github\.io$|^localhost$/.test(location.hostname); // en el celular actualiza la tienda
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   let pc = null, web = null, tarde = '', oyente = () => {}, recargando = false, cuenta = 0, reloj = 0;
   // “pedida”: ya dijo que sí, así que sigue sola hasta el final, aunque la página se recargue en el medio. “solo”: que lo haga siempre sin preguntar.

@@ -1,5 +1,5 @@
 // Cómo es cada canción: tonalidad (Camelot), energía, baile y ánimo (ReccoBeats), y de qué habla (se cuentan palabras de la letra en LRCLIB).
-// De la letra se guarda solo la etiqueta. El texto no se guarda ni se muestra nunca.
+// De la letra se guardan la etiqueta y hasta 12 palabras sueltas, en orden alfabético. El texto no se guarda ni se muestra nunca.
 import { limpiar, primerArtista, normArtista, normTitulo, esperar } from './util.mjs';
 
 export const camelot = (k, m) => k >= 0 && k < 12 ? ((k * 7 + (m ? 7 : 4)) % 12 + 1) + (m ? 'B' : 'A') : null;
@@ -17,6 +17,12 @@ export function temaDeLetra(letra) {
   const p = Object.entries(TEMAS).map(([k, r]) => { const l = t.match(r) || []; return [k, l.length * 0.5 + new Set(l).size]; }).filter(x => x[1] >= 2.5).sort((a, b) => b[1] - a[1]);
   return p.slice(0, 2).filter(x => x[1] >= p[0][1] * 0.6).map(x => x[0]);
 }
+// Las palabras que más se repiten, para que el DJ pueda buscar canciones que comparten una.
+const VACIAS = new Set('que con por para una uno los las del como pero mas esta este esto eso esa ese todo toda todos cuando donde quien porque sin sobre entre hasta desde muy bien nada algo cada otra otro nos les sus mis tus soy eres estoy estas estan tiene tengo tienes hay era fue ser voy vas van dice digo hace hacer haces quiero quieres puedo puede sabes ahora aqui aca alla asi vos sos aunque tanto tan solo the and you your that this with for from have has are was not but all just can don\'t dont like what when they will been get got its it\'s i\'m i\'ll you\'re out now one know there then than she her his him who how gonna wanna yeah yeh nah ooh ohh oh ah eh hey uoh uh la na nao uma voce isso pra quando meu minha seu sua tem'.split(' '));
+export function palabrasDeLetra(letra) {
+  const c = new Map(); for (const w of limpiar(letra).split(/[^\p{L}']+/u)) if (w.length > 2 && w.length < 20 && !VACIAS.has(w)) c.set(w, (c.get(w) || 0) + 1);
+  return [...c].filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]).sort();
+}
 async function bajar(u) {
   const r = await fetch(u, { headers: { 'User-Agent': 'RadarMusical v1.1 (https://github.com/RICCHARD455/radar-musical)', Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
   if (r.status === 429) throw Object.assign(new Error('pide esperar'), { alto: true });
@@ -26,8 +32,8 @@ async function bajar(u) {
 const viejo = (dia, visto, d) => !visto || Date.parse(dia) - Date.parse(visto) > d * 864e5;
 
 /* datos: { sp: { id: [camelot, energía, baile, ánimo, bpm] | 'fecha en que no estaba' }, le: { id de tema: [etiquetas] | 'fecha' } } */
-export async function analizar({ temas, dj = [], datos, dia, lotes = 120, letras = 350, pausa = 700 }) {
-  datos.sp ??= {}; datos.le ??= {};
+export async function analizar({ temas, dj = [], datos, dia, lotes = 120, letras = 500, pausa = 700, hasta = Infinity }) {
+  datos.sp ??= {}; datos.le ??= {}; datos.pa ??= {};
   const idDj = x => /track\/([A-Za-z0-9]{22})/.exec(x.u || '')?.[1];
   const orden = temas.filter(t => t.tipo !== 'disco' && !t.nav).map(t => [(t.s.length ? 1e15 - Math.min(...t.s.map(s => s.p)) * 1e12 : 0) + (t.rt || t.vt || 0), t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
   const falta = id => id && (datos.sp[id] === undefined || (typeof datos.sp[id] === 'string' && viejo(dia, datos.sp[id], 14)));
@@ -44,11 +50,11 @@ export async function analizar({ temas, dj = [], datos, dia, lotes = 120, letras
   }
   malas = 0;
   for (const t of orden) {
-    if (l >= letras || malas >= 4) break;
-    const v = datos.le[t.id]; if (Array.isArray(v) || (v && !viejo(dia, v, 30))) continue;
+    if (l >= letras || malas >= 4 || Date.now() > hasta) break;
+    const v = datos.le[t.id]; if ((Array.isArray(v) && datos.pa[t.id]) || (typeof v === 'string' && !viejo(dia, v, 30))) continue;
     try {
       const q = new URLSearchParams({ track_name: normTitulo(t.t).slice(0, 100), artist_name: primerArtista(t.a).slice(0, 80) }), r = await bajar('https://lrclib.net/api/search?' + q); malas = 0;
-      const x = Array.isArray(r) && r.find(y => y.plainLyrics && normArtista(y.artistName || '').includes(normArtista(primerArtista(t.a)))); datos.le[t.id] = x ? temaDeLetra(x.plainLyrics) : dia; l++;
+      const x = Array.isArray(r) && r.find(y => y.plainLyrics && normArtista(y.artistName || '').includes(normArtista(primerArtista(t.a)))); if (x) { datos.le[t.id] = temaDeLetra(x.plainLyrics); datos.pa[t.id] = palabrasDeLetra(x.plainLyrics); } else if (Array.isArray(v)) datos.pa[t.id] = []; else datos.le[t.id] = dia; l++;
     } catch (e) { malas++; if (e.alto) await esperar(pausa * 40); }
     await esperar(pausa);
   }
