@@ -2258,7 +2258,8 @@
   "visto": "2026-12-24"
  },
  "esta saliendo el sol|intoxicados": {
-  "visto": "2026-12-24"
+  "fecha": "2003-01-01",
+  "mb": "2026-12-31"
  },
  "tarea fina|patricio rey": {
   "fecha": "1991-09-27",
@@ -2486,8 +2487,9 @@
  },
  "do you hear what i hear|bing crosby": {
   "fecha": "1962-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
  },
  "good looking|suki waterhouse": {
   "fecha": "2017-10-20",
@@ -3031,8 +3033,9 @@
   "visto": "2026-12-26"
  },
  "conmigo te gusto|pinky sd": {
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
  },
  "paisaje|gilda": {
   "fecha": "1995-07-06",
@@ -3191,8 +3194,9 @@
  },
  "joy to the world|nat king cole": {
   "fecha": "1960-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
  },
  "i ll be home|meghan trainor": {
   "fecha": "2014-11-17",
@@ -4181,7 +4185,9 @@
  },
  "como faz com ela ao vivo|marilia mendonca": {
   "fecha": "2012-01-01",
-  "visto": "2026-12-26"
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
  },
  "wind of change|scorpions": {
   "fecha": "1990-11-06",
@@ -6703,7 +6709,9 @@
  },
  "seguir viviendo sin tu amor|luis alberto spinetta": {
   "fecha": "1986-01-01",
-  "visto": "2026-12-28"
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
  },
  "lamento boliviano|los enanitos verdes": {
   "fecha": "1994",
@@ -12486,5 +12494,540 @@
   "visto": "2026-12-31",
   "sinmb": "2026-12-31",
   "v": 2
+ },
+ "never hating|lil baby": {
+  "fecha": "2022-10-14",
+  "visto": "2026-12-31"
+ },
+ "money trees|kendrick lamar": {
+  "fecha": "2012-10-22",
+  "visto": "2026-12-31"
+ },
+ "dejame entrar|rauw alejandro": {
+  "visto": "2026-12-31"
+ },
+ "i wanna dance with somebody who loves me|whitney houston": {
+  "fecha": "1987-05-02",
+  "visto": "2026-12-31"
+ },
+ "no broke boys|disco lines": {
+  "visto": "2026-12-31"
+ },
+ "just keep watching|tate mcrae": {
+  "fecha": "2025-05-29",
+  "visto": "2026-12-31"
+ },
+ "as it was|harry styles": {
+  "fecha": "2022-03-31",
+  "visto": "2026-12-31"
+ },
+ "on 2nite|silva bumpa": {
+  "fecha": "2026-05-29",
+  "visto": "2026-12-31"
+ },
+ "te pongo mi cubana|undeniable": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "me gustas mucho|viejas locas": {
+  "fecha": "1999-01-01",
+  "mb": "2026-12-31"
+ },
+ "tu falta de querer|mon laferte": {
+  "fecha": "2014-08-30",
+  "visto": "2026-12-31"
+ },
+ "preso en mi ciudad|patricio rey": {
+  "fecha": "1986-01-10",
+  "visto": "2026-12-31"
+ },
+ "que ves|divididos": {
+  "visto": "2026-12-31"
+ },
+ "444|yan block": {
+  "visto": "2026-12-31"
+ },
+ "the color violet|tory lanez": {
+  "fecha": "2021-12-10",
+  "visto": "2026-12-31"
+ },
+ "that s what i like|bruno mars": {
+  "fecha": "2016-11-18",
+  "visto": "2026-12-31"
+ },
+ "your love|the outfield": {
+  "fecha": "1985-08-12",
+  "visto": "2026-12-31"
+ },
+ "gabriela|katseye": {
+  "fecha": "2025-06-26",
+  "visto": "2026-12-31"
+ },
+ "hips don t lie|shakira": {
+  "fecha": "2006-02-28",
+  "visto": "2026-12-31"
+ },
+ "freeway of love|aretha franklin": {
+  "fecha": "1985-09",
+  "mb": "2026-12-31"
+ },
+ "si tu me quisieras|mon laferte": {
+  "fecha": "2015-08-21",
+  "mb": "2026-12-31"
+ },
+ "formidable|stromae": {
+  "fecha": "2013-06-01",
+  "mb": "2026-12-31"
+ },
+ "a match into water|pierce the veil": {
+  "fecha": "2012-07-16",
+  "mb": "2026-12-31"
+ },
+ "como te extrano mi amor|leo dan": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "jeene laga hoon|sachin jigar": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "anhelo|adolescent s orquesta": {
+  "fecha": "1995",
+  "mb": "2026-12-31"
+ },
+ "dias de luta dias de gloria|charlie brown jr": {
+  "fecha": "2005-12-21",
+  "mb": "2026-12-31"
+ },
+ "arrullo de estrellas|zoe": {
+  "fecha": "2013-10-29",
+  "mb": "2026-12-31"
+ },
+ "una mattina|ludovico einaudi": {
+  "fecha": "2003",
+  "mb": "2026-12-31"
+ },
+ "if u seek amy|britney spears": {
+  "fecha": "2008-08-14",
+  "mb": "2026-12-31"
+ },
+ "i like to move it|will i am": {
+  "fecha": "2008-11-04",
+  "mb": "2026-12-31"
+ },
+ "zun da da|zion": {
+  "fecha": "2007-06-05",
+  "mb": "2026-12-31"
+ },
+ "o me voy o te vas|tamara": {
+  "fecha": "2011",
+  "mb": "2026-12-31"
+ },
+ "o me voy o te vas|marco antonio solis": {
+  "fecha": "2001",
+  "mb": "2026-12-31"
+ },
+ "la venia bendita|marco antonio solis": {
+  "fecha": "1997",
+  "mb": "2026-12-31"
+ },
+ "tu ultima cancion|los temerarios": {
+  "fecha": "1993",
+  "mb": "2026-12-31"
+ },
+ "mi razon de ser|banda ms de sergio lizarraga": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "wrong way|zac brown band": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "sunny|boney m": {
+  "fecha": "1976-06-28",
+  "mb": "2026-12-31"
+ },
+ "vamos a darnos tiempo|jose jose": {
+  "fecha": "1981",
+  "mb": "2026-12-31"
+ },
+ "nadie como tu|wisin": {
+  "fecha": "2006-11-07",
+  "mb": "2026-12-31"
+ },
+ "cuando calienta el sol|luis miguel": {
+  "fecha": "1987-06-01",
+  "mb": "2026-12-31"
+ },
+ "logo eu ao vivo|jorge": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "a little less conversation jxl radio edit remix|elvis presley": {
+  "fecha": "2002-06-10",
+  "mb": "2026-12-31"
+ },
+ "paredes ao vivo|jorge": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "always on my mind|elvis presley": {
+  "fecha": "1973",
+  "mb": "2026-12-31"
+ },
+ "s o s|indila": {
+  "fecha": "2014-02-21",
+  "mb": "2026-12-31"
+ },
+ "gavilan o paloma|jose jose": {
+  "fecha": "1977-07",
+  "mb": "2026-12-31"
+ },
+ "almohada|jose jose": {
+  "fecha": "1978",
+  "mb": "2026-12-31"
+ },
+ "morena|luan santana": {
+  "fecha": "2021-06-17",
+  "mb": "2026-12-31"
+ },
+ "deja que te bese|alejandro sanz": {
+  "fecha": "2016-07-15",
+  "mb": "2026-12-31"
+ },
+ "llamada de mi ex|la arrolladora banda el limon de rene camacho": {
+  "fecha": "2012-01-24",
+  "mb": "2026-12-31"
+ },
+ "eres un sueno|los temerarios": {
+  "fecha": "1993",
+  "mb": "2026-12-31"
+ },
+ "como fui a enamorarme de ti|los bukis": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "volverte a ver|juanes": {
+  "fecha": "2004-01-01",
+  "mb": "2026-12-31"
+ },
+ "las avispas|juan luis guerra 4 40": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "alo ambev segue sua vida ao vivo|ze neto": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "mirala bien|wisin": {
+  "fecha": "2005-11-08",
+  "mb": "2026-12-31"
+ },
+ "frikitona|plan b": {
+  "fecha": "2005",
+  "mb": "2026-12-31"
+ },
+ "frikitona|boy wonder cf": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "mi olvido|banda ms de sergio lizarraga": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "pa donde se fue|mon laferte": {
+  "fecha": "2017-04-27",
+  "mb": "2026-12-31"
+ },
+ "olvidala|binomio de oro de america": {
+  "fecha": "1998-09-22",
+  "mb": "2026-12-31"
+ },
+ "oiga|joan sebastian": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "acepta mi error|los temerarios": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "yo te necesito|los bukis": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "prision de amor|los tigres del norte": {
+  "fecha": "1999-07-06",
+  "mb": "2026-12-31"
+ },
+ "maldita primavera|yuri": {
+  "fecha": "1981",
+  "mb": "2026-12-31"
+ },
+ "infiel ao vivo|marilia mendonca": {
+  "fecha": "2017-06-16",
+  "mb": "2026-12-31"
+ },
+ "prrrum|cosculluela": {
+  "fecha": "2009-12-01",
+  "mb": "2026-12-31"
+ },
+ "nada personal|soda stereo": {
+  "fecha": "1985",
+  "mb": "2026-12-31"
+ },
+ "desde cuando|alejandro sanz": {
+  "fecha": "2009-11-10",
+  "mb": "2026-12-31"
+ },
+ "ven conmigo|daddy yankee": {
+  "fecha": "2011",
+  "mb": "2026-12-31"
+ },
+ "entrega de amor|los angeles azules": {
+  "fecha": "1993-01-01",
+  "mb": "2026-12-31"
+ },
+ "y hubo alguien|marc anthony": {
+  "fecha": "1997-10-21",
+  "mb": "2026-12-31"
+ },
+ "butterflies|kacey musgraves": {
+  "fecha": "2018-02-23",
+  "mb": "2026-12-31"
+ },
+ "stop the world i wanna get off with you|arctic monkeys": {
+  "fecha": "2013-08-11",
+  "mb": "2026-12-31"
+ },
+ "ya lo se que tu te vas|juan gabriel": {
+  "fecha": "1982-06",
+  "mb": "2026-12-31"
+ },
+ "de quem e a culpa ao vivo|marilia mendonca": {
+  "fecha": "2017-06-16",
+  "mb": "2026-12-31"
+ },
+ "disename|joan sebastian": {
+  "fecha": "2012-01-01",
+  "mb": "2026-12-31"
+ },
+ "la banda del carro rojo|los tigres del norte": {
+  "fecha": "1975",
+  "mb": "2026-12-31"
+ },
+ "coracao na cama ao vivo|hugo": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "volver volver|vicente fernandez": {
+  "fecha": "1972",
+  "mb": "2026-12-31"
+ },
+ "como te recuerdo|los temerarios": {
+  "fecha": "1998-06-01",
+  "mb": "2026-12-31"
+ },
+ "ya no te buscare|la arrolladora banda el limon de rene camacho": {
+  "fecha": "2010-07-27",
+  "mb": "2026-12-31"
+ },
+ "esta danado|ivan cornejo": {
+  "fecha": "2022-06-02",
+  "mb": "2026-12-31"
+ },
+ "pegao|wisin": {
+  "fecha": "2006-11-07",
+  "mb": "2026-12-31"
+ },
+ "de ti exclusivo|la arrolladora banda el limon de rene camacho": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "sera|legiao urbana": {
+  "fecha": "1985-01-02",
+  "mb": "2026-12-31"
+ },
+ "adorei ao vivo|grupo menos e mais": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "11 y 6|fito paez": {
+  "fecha": "1985",
+  "mb": "2026-12-31"
+ },
+ "bem pior que eu ao vivo|marilia mendonca": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "everybody wants to rule the world|lorde": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "para amarnos mas|mijares": {
+  "fecha": "1989",
+  "mb": "2026-12-31"
+ },
+ "burbujas de amor|juan luis guerra 4 40": {
+  "fecha": "1990-01-01",
+  "mb": "2026-12-31"
+ },
+ "veinticinco rosas|joan sebastian": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "a groovy kind of love|phil collins": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "patio do posto ao vivo|ze neto": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "contrabando y traicion|los tigres del norte": {
+  "fecha": "1974",
+  "mb": "2026-12-31"
+ },
+ "cabecita dura|la arrolladora banda el limon de rene camacho": {
+  "fecha": "2012-01-24",
+  "mb": "2026-12-31"
+ },
+ "bebida na ferida ao vivo|ze neto": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "la mujer que sone|los temerarios": {
+  "fecha": "1993",
+  "mb": "2026-12-31"
+ },
+ "que de raro tiene|vicente fernandez": {
+  "fecha": "1992-06-16",
+  "mb": "2026-12-31"
+ },
+ "caminando por la vida|melendi": {
+  "fecha": "2005",
+  "mb": "2026-12-31"
+ },
+ "sera mejor que te vayas|marco antonio solis": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "querida|juan gabriel": {
+  "fecha": "1984",
+  "mb": "2026-12-31"
+ },
+ "jumpin jack flash mono version|the rolling stones": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "las maravillas de la vida|los angeles azules": {
+  "fecha": "1995-01-01",
+  "mb": "2026-12-31"
+ },
+ "blue monday 88|new order": {
+  "fecha": "1988-05-25",
+  "mb": "2026-12-31"
+ },
+ "she loves you 2023 mix|the beatles": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "no bailes sola|danna": {
+  "fecha": "2020-07-17",
+  "mb": "2026-12-31"
+ },
+ "escreve ai|luan santana": {
+  "fecha": "2015-04-14",
+  "mb": "2026-12-31"
+ },
+ "let s go|travis barker": {
+  "fecha": "2010-03-11",
+  "mb": "2026-12-31"
+ },
+ "tu infame engano|los temerarios": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "gracias a ti|wisin": {
+  "fecha": "2009-05-26",
+  "mb": "2026-12-31"
+ },
+ "todo seu ao vivo|jorge": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "what are you listening to|chris stapleton": {
+  "fecha": "2013-07-02",
+  "mb": "2026-12-31"
+ },
+ "stronger than me|amy winehouse": {
+  "fecha": "2003-10-06",
+  "mb": "2026-12-31"
+ },
+ "dejame vivir|rocio durcal": {
+  "fecha": "1984",
+  "mb": "2026-12-31"
+ },
+ "la otra cara de la moneda|la arrolladora banda el limon de rene camacho": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "el loco|babasonicos": {
+  "fecha": "2001-07-25",
+  "mb": "2026-12-31"
+ },
+ "si tu la quieres|david bisbal": {
+  "fecha": "2020-01-03",
+  "mb": "2026-12-31"
+ },
+ "lo que no fue no sera|jose jose": {
+  "fecha": "1978",
+  "mb": "2026-12-31"
+ },
+ "profugos|soda stereo": {
+  "fecha": "1986",
+  "mb": "2026-12-31"
+ },
+ "cantada boba ao vivo|jorge": {
+  "visto": "2026-12-31",
+  "sinmb": "2026-12-31",
+  "v": 2
+ },
+ "enamorado de ti|los temerarios": {
+  "fecha": "1993",
+  "mb": "2026-12-31"
+ },
+ "mal bicho|los fabulosos cadillacs": {
+  "fecha": "1995-06-20",
+  "mb": "2026-12-31"
  }
 }

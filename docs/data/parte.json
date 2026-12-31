@@ -1,10 +1,10 @@
 {
  "dia": "2026-12-31",
  "destacados": [
-  "63 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MeloMiel (Beny Jr), MoneyMan (Beny Jr) y más.",
+  "68 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MeloMiel (Beny Jr), Atori (Beny Jr) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
-  "Los que más subieron: La Diabla (DesaKTa2) +89, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, No Puedo Fingirlo (Ulises Bueno) +38.",
-  "Clásicos que suben: Amores Como el Nuestro (Los Charros), Voy a Olvidarme de Mí (Mário Luis), Vine Hasta Aquí (Los Piojos)."
+  "Los que más subieron: No se va (La T y la M) +93, Para La Gilada (Remix) (Meta Guacha) +65, VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo (Max Carra) +64.",
+  "Clásicos que suben: Será (Las Pelotas), La Bestia Pop (Patricio Rey y sus Redonditos de Ricota), Es un Secreto (Plan B)."
  ],
  "fallas": [],
  "estrenos": [
@@ -27,37 +27,7 @@
    "f": "2026-12-29"
   },
   {
-   "t": "MoneyMan",
-   "a": "Beny Jr",
-   "g": "Trap y rap",
-   "f": "2026-12-29"
-  },
-  {
    "t": "Atori",
-   "a": "Beny Jr",
-   "g": "Trap y rap",
-   "f": "2026-12-29"
-  },
-  {
-   "t": "HEMDI",
-   "a": "Beny Jr",
-   "g": "Trap y rap",
-   "f": "2026-12-29"
-  },
-  {
-   "t": "Pinky Secreto",
-   "a": "Beny Jr",
-   "g": "Trap y rap",
-   "f": "2026-12-29"
-  },
-  {
-   "t": "Gucci",
-   "a": "Beny Jr",
-   "g": "Trap y rap",
-   "f": "2026-12-29"
-  },
-  {
-   "t": "Vandi Love",
    "a": "Beny Jr",
    "g": "Trap y rap",
    "f": "2026-12-29"
@@ -109,6 +79,20 @@
    "f": "2026-12-22",
    "ar": 1,
    "cba": 1
+  },
+  {
+   "t": "Ritual Infinito (En Vivo)",
+   "a": "Los Piojos",
+   "g": "Rock nacional",
+   "f": "2026-12-31",
+   "ar": 1
+  },
+  {
+   "t": "Te Extraño (En Vivo en Chascomús)",
+   "a": "Los Charros",
+   "g": "Cumbia",
+   "f": "2026-12-31",
+   "ar": 1
   },
   {
    "t": "Cuando Nadie Ve | Varieté #11",
@@ -269,6 +253,12 @@
    "f": "2026-12-31"
   },
   {
+   "t": "Na Ponta Do Pé (Remix)",
+   "a": "MC Livinho, João Gomes & DG e Batidão Stronda",
+   "g": "Brasileña",
+   "f": "2026-12-31"
+  },
+  {
    "t": "Not Over Yet (Grace, Paul Oakenfold vs. Marlon Hoffstadt)",
    "a": "Grace, Paul Oakenfold & Marlon Hoffstadt",
    "g": "Pop",
@@ -279,6 +269,18 @@
    "a": "DG e Batidão Stronda, Mc Rodrigo do CN, Vulgo FK & Davi Motta",
    "g": "Brasileña",
    "f": "2026-12-31"
+  },
+  {
+   "t": "Who Do You Love",
+   "a": "Hot Since 82",
+   "g": "Tech house",
+   "f": "2026-12-31"
+  },
+  {
+   "t": "2026 Party Anthems",
+   "a": "Super Subu, Anirudh Ravichander, D. Imman, A. R. Rahman, Vishnu Edavan, Sivakarthikeyan, Arunraja Kamaraj, HEISENBERG & Arivu",
+   "g": "Árabe, India y Turquía",
+   "f": "2026-12-30"
   }
  ],
  "top": [
@@ -309,7 +311,16 @@
    "a": "Anuel AA",
    "g": "Trap y rap",
    "f": "2026-06-26",
-   "ar": 1
+   "ar": 1,
+   "sube": 1
+  },
+  {
+   "t": "Amanece",
+   "a": "Anuel AA & Haze",
+   "g": "Trap y rap",
+   "f": "2018-12-14",
+   "ar": 1,
+   "sube": 3
   },
   {
    "t": "BbY WOW",
@@ -320,13 +331,6 @@
    "sube": 3
   },
   {
-   "t": "Amanece",
-   "a": "Anuel AA & Haze",
-   "g": "Trap y rap",
-   "f": "2018-12-14",
-   "ar": 1
-  },
-  {
    "t": "Instagram (feat. Blessd & Wisin)",
    "a": "Anuel AA, Blessd, Wisin",
    "g": "Trap y rap",
@@ -334,17 +338,18 @@
    "ar": 1
   },
   {
+   "t": "KOKO",
+   "a": "Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-02-19",
+   "ar": 1,
+   "sube": 1
+  },
+  {
    "t": "Los Diablos",
    "a": "Anuel AA, Cosculluela & Chris Jedi",
    "g": "Trap y rap",
    "f": "2026-11-26",
-   "ar": 1
-  },
-  {
-   "t": "Te Imagino",
-   "a": "Myke Towers",
-   "g": "Reggaetón y urbano",
-   "f": "2026-10-21",
    "ar": 1
   },
   {
@@ -357,13 +362,28 @@
  ],
  "suben": [
   {
-   "t": "La Diabla",
-   "a": "DesaKTa2",
-   "g": "Cuarteto",
-   "f": "2024-07-26",
+   "t": "No se va",
+   "a": "La T y la M",
+   "g": "Cumbia",
+   "f": "2023-04-13",
    "ar": 1,
-   "cba": 1,
-   "sube": 89
+   "sube": 93
+  },
+  {
+   "t": "Para La Gilada (Remix)",
+   "a": "Meta Guacha, Callejero Fino & BM",
+   "g": "Cumbia",
+   "f": "2026-06-03",
+   "ar": 1,
+   "sube": 65
+  },
+  {
+   "t": "VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo",
+   "a": "Max Carra & Lira",
+   "g": "Cumbia",
+   "f": "2025-06-12",
+   "ar": 1,
+   "sube": 64
   },
   {
    "t": "Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo)",
@@ -374,13 +394,30 @@
    "sube": 45
   },
   {
+   "t": "Superestrella (En Vivo)",
+   "a": "DesaKTa2",
+   "g": "Cuarteto",
+   "f": "2026-05-05",
+   "ar": 1,
+   "cba": 1,
+   "sube": 43
+  },
+  {
    "t": "No Puedo Fingirlo",
    "a": "Ulises Bueno & DesaKTa2",
    "g": "Cuarteto",
    "f": "2024-03-08",
    "ar": 1,
    "cba": 1,
-   "sube": 38
+   "sube": 43
+  },
+  {
+   "t": "Si Antes Te Hubiera Conocido",
+   "a": "KAROL G",
+   "g": "Reggaetón y urbano",
+   "f": "2024-06-21",
+   "ar": 1,
+   "sube": 34
   },
   {
    "t": "Otra Como Tu",
@@ -391,88 +428,56 @@
    "sube": 33
   },
   {
-   "t": "Cuidado Que Te Supero",
-   "a": "Q' Lokura & Los Herrera",
+   "t": "La Diabla",
+   "a": "DesaKTa2",
    "g": "Cuarteto",
-   "f": "2024-01-20",
+   "f": "2024-07-26",
    "ar": 1,
    "cba": 1,
-   "sube": 32
+   "sube": 31
   },
   {
-   "t": "HOLA PERDIDA",
-   "a": "Luck Ra & KHEA",
-   "g": "Cuarteto",
-   "f": "2024-01-05",
-   "ar": 1,
-   "cba": 1,
-   "sube": 32
-  },
-  {
-   "t": "Vuelve",
-   "a": "Anuel AA",
+   "t": "Hasta Que Dios Diga",
+   "a": "Anuel AA & Bad Bunny",
    "g": "Trap y rap",
-   "f": "2026-10-09",
+   "f": "2020-05-29",
    "ar": 1,
-   "sube": 23
-  },
-  {
-   "t": "Para La Gilada (Remix)",
-   "a": "Meta Guacha, Callejero Fino & BM",
-   "g": "Cumbia",
-   "f": "2026-06-03",
-   "ar": 1,
-   "sube": 21
-  },
-  {
-   "t": "YO y TÚ",
-   "a": "Ovy On the Drums, Quevedo & Beéle",
-   "g": "Reggaetón y urbano",
-   "f": "2025-06-11",
-   "ar": 1,
-   "sube": 21
-  },
-  {
-   "t": "La Bachata",
-   "a": "Manuel Turizo",
-   "g": "Reggaetón y urbano",
-   "f": "2022-05-26",
-   "ar": 1,
-   "sube": 21
+   "sube": 31
   }
  ],
  "clasicos": [
   {
-   "t": "Amores Como el Nuestro",
-   "a": "Los Charros & Daniel Cardozo",
-   "g": "Cumbia",
-   "f": "1996-10-01",
-   "ar": 1,
-   "sube": 52
-  },
-  {
-   "t": "Voy a Olvidarme de Mí",
-   "a": "Mário Luis",
-   "g": "Cumbia",
-   "f": "2007",
-   "ar": 1,
-   "sube": 51
-  },
-  {
-   "t": "Vine Hasta Aquí",
-   "a": "Los Piojos",
+   "t": "Será",
+   "a": "Las Pelotas",
    "g": "Rock nacional",
-   "f": "2000-10-27",
+   "f": "2003",
    "ar": 1,
-   "sube": 47
+   "sube": 48
   },
   {
-   "t": "Puesto",
-   "a": "Babasónicos",
+   "t": "La Bestia Pop",
+   "a": "Patricio Rey y sus Redonditos de Ricota",
    "g": "Rock nacional",
-   "f": "2005-11-08",
+   "f": "1985-04-22",
    "ar": 1,
-   "sube": 40
+   "sube": 44
+  },
+  {
+   "t": "Es un Secreto",
+   "a": "Plan B",
+   "g": "Reggaetón y urbano",
+   "f": "2010-07-20",
+   "ar": 1,
+   "sube": 39
+  },
+  {
+   "t": "Ocho Cuarenta",
+   "a": "Rodrigo",
+   "g": "Cuarteto",
+   "f": "1998-08-11",
+   "ar": 1,
+   "cba": 1,
+   "sube": 37
   },
   {
    "t": "Bicho de Ciudad",
@@ -483,29 +488,13 @@
    "sube": 35
   },
   {
-   "t": "Esa Estrella Era Mi Lujo",
-   "a": "Patricio Rey y sus Redonditos de Ricota",
+   "t": "Lamento Boliviano",
+   "a": "Los Enanitos Verdes, Los Ángeles Azules & Luck Ra",
    "g": "Rock nacional",
-   "f": "1989-07-04",
-   "ar": 1,
-   "sube": 28
-  },
-  {
-   "t": "El Perdedor (feat. Bruninho & Davi)",
-   "a": "Maluma",
-   "g": "Reggaetón y urbano",
-   "f": "2015-10-30",
-   "ar": 1,
-   "sube": 22
-  },
-  {
-   "t": "Lo Mejor del Amor (Remasterizado)",
-   "a": "Rodrigo & Ulises Bueno",
-   "g": "Cuarteto",
-   "f": "1996",
+   "f": "1994",
    "ar": 1,
    "cba": 1,
-   "sube": 17
+   "sube": 32
   },
   {
    "t": "Dile Que Tu Me Quieres",
@@ -513,7 +502,31 @@
    "g": "Reggaetón y urbano",
    "f": "2016-06-06",
    "ar": 1,
-   "sube": 12
+   "sube": 29
+  },
+  {
+   "t": "Adiós",
+   "a": "Gustavo Cerati",
+   "g": "Rock nacional",
+   "f": "2006-04-04",
+   "ar": 1,
+   "sube": 27
+  },
+  {
+   "t": "Una Nueva Noche Fría",
+   "a": "Callejeros",
+   "g": "Rock nacional",
+   "f": "2003",
+   "ar": 1,
+   "sube": 23
+  },
+  {
+   "t": "Un Ángel para Tu Soledad",
+   "a": "Patricio Rey y sus Redonditos de Ricota",
+   "g": "Rock nacional",
+   "f": "1993-04-12",
+   "ar": 1,
+   "sube": 23
   }
  ]
 }
