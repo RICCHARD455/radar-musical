@@ -1,7 +1,7 @@
 {
- "dia": "2026-12-30",
+ "dia": "2026-12-31",
  "destacados": [
-  "71 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MoneyMan (Beny Jr), MeloMiel (Beny Jr) y más.",
+  "63 estrenos nuevos: KashBoy (Beny Jr), El Sonido Del Dinero (Beny Jr), MeloMiel (Beny Jr), MoneyMan (Beny Jr) y más.",
   "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: La Diabla (DesaKTa2) +89, Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo) (Ke personajes) +45, No Puedo Fingirlo (Ulises Bueno) +38.",
   "Clásicos que suben: Amores Como el Nuestro (Los Charros), Voy a Olvidarme de Mí (Mário Luis), Vine Hasta Aquí (Los Piojos)."
@@ -21,13 +21,13 @@
    "f": "2026-12-29"
   },
   {
-   "t": "MoneyMan",
+   "t": "MeloMiel",
    "a": "Beny Jr",
    "g": "Trap y rap",
    "f": "2026-12-29"
   },
   {
-   "t": "MeloMiel",
+   "t": "MoneyMan",
    "a": "Beny Jr",
    "g": "Trap y rap",
    "f": "2026-12-29"
@@ -57,10 +57,10 @@
    "f": "2026-12-29"
   },
   {
-   "t": "Dualingo",
-   "a": "Feid & Álvaro Díaz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-12-18"
+   "t": "Vandi Love",
+   "a": "Beny Jr",
+   "g": "Trap y rap",
+   "f": "2026-12-29"
   },
   {
    "t": "Iluminará / Y Ahora Te Vas (Arena Buenos Aires 2026)",
@@ -142,13 +142,6 @@
    "t": "Anti Social Cool Kid 2",
    "a": "Beny Jr",
    "g": "Trap y rap",
-   "f": "2026-12-29",
-   "ar": 1
-  },
-  {
-   "t": "Mi Playlist Favorita",
-   "a": "The La Planta & Lucas Sugo",
-   "g": "RKT y turreo",
    "f": "2026-12-29",
    "ar": 1
   },
@@ -258,28 +251,34 @@
    "ar": 1
   },
   {
-   "t": "2026 Party Anthems",
-   "a": "Super Subu, Anirudh Ravichander, D. Imman, A. R. Rahman, Vishnu Edavan, Sivakarthikeyan, Arunraja Kamaraj, HEISENBERG & Arivu",
+   "t": "Dil Meri Na Sune (Trending Version)",
+   "a": "Sameer Khan, Himesh Reshammiya & Manoj Muntashir",
    "g": "Árabe, India y Turquía",
-   "f": "2026-12-30"
+   "f": "2026-12-31"
   },
   {
-   "t": "ALUCINADA",
-   "a": "cjnobeat, DJ Ery & Yuri Redicopa",
-   "g": "R&B y soul",
-   "f": "2026-12-30"
+   "t": "Ghostwhirl (feat. MF DOOM)",
+   "a": "J-Toth from Hoth",
+   "g": "Trap y rap",
+   "f": "2026-12-31"
   },
   {
-   "t": "Cosmic Tales I (DJ Mix)",
-   "a": "Purple Disco Machine",
-   "g": "Nu disco y french house",
-   "f": "2026-12-30"
+   "t": "Ghostwhirl (feat. MF DOOM) [DJ CRUCIAL remix]",
+   "a": "J-Toth from Hoth",
+   "g": "Trap y rap",
+   "f": "2026-12-31"
   },
   {
-   "t": "Dil Pardesi Ho Gaya (Trending Version)",
-   "a": "Lata Mangeshkar, Kumar Sanu, Nusrat Fateh Ali Khan & Anand Bakshi",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-30"
+   "t": "Not Over Yet (Grace, Paul Oakenfold vs. Marlon Hoffstadt)",
+   "a": "Grace, Paul Oakenfold & Marlon Hoffstadt",
+   "g": "Pop",
+   "f": "2026-12-31"
+  },
+  {
+   "t": "Resenha 021 (feat. Dlima7, Camila Miranda, Sofia Reis, Iguzin, Du Love, Manim Vaqueiro, Vitinho, Gaab, Marvvila, MC Kadu, Pocah & MC Mari)",
+   "a": "DG e Batidão Stronda, Mc Rodrigo do CN, Vulgo FK & Davi Motta",
+   "g": "Brasileña",
+   "f": "2026-12-31"
   }
  ],
  "top": [
@@ -306,19 +305,19 @@
    "ar": 1
   },
   {
+   "t": "Las mas bonitas son p#tas",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-06-26",
+   "ar": 1
+  },
+  {
    "t": "BbY WOW",
    "a": "KAROL G, Judeline & rusowsky",
    "g": "Reggaetón y urbano",
    "f": "2026-08-05",
    "ar": 1,
    "sube": 3
-  },
-  {
-   "t": "Las mas bonitas son p#tas",
-   "a": "Anuel AA",
-   "g": "Trap y rap",
-   "f": "2026-06-26",
-   "ar": 1
   },
   {
    "t": "Amanece",
@@ -342,10 +341,10 @@
    "ar": 1
   },
   {
-   "t": "KOKO",
-   "a": "Omar Courtz",
+   "t": "Te Imagino",
+   "a": "Myke Towers",
    "g": "Reggaetón y urbano",
-   "f": "2026-02-19",
+   "f": "2026-10-21",
    "ar": 1
   },
   {
