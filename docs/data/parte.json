@@ -1,10 +1,10 @@
 {
  "dia": "2027-01-01",
  "destacados": [
-  "29 estrenos nuevos: NYE 2027: Soulection (DJ Mix) (Joe Kay), Ritual Infinito (En Vivo) (Los Piojos), Te Extraño (En Vivo en Chascomús) (Los Charros), 5XL (feat. RAZZ) (Santa Fe Klan) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), BbY WOW (KAROL G).",
-  "Los que más subieron: No se va (La T y la M) +93, Para La Gilada (Remix) (Meta Guacha) +65, VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo (Max Carra) +64.",
-  "Clásicos que suben: Será (Las Pelotas), La Bestia Pop (Patricio Rey y sus Redonditos de Ricota), Es un Secreto (Plan B)."
+  "31 estrenos nuevos: NYE 2027: Soulection (DJ Mix) (Joe Kay), Ritual Infinito (En Vivo) (Los Piojos), Te Extraño (En Vivo en Chascomús) (Los Charros), 5XL (feat. RAZZ) (Santa Fe Klan) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), BbY WOW (KAROL G), Neblina (feat. Ovy On the Drums) (Anuel AA).",
+  "Los que más subieron: Conmigo Te Gustó (Pinky SD) +134, QUE ME FALTE TODO (Luck Ra) +77, No se va (La T y la M) +71.",
+  "Clásicos que suben: Amor Clasificado (Rodrigo), Muero Por Ti (La Repandilla), Ocho Cuarenta (Rodrigo)."
  ],
  "fallas": [],
  "estrenos": [
@@ -180,6 +180,18 @@
    "f": "2026-12-22"
   },
   {
+   "t": "La Culpa Es de Mi Ex",
+   "a": "Los Reyes del Cuarteto",
+   "g": "Latina",
+   "f": "2026-12-18"
+  },
+  {
+   "t": "Mujer Piadosa",
+   "a": "Luis Alberto Posada",
+   "g": "Latina",
+   "f": "2026-12-18"
+  },
+  {
    "t": "Test Us",
    "a": "Silva Bumpa & Kepler",
    "g": "Electrónica",
@@ -196,13 +208,6 @@
    "sube": 23
   },
   {
-   "t": "Neblina (feat. Ovy On the Drums)",
-   "a": "Anuel AA, Ovy On The Drums",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
-   "ar": 1
-  },
-  {
    "t": "BbY WOW",
    "a": "KAROL G, Judeline & rusowsky",
    "g": "Reggaetón y urbano",
@@ -211,12 +216,11 @@
    "sube": 3
   },
   {
-   "t": "Las mas bonitas son p#tas",
-   "a": "Anuel AA",
+   "t": "Neblina (feat. Ovy On the Drums)",
+   "a": "Anuel AA, Ovy On The Drums",
    "g": "Trap y rap",
-   "f": "2026-06-26",
-   "ar": 1,
-   "sube": 1
+   "f": "2026-11-26",
+   "ar": 1
   },
   {
    "t": "Sexo Nama (feat. De La Rose)",
@@ -226,35 +230,18 @@
    "ar": 1
   },
   {
+   "t": "Las mas bonitas son p#tas",
+   "a": "Anuel AA",
+   "g": "Trap y rap",
+   "f": "2026-06-26",
+   "ar": 1
+  },
+  {
    "t": "Amanece",
    "a": "Anuel AA & Haze",
    "g": "Trap y rap",
    "f": "2018-12-14",
-   "ar": 1,
-   "sube": 3
-  },
-  {
-   "t": "Instagram (feat. Blessd & Wisin)",
-   "a": "Anuel AA, Blessd, Wisin",
-   "g": "Trap y rap",
-   "f": "2026-11-26",
    "ar": 1
-  },
-  {
-   "t": "BAILE INoLVIDABLE",
-   "a": "Bad Bunny",
-   "g": "Reggaetón y urbano",
-   "f": "2025-01-05",
-   "ar": 1,
-   "sube": 5
-  },
-  {
-   "t": "KOKO",
-   "a": "Omar Courtz",
-   "g": "Reggaetón y urbano",
-   "f": "2026-02-19",
-   "ar": 1,
-   "sube": 1
   },
   {
    "t": "La Carretera / Quien Dice (En Vivo)",
@@ -263,40 +250,89 @@
    "f": "2026-11-10",
    "ar": 1,
    "cba": 1
+  },
+  {
+   "t": "BAILE INoLVIDABLE",
+   "a": "Bad Bunny",
+   "g": "Reggaetón y urbano",
+   "f": "2025-01-05",
+   "ar": 1
+  },
+  {
+   "t": "KOKO",
+   "a": "Omar Courtz",
+   "g": "Reggaetón y urbano",
+   "f": "2026-02-19",
+   "ar": 1
+  },
+  {
+   "t": "Instagram (feat. Blessd & Wisin)",
+   "a": "Anuel AA, Blessd, Wisin",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1
   }
  ],
  "suben": [
+  {
+   "t": "Conmigo Te Gustó",
+   "a": "Pinky SD, Un Poco de Ruido, Uriel Lozano",
+   "g": "Cumbia",
+   "f": null,
+   "ar": 1,
+   "sube": 134
+  },
+  {
+   "t": "QUE ME FALTE TODO",
+   "a": "Luck Ra & Abel Pintos",
+   "g": "Cuarteto",
+   "f": "2023-10-25",
+   "ar": 1,
+   "cba": 1,
+   "sube": 77
+  },
   {
    "t": "No se va",
    "a": "La T y la M",
    "g": "Cumbia",
    "f": "2023-04-13",
    "ar": 1,
-   "sube": 93
+   "sube": 71
   },
   {
-   "t": "Para La Gilada (Remix)",
-   "a": "Meta Guacha, Callejero Fino & BM",
+   "t": "en la cara (En Vivo)",
+   "a": "Olivia Wald & Q' Lokura",
+   "g": "Cuarteto",
+   "f": "2024-09-10",
+   "ar": 1,
+   "cba": 1,
+   "sube": 67
+  },
+  {
+   "t": "Hoy",
+   "a": "Valentino Merlo & The La Planta",
    "g": "Cumbia",
-   "f": "2026-06-03",
+   "f": "2024-05-16",
    "ar": 1,
    "sube": 65
   },
   {
-   "t": "VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo",
-   "a": "Max Carra & Lira",
-   "g": "Cumbia",
-   "f": "2025-06-12",
+   "t": "¿Quién te dijo? (En Vivo)",
+   "a": "Los Herrera & Q' Lokura",
+   "g": "Cuarteto",
+   "f": "2026-05-14",
    "ar": 1,
-   "sube": 64
+   "cba": 1,
+   "sube": 59
   },
   {
-   "t": "Piensa En Mi, Te Lo Pido Por Favor, Así Fue (En Vivo)",
-   "a": "Ke personajes",
-   "g": "Cumbia",
-   "f": null,
+   "t": "Ni una sola palabra / Ven, devórame otra vez (En Vivo)",
+   "a": "Los Herrera",
+   "g": "Cuarteto",
+   "f": "2026-03-05",
    "ar": 1,
-   "sube": 45
+   "cba": 1,
+   "sube": 56
   },
   {
    "t": "Superestrella (En Vivo)",
@@ -305,75 +341,43 @@
    "f": "2026-05-05",
    "ar": 1,
    "cba": 1,
-   "sube": 43
+   "sube": 54
   },
   {
-   "t": "No Puedo Fingirlo",
-   "a": "Ulises Bueno & DesaKTa2",
-   "g": "Cuarteto",
-   "f": "2024-03-08",
-   "ar": 1,
-   "cba": 1,
-   "sube": 43
-  },
-  {
-   "t": "Si Antes Te Hubiera Conocido",
-   "a": "KAROL G",
-   "g": "Reggaetón y urbano",
-   "f": "2024-06-21",
-   "ar": 1,
-   "sube": 34
-  },
-  {
-   "t": "Otra Como Tu",
-   "a": "Los del Fuego",
+   "t": "VIAJEMOS EN EL TIEMPO #1: Quién Te Quiere Como Yo",
+   "a": "Max Carra & Lira",
    "g": "Cumbia",
-   "f": "2019-08-09",
+   "f": "2025-06-12",
    "ar": 1,
-   "sube": 33
+   "sube": 52
   },
   {
-   "t": "La Diabla",
-   "a": "DesaKTa2",
+   "t": "HOLA PERDIDA",
+   "a": "Luck Ra & KHEA",
    "g": "Cuarteto",
-   "f": "2024-07-26",
+   "f": "2024-01-05",
    "ar": 1,
    "cba": 1,
-   "sube": 31
-  },
-  {
-   "t": "Hasta Que Dios Diga",
-   "a": "Anuel AA & Bad Bunny",
-   "g": "Trap y rap",
-   "f": "2020-05-29",
-   "ar": 1,
-   "sube": 31
+   "sube": 50
   }
  ],
  "clasicos": [
   {
-   "t": "Será",
-   "a": "Las Pelotas",
-   "g": "Rock nacional",
-   "f": "2003",
+   "t": "Amor Clasificado",
+   "a": "Rodrigo & Andrés Calamaro",
+   "g": "Cuarteto",
+   "f": "1999-08-12",
    "ar": 1,
-   "sube": 48
+   "cba": 1,
+   "sube": 103
   },
   {
-   "t": "La Bestia Pop",
-   "a": "Patricio Rey y sus Redonditos de Ricota",
-   "g": "Rock nacional",
-   "f": "1985-04-22",
+   "t": "Muero Por Ti",
+   "a": "La Repandilla & Valesk' Naconda",
+   "g": "Cumbia",
+   "f": "2011-12-21",
    "ar": 1,
-   "sube": 44
-  },
-  {
-   "t": "Es un Secreto",
-   "a": "Plan B",
-   "g": "Reggaetón y urbano",
-   "f": "2010-07-20",
-   "ar": 1,
-   "sube": 39
+   "sube": 101
   },
   {
    "t": "Ocho Cuarenta",
@@ -382,7 +386,56 @@
    "f": "1998-08-11",
    "ar": 1,
    "cba": 1,
-   "sube": 37
+   "sube": 94
+  },
+  {
+   "t": "Amores Como el Nuestro",
+   "a": "Los Charros & Daniel Cardozo",
+   "g": "Cumbia",
+   "f": "1996-10-01",
+   "ar": 1,
+   "sube": 78
+  },
+  {
+   "t": "Voy a Olvidarme de Mí",
+   "a": "Mário Luis",
+   "g": "Cumbia",
+   "f": "2007",
+   "ar": 1,
+   "sube": 54
+  },
+  {
+   "t": "Eterno Amor",
+   "a": "Los Manseros Santiagueños",
+   "g": "Folklore",
+   "f": "2008-01-02",
+   "ar": 1,
+   "sube": 52
+  },
+  {
+   "t": "Aprenderás A Llorar",
+   "a": "Los Palmeras & Los Nocheros",
+   "g": "Cumbia",
+   "f": "2002",
+   "ar": 1,
+   "sube": 44
+  },
+  {
+   "t": "Jurabas Tu",
+   "a": "Los del Fuego",
+   "g": "Cumbia",
+   "f": "2009",
+   "ar": 1,
+   "sube": 43
+  },
+  {
+   "t": "Lo Mejor del Amor (Remasterizado)",
+   "a": "Rodrigo & Ulises Bueno",
+   "g": "Cuarteto",
+   "f": "1996",
+   "ar": 1,
+   "cba": 1,
+   "sube": 36
   },
   {
    "t": "Bicho de Ciudad",
@@ -391,47 +444,6 @@
    "f": "2007-07-31",
    "ar": 1,
    "sube": 35
-  },
-  {
-   "t": "Lamento Boliviano",
-   "a": "Los Enanitos Verdes, Los Ángeles Azules & Luck Ra",
-   "g": "Rock nacional",
-   "f": "1994",
-   "ar": 1,
-   "cba": 1,
-   "sube": 32
-  },
-  {
-   "t": "Dile Que Tu Me Quieres",
-   "a": "Ozuna",
-   "g": "Reggaetón y urbano",
-   "f": "2016-06-06",
-   "ar": 1,
-   "sube": 29
-  },
-  {
-   "t": "Adiós",
-   "a": "Gustavo Cerati",
-   "g": "Rock nacional",
-   "f": "2006-04-04",
-   "ar": 1,
-   "sube": 27
-  },
-  {
-   "t": "Una Nueva Noche Fría",
-   "a": "Callejeros",
-   "g": "Rock nacional",
-   "f": "2003",
-   "ar": 1,
-   "sube": 23
-  },
-  {
-   "t": "Un Ángel para Tu Soledad",
-   "a": "Patricio Rey y sus Redonditos de Ricota",
-   "g": "Rock nacional",
-   "f": "1993-04-12",
-   "ar": 1,
-   "sube": 23
   }
  ]
 }

@@ -3091,8 +3091,9 @@
  },
  "vienes y te vas en vivo|la base": {
   "fecha": "2000-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "yo tomo licor|amar azul": {
   "fecha": "2009-06-09",
@@ -3103,7 +3104,9 @@
   "mb": "2026-12-26"
  },
  "yo era|pinky sd": {
-  "visto": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "perreito 80s funk mode|facu vazquez": {
   "visto": "2026-12-30",
@@ -3131,8 +3134,9 @@
   "visto": "2026-12-26"
  },
  "estaba aqui pensando|un poco de ruido": {
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "eres|grupo uno": {
   "fecha": "2002-04-22",
@@ -3184,8 +3188,9 @@
   "sinmb": "2026-12-26"
  },
  "me duele tu nombre|pinky sd": {
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "callejero fino dj tao turreo sessions #723|dj tao": {
   "visto": "2026-12-26"
@@ -3206,8 +3211,8 @@
   "visto": "2026-12-26"
  },
  "el embrujo|los palmeras": {
-  "fecha": "2016-09-14",
-  "visto": "2026-12-26"
+  "fecha": "2009",
+  "mb": "2027-01-01"
  },
  "perdonarte para que|los angeles azules": {
   "visto": "2026-12-26"
@@ -3321,7 +3326,9 @@
  },
  "ayer y hoy|la combinacion vallenata": {
   "fecha": "2005-01-01",
-  "visto": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "y no te salvaras|pelusa": {
   "fecha": "1992-08-16",
@@ -5601,7 +5608,9 @@
  },
  "llego tu papi|sabroso": {
   "fecha": "2000-01-01",
-  "visto": "2026-12-27"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "fragil|pinky sd": {
   "visto": "2026-12-27"
@@ -5713,7 +5722,9 @@
   "visto": "2026-12-27"
  },
  "conmigo te gusto|leo mattioli": {
-  "visto": "2026-12-27"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "entra en mi vida la de la mala suerte en vivo|desakta2": {
   "fecha": "2025-06-26",
@@ -5749,8 +5760,8 @@
   "v": 2
  },
  "cool yule|louis armstrong": {
-  "fecha": "1953-01-01",
-  "visto": "2026-12-27"
+  "fecha": "1953",
+  "mb": "2027-01-01"
  },
  "caroling caroling|nat king cole": {
   "fecha": "1958-11-01",
@@ -13379,5 +13390,514 @@
   "visto": "2027-01-01",
   "sinmb": "2027-01-01",
   "v": 2
+ },
+ "digits|young thug": {
+  "visto": "2027-01-01"
+ },
+ "nonstop|drake": {
+  "fecha": "2018-06-29",
+  "visto": "2027-01-01"
+ },
+ "el ruido de tus zapatos|la arrolladora banda el limon de rene camacho": {
+  "fecha": "2013-08-06",
+  "visto": "2027-01-01"
+ },
+ "los botones azules|junior h": {
+  "fecha": "2021-12-13",
+  "visto": "2027-01-01"
+ },
+ "escada do predio|pedro sampaio": {
+  "visto": "2027-01-01"
+ },
+ "por que la envidia|yeison jimenez": {
+  "fecha": "2015-07-28",
+  "visto": "2027-01-01"
+ },
+ "mal amor|luis alberto posada": {
+  "fecha": "2017-01-11",
+  "visto": "2027-01-01"
+ },
+ "gomela y montanero|luis alfonso": {
+  "fecha": "2024-08-30",
+  "visto": "2027-01-01"
+ },
+ "estaba aqui pensando|la repandilla": {
+  "fecha": "2025-01-23",
+  "visto": "2027-01-01"
+ },
+ "apareciste tu|los reyes del cuarteto": {
+  "fecha": "2025-02-27",
+  "visto": "2027-01-01"
+ },
+ "el mismo aire|tiziano el bombon de la cumbia": {
+  "fecha": "2021-11-14",
+  "visto": "2027-01-01"
+ },
+ "adicto a tu piel|la contra": {
+  "fecha": "2012-01-01",
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "tiki tiki|callejero fino": {
+  "fecha": "2025-12-22",
+  "visto": "2027-01-01"
+ },
+ "si no le contesto|plan b": {
+  "fecha": "2010-05-18",
+  "visto": "2027-01-01"
+ },
+ "gimme gimme gimme a man after midnight|abba": {
+  "fecha": "1979-04-23",
+  "visto": "2027-01-01"
+ },
+ "promiscuous|nelly furtado": {
+  "fecha": "2006-01-01",
+  "visto": "2027-01-01"
+ },
+ "crazy in love|beyonce": {
+  "fecha": "2003-05-14",
+  "visto": "2027-01-01"
+ },
+ "stateside zara larsson|pinkpantheress": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "hot n cold|katy perry": {
+  "fecha": "2008-06-17",
+  "visto": "2027-01-01"
+ },
+ "firework|katy perry": {
+  "fecha": "2010-08-24",
+  "visto": "2027-01-01"
+ },
+ "toxic|britney spears": {
+  "fecha": "2003-11-12",
+  "visto": "2027-01-01"
+ },
+ "wake me up|avicii": {
+  "fecha": "2013-06-17",
+  "visto": "2027-01-01"
+ },
+ "save your tears remix|the weeknd": {
+  "fecha": "2021-04-22",
+  "visto": "2027-01-01"
+ },
+ "party in the u s a|miley cyrus": {
+  "fecha": "2009-08-11",
+  "visto": "2027-01-01"
+ },
+ "titi me pregunto|bad bunny": {
+  "visto": "2027-01-01"
+ },
+ "i want it that way|backstreet boys": {
+  "fecha": "1999-04-12",
+  "visto": "2027-01-01"
+ },
+ "memories|david guetta": {
+  "fecha": "2009-08-21",
+  "visto": "2027-01-01"
+ },
+ "meet me halfway|black eyed peas": {
+  "fecha": "2009-06-03",
+  "visto": "2027-01-01"
+ },
+ "i m good blue|david guetta": {
+  "fecha": "2022-08-26",
+  "visto": "2027-01-01"
+ },
+ "the prayer|andrea bocelli": {
+  "fecha": "1998-03-01",
+  "mb": "2027-01-01"
+ },
+ "eu sei de cor ao vivo|marilia mendonca": {
+  "fecha": "2017-06-16",
+  "mb": "2027-01-01"
+ },
+ "nada fue un error live in spain 2005|coti": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "donde estan corazon|coti": {
+  "fecha": "2012-04-16",
+  "mb": "2027-01-01"
+ },
+ "hot stuff 12 version|donna summer": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "seu policia ao vivo|ze neto": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "para tu amor|juanes": {
+  "fecha": "2004-01-01",
+  "mb": "2027-01-01"
+ },
+ "ladron de buena suerte|los bukis": {
+  "fecha": "1989-07-01",
+  "mb": "2027-01-01"
+ },
+ "girls on film|duran duran": {
+  "fecha": "1983",
+  "mb": "2027-01-01"
+ },
+ "y solo se me ocurre amarte|alejandro sanz": {
+  "fecha": "2001",
+  "mb": "2027-01-01"
+ },
+ "te amo demais|marilia mendonca": {
+  "fecha": "2022-07-21",
+  "mb": "2027-01-01"
+ },
+ "pearls|sade": {
+  "fecha": "1992-10-23",
+  "mb": "2027-01-01"
+ },
+ "chau|no te va gustar": {
+  "fecha": "2010-10-01",
+  "mb": "2027-01-01"
+ },
+ "sin evidencia|banda ms de sergio lizarraga": {
+  "fecha": "2009-01-01",
+  "mb": "2027-01-01"
+ },
+ "bibi blocksberg lied|bibi blocksberg": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "disponible para mi|la arrolladora banda el limon de rene camacho": {
+  "fecha": "2010-07-27",
+  "mb": "2027-01-01"
+ },
+ "wrong direction|hailee steinfeld": {
+  "fecha": "2020-01-01",
+  "mb": "2027-01-01"
+ },
+ "esta ausencia|david bisbal": {
+  "fecha": "2004-01-14",
+  "mb": "2027-01-01"
+ },
+ "seu astral ao vivo|jorge": {
+  "fecha": "2012-10-15",
+  "mb": "2027-01-01"
+ },
+ "bella|gims": {
+  "fecha": "2013-05-06",
+  "mb": "2027-01-01"
+ },
+ "amigo taxista ao vivo|ze neto": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "si tu amor no vuelve|binomio de oro de america": {
+  "fecha": "2003-06-03",
+  "mb": "2027-01-01"
+ },
+ "ate que durou tu mandas no meu coracao adorei supera|grupo menos e mais": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "caray|juan gabriel": {
+  "fecha": "1983-06",
+  "mb": "2027-01-01"
+ },
+ "jefe de jefes|los tigres del norte": {
+  "fecha": "1997-06-17",
+  "mb": "2027-01-01"
+ },
+ "hasta que amanezca|joan sebastian": {
+  "fecha": "1979-01-13",
+  "mb": "2027-01-01"
+ },
+ "llame pa verte bailando sexy|wisin": {
+  "fecha": "2005-11-08",
+  "mb": "2027-01-01"
+ },
+ "quiero que seas mi estrella|binomio de oro de america": {
+  "fecha": "1999-11-26",
+  "mb": "2027-01-01"
+ },
+ "our day will come|amy winehouse": {
+  "fecha": "2011-11-14",
+  "mb": "2027-01-01"
+ },
+ "fly|ludovico einaudi": {
+  "fecha": "2006-11-07",
+  "mb": "2027-01-01"
+ },
+ "se me olvido otra vez|juan gabriel": {
+  "fecha": "1974",
+  "mb": "2027-01-01"
+ },
+ "si quiero volver|los temerarios": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "pero te vas a arrepentir|los yonic s": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "primavera|ludovico einaudi": {
+  "fecha": "2006-11-07",
+  "mb": "2027-01-01"
+ },
+ "extreme ways|moby": {
+  "fecha": "2002-05-02",
+  "mb": "2027-01-01"
+ },
+ "pontes indestrutiveis|charlie brown jr": {
+  "fecha": "2007-11-07",
+  "mb": "2027-01-01"
+ },
+ "paradise circus|massive attack": {
+  "fecha": "2008-07-24",
+  "mb": "2027-01-01"
+ },
+ "me volvi a acordar de ti|los bukis": {
+  "fecha": "1986",
+  "mb": "2027-01-01"
+ },
+ "golden hour|kacey musgraves": {
+  "fecha": "2018-03-30",
+  "mb": "2027-01-01"
+ },
+ "pescador de ilusoes|o rappa": {
+  "fecha": "1996",
+  "mb": "2027-01-01"
+ },
+ "ella se olvido de mi|los angeles azules": {
+  "fecha": "2004-01-01",
+  "mb": "2027-01-01"
+ },
+ "blue zone|don omar": {
+  "fecha": "2009-04-28",
+  "mb": "2027-01-01"
+ },
+ "el rey|vicente fernandez": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "vaarayo vaarayo|harris jayaraj": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "pedro y pablo|los tigres del norte": {
+  "fecha": "1983",
+  "mb": "2027-01-01"
+ },
+ "gotas de agua dulce|juanes": {
+  "fecha": "2007-01-01",
+  "mb": "2027-01-01"
+ },
+ "duel of the fates|john williams": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "if i ain t got you james bay spotify session 2015 alicia keys cover|james bay": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "10 ao vivo|maiara": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "la camioneta gris|los tigres del norte": {
+  "fecha": "1989",
+  "mb": "2027-01-01"
+ },
+ "como tu|los temerarios": {
+  "fecha": "1998",
+  "mb": "2027-01-01"
+ },
+ "roads|portishead": {
+  "fecha": "1994-08-22",
+  "mb": "2027-01-01"
+ },
+ "seis pies abajo|banda el recodo": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "volcan|jose jose": {
+  "fecha": "1978",
+  "mb": "2027-01-01"
+ },
+ "tanto|pablo alboran": {
+  "fecha": "2012-09-09",
+  "mb": "2027-01-01"
+ },
+ "tumba falsa|los tigres del norte": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "directo al corazon|los tigres del norte": {
+  "fecha": "2005-03-29",
+  "mb": "2027-01-01"
+ },
+ "amores lejanos|los enanitos verdes": {
+  "fecha": "2002-10-29",
+  "mb": "2027-01-01"
+ },
+ "tu historia fue conmigo|la arrolladora banda el limon de rene camacho": {
+  "fecha": "2010-07-27",
+  "mb": "2027-01-01"
+ },
+ "big and chunky|will i am": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "chuva de arroz ao vivo|luan santana": {
+  "fecha": "2015-12-04",
+  "mb": "2027-01-01"
+ },
+ "chiquilla bonita|los bukis": {
+  "fecha": "1991-10-18",
+  "mb": "2027-01-01"
+ },
+ "la travesia|juan luis guerra 4 40": {
+  "fecha": "2007-01-01",
+  "mb": "2027-01-01"
+ },
+ "seasons of love|stevie wonder": {
+  "fecha": "1996-08-27",
+  "mb": "2027-01-01"
+ },
+ "proibida pra mim grazon|charlie brown jr": {
+  "fecha": "1997",
+  "mb": "2027-01-01"
+ },
+ "dimelo|los temerarios": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "contigo siempre|alejandro fernandez": {
+  "fecha": "2018-08-31",
+  "mb": "2027-01-01"
+ },
+ "ruby tuesday|the rolling stones": {
+  "fecha": "1967",
+  "mb": "2027-01-01"
+ },
+ "so por uma noite|charlie brown jr": {
+  "fecha": "2002",
+  "mb": "2027-01-01"
+ },
+ "rx|don omar": {
+  "fecha": "2010-11-16",
+  "mb": "2027-01-01"
+ },
+ "zero saudade ao vivo|os baroes da pisadinha": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "corazon sin vida|aitana": {
+  "fecha": "2020-10-02",
+  "mb": "2027-01-01"
+ },
+ "sexo seguro|franco el gorilla": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "banana|anitta": {
+  "fecha": "2019-04-05",
+  "mb": "2027-01-01"
+ },
+ "sin ti no se vivir|los angeles azules": {
+  "fecha": "1999-01-01",
+  "mb": "2027-01-01"
+ },
+ "i feel love 12 version|donna summer": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "la bilirrubina en vivo estadio olimpico de republica dominicana 2012|juan luis guerra 4 40": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "resumindo ao vivo|ze neto": {
+  "fecha": "2026-01-22",
+  "mb": "2027-01-01"
+ },
+ "pacas de a kilo|los tigres del norte": {
+  "fecha": "1993",
+  "mb": "2027-01-01"
+ },
+ "tanto faz|luan santana": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "juegos de seduccion|soda stereo": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "yo te conozco|de la rose": {
+  "fecha": "2025-11-13",
+  "mb": "2027-01-01"
+ },
+ "hipnotizame|wisin": {
+  "fecha": "2012-07-03",
+  "mb": "2027-01-01"
+ },
+ "dia lugar e hora|luan santana": {
+  "fecha": "2016-11-04",
+  "mb": "2027-01-01"
+ },
+ "dandelion|galantis": {
+  "fecha": "2021-01-08",
+  "mb": "2027-01-01"
+ },
+ "masakali|mohit chauhan": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "es verdad|los tucanes de tijuana": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "sola|hector el father": {
+  "fecha": "2006-11-21",
+  "mb": "2027-01-01"
+ },
+ "flava in ya ear remix|craig mack": {
+  "fecha": "1997-09-01",
+  "mb": "2027-01-01"
+ },
+ "comparame|la arrolladora banda el limon de rene camacho": {
+  "fecha": "2009-09-15",
+  "mb": "2027-01-01"
+ },
+ "sour times|portishead": {
+  "fecha": "1994",
+  "mb": "2027-01-01"
+ },
+ "un osito dormilon|binomio de oro de america": {
+  "fecha": "1998-09-22",
+  "mb": "2027-01-01"
  }
 }
