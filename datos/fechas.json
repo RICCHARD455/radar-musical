@@ -2730,19 +2730,24 @@
  },
  "el hijo ausente|pastor lopez": {
   "fecha": "1995-05-12",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "el aguardientoski|los graduados": {
   "fecha": "1972-09-15",
   "visto": "2026-12-25"
  },
  "carinito|rodolfo aicardi": {
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "adonay|rodolfo aicardi": {
   "fecha": "1962-01-01",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "fantasia nocturna|los hispanos": {
   "fecha": "1967-10-28",
@@ -2753,8 +2758,8 @@
   "visto": "2026-12-25"
  },
  "las tres marias|los betas": {
-  "fecha": "2013-01-01",
-  "visto": "2026-12-25"
+  "fecha": "2019-12-13",
+  "mb": "2027-01-01"
  },
  "lloro mi corazon|pastor lopez": {
   "fecha": "1980-10-15",
@@ -2762,16 +2767,20 @@
  },
  "sin alma y sin corazon|los corraleros de majagual": {
   "fecha": "1962-01-01",
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "fiesta en mi pueblo|rodolfo aicardi": {
-  "visto": "2026-12-26",
-  "sinmb": "2026-12-26"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "las cuatro fiestas|diomedes diaz": {
   "fecha": "1982-01-01",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "el ausente|pastor lopez": {
   "fecha": "1981",
@@ -2781,7 +2790,9 @@
   "visto": "2026-12-25"
  },
  "la colegiala|la tipica r a 7": {
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "daniela|rodolfo aicardi": {
   "visto": "2026-12-25"
@@ -2795,14 +2806,20 @@
  },
  "golpe con golpe|pastor lopez": {
   "fecha": "1970-01-01",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "tabaco y ron|rodolfo aicardi": {
   "fecha": "1970-01-01",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "quisiera y no quisiera|pastor lopez": {
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "tan bella y tan presumida|los hispanos": {
   "fecha": "1968-10-10",
@@ -2810,13 +2827,19 @@
  },
  "sombras|los betas": {
   "fecha": "2013-01-01",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "vispera de ano nuevo|guillermo buitrago": {
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "boquita de caramelo|rodolfo aicardi": {
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "el pajaro amarillo|los 50 de joselito": {
   "fecha": "1999-12-01",
@@ -2824,7 +2847,9 @@
  },
  "carinito sin mi|pastor lopez": {
   "fecha": "1965-01-01",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "otro ano|los caporales del magdalena": {
   "fecha": "2002-05-02",
@@ -2835,14 +2860,19 @@
   "visto": "2026-12-25"
  },
  "loquito por ti|armando hernandez": {
-  "visto": "2026-12-25"
+  "fecha": "1987",
+  "mb": "2027-01-01"
  },
  "feliz nochebuena|rodolfo aicardi": {
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "callate corazon|pastor lopez": {
   "fecha": "1995-05-12",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "soledad|el combo de las estrellas": {
   "fecha": "1997-06-10",
@@ -2871,7 +2901,9 @@
  },
  "el hijo de tuta|lisandro meza": {
   "fecha": "1992-01-01",
-  "visto": "2026-12-25"
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  },
  "te deseo muy felices fiestas|luis miguel": {
   "fecha": "2006-11-14",
@@ -2940,8 +2972,8 @@
   "visto": "2026-12-25"
  },
  "sin medir distancias|diomedes diaz": {
-  "fecha": "1986-01-01",
-  "visto": "2026-12-25"
+  "fecha": "1986",
+  "mb": "2027-01-01"
  },
  "vete|yeison jimenez": {
   "fecha": "2023-08-17",
@@ -5564,8 +5596,8 @@
   "visto": "2026-12-27"
  },
  "yo tomo|amar azul": {
-  "fecha": "2000-01-01",
-  "visto": "2026-12-27"
+  "fecha": "2000",
+  "mb": "2027-01-01"
  },
  "llego tu papi|sabroso": {
   "fecha": "2000-01-01",
@@ -5747,8 +5779,8 @@
   "visto": "2026-12-27"
  },
  "the prayer|celine dion": {
-  "fecha": "1998-01-01",
-  "visto": "2026-12-27"
+  "fecha": "1998-03-01",
+  "mb": "2027-01-01"
  },
  "god rest ye merry gentlemen|bing crosby": {
   "fecha": "1977-12-10",
@@ -13029,5 +13061,323 @@
  "mal bicho|los fabulosos cadillacs": {
   "fecha": "1995-06-20",
   "mb": "2026-12-31"
+ },
+ "shabang|drake": {
+  "fecha": "2026-05-15",
+  "visto": "2027-01-01"
+ },
+ "wtf goin|belly gang kushington": {
+  "fecha": "2026-06-18",
+  "visto": "2027-01-01"
+ },
+ "lollipop|lil wayne": {
+  "fecha": "2008-03-13",
+  "visto": "2027-01-01"
+ },
+ "wild thoughts|dj khaled": {
+  "visto": "2027-01-01"
+ },
+ "folded|kehlani": {
+  "fecha": "2025-06-11",
+  "visto": "2027-01-01"
+ },
+ "un ano mas|mecano": {
+  "fecha": "1987-01-01",
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "se le ve|kybba": {
+  "visto": "2027-01-01"
+ },
+ "amor a primera vista|los angeles azules": {
+  "visto": "2027-01-01"
+ },
+ "el ano viejo|tony camargo": {
+  "fecha": "1959-03-20",
+  "visto": "2027-01-01"
+ },
+ "pocpoc|pedro sampaio": {
+  "fecha": "2023-11-23",
+  "visto": "2027-01-01"
+ },
+ "saudade do carai|mari fernandez": {
+  "fecha": "2025-11-18",
+  "visto": "2027-01-01"
+ },
+ "mentira estampada na cara|natanzinho lima": {
+  "fecha": "2024-06-14",
+  "visto": "2027-01-01"
+ },
+ "nao mereco ser amante ao vivo|sorriso maroto": {
+  "fecha": "2026-07-29",
+  "visto": "2027-01-01"
+ },
+ "patricinha de olho azul|bom gosto": {
+  "fecha": "2007-07-31",
+  "visto": "2027-01-01"
+ },
+ "brinda ae ao vivo|grupo menos e mais": {
+  "fecha": "2025-12-09",
+  "visto": "2027-01-01"
+ },
+ "cinco pa las 12|nestor zavarce": {
+  "fecha": "1996-01-01",
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "ano nuevo|billo s caracas boys": {
+  "fecha": "1990",
+  "mb": "2027-01-01"
+ },
+ "el ano viejo|la integracion": {
+  "fecha": "1999-05-01",
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "un ano mas|la sonora de tommy rey": {
+  "fecha": "2003",
+  "mb": "2027-01-01"
+ },
+ "la parabolica|la sonora de tommy rey": {
+  "fecha": "1991",
+  "mb": "2027-01-01"
+ },
+ "picara|la sonora malecon": {
+  "visto": "2027-01-01"
+ },
+ "medley cumbias #1|tommy rey": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "el galeon espanol|sonora palacios": {
+  "fecha": "1978",
+  "mb": "2027-01-01"
+ },
+ "el galeon espanol|la sonora de tommy rey": {
+  "fecha": "2003",
+  "mb": "2027-01-01"
+ },
+ "un ano mas|sonora palacios": {
+  "fecha": "2011-01-01",
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "medley|la sonora de tommy rey": {
+  "fecha": "2013-11-14",
+  "visto": "2027-01-01"
+ },
+ "que nadie se entere|la noche": {
+  "fecha": "2006",
+  "mb": "2027-01-01"
+ },
+ "que te vaya bien|santaferia": {
+  "fecha": "2022-09-02",
+  "visto": "2027-01-01"
+ },
+ "impostora|la sonora malecon": {
+  "visto": "2027-01-01"
+ },
+ "donde estas|la sonora malecon": {
+  "visto": "2027-01-01"
+ },
+ "prisionero de la soledad|la sonora malecon": {
+  "visto": "2027-01-01"
+ },
+ "los domingos la peineta|sonora palacios": {
+  "fecha": "2011-01-01",
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "tomo para olvidarte|amar azul": {
+  "fecha": "1997",
+  "mb": "2027-01-01"
+ },
+ "entregame|noche de brujas": {
+  "fecha": "2012",
+  "mb": "2027-01-01"
+ },
+ "agua que no has de beber ole ole la pena del campesino sausau medley|sonora palacios": {
+  "fecha": "2011-01-01",
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "es el amor|la noche": {
+  "fecha": "2006",
+  "mb": "2027-01-01"
+ },
+ "cumpleanos feliz|tommy rey": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "me gusta todo de ti|noche de brujas": {
+  "fecha": "2010-12-01",
+  "visto": "2027-01-01"
+ },
+ "boquita de caramelo|los vikings 5": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "loca|chico trujillo": {
+  "fecha": "2011-03-08",
+  "visto": "2027-01-01"
+ },
+ "el pipiripau|tommy rey": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "medley cumbias #5|tommy rey": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "pedacito de mi vida|la sonora de tommy rey": {
+  "fecha": "2003",
+  "mb": "2027-01-01"
+ },
+ "valerie|mark ronson featuring amy winehouse": {
+  "fecha": "2007-04-16",
+  "visto": "2027-01-01"
+ },
+ "murder on the dancefloor|sophie ellis bextor": {
+  "fecha": "2001-08-27",
+  "visto": "2027-01-01"
+ },
+ "hey ya|outkast": {
+  "fecha": "2003-09-23",
+  "visto": "2027-01-01"
+ },
+ "how deep is your love|calvin harris": {
+  "fecha": "2015-07-17",
+  "visto": "2027-01-01"
+ },
+ "you ve got the love|florence the machine": {
+  "visto": "2027-01-01"
+ },
+ "yeah|usher": {
+  "fecha": "2004-01-10",
+  "visto": "2027-01-01"
+ },
+ "uptown funk|mark ronson": {
+  "fecha": "2014-11-10",
+  "visto": "2027-01-01"
+ },
+ "la vie en rose|lucy dacus": {
+  "fecha": "2019-01-31",
+  "visto": "2027-01-01"
+ },
+ "walk of life|dire straits": {
+  "visto": "2027-01-01"
+ },
+ "chaussures roses|teddybear": {
+  "fecha": "2026-04-24",
+  "visto": "2027-01-01"
+ },
+ "voyage voyage electro edit|desireless": {
+  "fecha": "2026-11-11",
+  "visto": "2027-01-01"
+ },
+ "cinnamon girl|lana del rey": {
+  "fecha": "2019-08-30",
+  "visto": "2027-01-01"
+ },
+ "a thousand years|christina perri": {
+  "fecha": "2011-10-18",
+  "visto": "2027-01-01"
+ },
+ "say kunkra|oskido": {
+  "fecha": "2022-06-17",
+  "visto": "2027-01-01"
+ },
+ "see you again|wiz khalifa": {
+  "fecha": "2015-03-10",
+  "visto": "2027-01-01"
+ },
+ "me quedo|daddy yankee": {
+  "fecha": "2003-02-28",
+  "visto": "2027-01-01"
+ },
+ "nada valgo sin tu amor|juanes": {
+  "fecha": "2004-01-01",
+  "mb": "2027-01-01"
+ },
+ "i ve got you under my skin|frank sinatra": {
+  "fecha": "1956-03-05",
+  "mb": "2027-01-01"
+ },
+ "inventame|marco antonio solis": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "don t be cruel|elvis presley": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "you know you re right|nirvana": {
+  "fecha": "1996",
+  "mb": "2027-01-01"
+ },
+ "en la ciudad de la furia|soda stereo": {
+  "fecha": "1988",
+  "mb": "2027-01-01"
+ },
+ "fuera del planeta remix|eloy": {
+  "fecha": "2008-03-27",
+  "mb": "2027-01-01"
+ },
+ "la gota fria|carlos vives": {
+  "fecha": "1993",
+  "mb": "2027-01-01"
+ },
+ "piece of me|britney spears": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "eu voce o mar e ela|luan santana": {
+  "fecha": "2016-11-04",
+  "mb": "2027-01-01"
+ },
+ "con la novedad|alfredo olivas": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "blue suede shoes|elvis presley": {
+  "fecha": "1956-10-01",
+  "mb": "2027-01-01"
+ },
+ "mary es mi amor|leo dan": {
+  "fecha": "1971",
+  "mb": "2027-01-01"
+ },
+ "vazou na braquiara ao vivo|hugo": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
+ },
+ "nada|dread mar i": {
+  "fecha": "2014-08-21",
+  "mb": "2027-01-01"
+ },
+ "escondendo o ouro ao vivo|ze neto": {
+  "fecha": "2026-01-22",
+  "mb": "2027-01-01"
+ },
+ "brown rang|yo yo honey singh": {
+  "visto": "2027-01-01",
+  "sinmb": "2027-01-01",
+  "v": 2
  }
 }
