@@ -1,19 +1,19 @@
 {
- "generado": "2027-01-01T22:25:59.938Z",
+ "generado": "2027-01-02T11:41:22.595Z",
  "ronda": "completa",
  "agentes": {
   "estrenos": {
    "n": "Cazador de estrenos",
    "que": "Revisa qué publicó cada artista que seguimos",
-   "cuando": "2027-01-01T22:02:05.962Z",
+   "cuando": "2027-01-02T11:12:54.579Z",
    "ok": 1,
-   "hechas": 106722,
-   "nota": "106722 lanzamientos revisados"
+   "hechas": 107575,
+   "nota": "107575 lanzamientos revisados"
   },
   "rankings": {
    "n": "Rankings",
    "que": "Lee los puestos y las reproducciones de cada plataforma",
-   "cuando": "2027-01-01T22:02:05.962Z",
+   "cuando": "2027-01-02T11:12:54.579Z",
    "ok": 1,
    "hechas": 1700,
    "nota": "1700 puestos leídos de 4 de 4 fuentes"
@@ -22,39 +22,39 @@
    "n": "Catálogo",
    "que": "Suma la discografía de más artistas",
    "ok": 1,
-   "cuando": "2027-01-01T22:03:53.684Z",
-   "hechas": 0,
-   "nota": "0 artistas leídos, faltan 0 de 1300"
+   "cuando": "2027-01-02T11:25:49.789Z",
+   "hechas": 208,
+   "nota": "208 artistas leídos, faltan 0 de 1300"
   },
   "fechas": {
    "n": "Fechas",
    "que": "Verifica cuándo salió cada canción con más de una fuente",
    "ok": 1,
-   "cuando": "2027-01-01T22:16:01.586Z",
-   "hechas": 103,
-   "nota": "103 fechas verificadas, 56 corregidas; faltan 19849"
+   "cuando": "2027-01-02T11:30:55.005Z",
+   "hechas": 80,
+   "nota": "80 fechas verificadas, 41 corregidas; faltan 19782"
   },
   "oido": {
    "n": "Oído",
    "que": "Escucha la muestra y calcula BPM y tonalidad",
    "ok": 1,
-   "cuando": "2027-01-01T22:25:34.940Z",
-   "hechas": 11,
-   "nota": "11 canciones escuchadas, 0 sin muestra"
+   "cuando": "2027-01-02T11:41:03.152Z",
+   "hechas": 28,
+   "nota": "28 canciones escuchadas, 0 sin muestra"
   },
   "perfil": {
    "n": "Perfil",
    "que": "Mide energía, baile y ánimo, y de qué habla la letra",
    "ok": 1,
-   "cuando": "2027-01-01T22:24:36.449Z",
-   "hechas": 504,
-   "nota": "4 canciones medidas y 500 letras miradas"
+   "cuando": "2027-01-02T11:39:04.112Z",
+   "hechas": 526,
+   "nota": "26 canciones medidas y 500 letras miradas"
   },
   "electronica": {
    "n": "Electrónica",
    "que": "Identifica a los artistas de cada subgénero",
    "ok": 1,
-   "cuando": "2027-01-01T21:48:43.815Z",
+   "cuando": "2027-01-02T10:49:49.120Z",
    "hechas": 0,
    "nota": "533 de 533 artistas identificados"
   },
@@ -62,7 +62,7 @@
    "n": "Billboard y premios",
    "que": "Arma los tops de la semana y de cada año",
    "ok": 1,
-   "cuando": "2027-01-01T22:25:46.803Z",
+   "cuando": "2027-01-02T11:41:11.714Z",
    "hechas": 300,
    "nota": "Billboard del 02/01/2027"
   },
@@ -70,17 +70,17 @@
    "n": "Versiones para DJ",
    "que": "Busca remixes, extended y mashups",
    "ok": 1,
-   "cuando": "2027-01-01T21:48:50.015Z",
+   "cuando": "2027-01-02T10:49:54.841Z",
    "hechas": 2,
-   "nota": "2 versiones nuevas, 653 en total"
+   "nota": "2 versiones nuevas, 655 en total"
   },
   "paises": {
    "n": "Países",
    "que": "Lee qué suena en cada país",
    "ok": 1,
-   "cuando": "2027-01-01T22:25:59.938Z",
-   "hechas": 104,
-   "nota": "104 países con ranking"
+   "cuando": "2027-01-02T11:41:22.595Z",
+   "hechas": 97,
+   "nota": "97 países con ranking"
   }
  }
 }

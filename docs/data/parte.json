@@ -1,13 +1,32 @@
 {
- "dia": "2027-01-01",
+ "dia": "2027-01-02",
  "destacados": [
-  "31 estrenos nuevos: NYE 2027: Soulection (DJ Mix) (Joe Kay), Ritual Infinito (En Vivo) (Los Piojos), Te Extraño (En Vivo en Chascomús) (Los Charros), 5XL (feat. RAZZ) (Santa Fe Klan) y más.",
-  "Lo que más suena en Argentina: Vuelve (Anuel AA), BbY WOW (KAROL G), Neblina (feat. Ovy On the Drums) (Anuel AA).",
+  "31 estrenos nuevos: Boss Key (Cris MJ), $pENDA (FYP) (MR MONEY), ROCHA (JUANO x ECKO x DJ TAO) (JUANO DSKT), NYE 2027: Soulection (DJ Mix) (Joe Kay) y más.",
+  "Lo que más suena en Argentina: Vuelve (Anuel AA), Neblina (feat. Ovy On the Drums) (Anuel AA), Sexo Nama (feat. De La Rose) (Anuel AA).",
   "Los que más subieron: Conmigo Te Gustó (Pinky SD) +134, QUE ME FALTE TODO (Luck Ra) +77, No se va (La T y la M) +71.",
   "Clásicos que suben: Amor Clasificado (Rodrigo), Muero Por Ti (La Repandilla), Ocho Cuarenta (Rodrigo)."
  ],
  "fallas": [],
  "estrenos": [
+  {
+   "t": "Boss Key",
+   "a": "Cris MJ",
+   "g": "Latina",
+   "f": "2026-12-31"
+  },
+  {
+   "t": "$pENDA (FYP)",
+   "a": "MR MONEY",
+   "g": "Afrobeat y africana",
+   "f": "2026-12-30"
+  },
+  {
+   "t": "ROCHA (JUANO x ECKO x DJ TAO)",
+   "a": "JUANO DSKT",
+   "g": "RKT y turreo",
+   "f": "2027-01-02",
+   "ar": 1
+  },
   {
    "t": "NYE 2027: Soulection (DJ Mix)",
    "a": "Joe Kay",
@@ -16,18 +35,23 @@
    "ar": 1
   },
   {
-   "t": "Ritual Infinito (En Vivo)",
-   "a": "Los Piojos",
-   "g": "Rock nacional",
+   "t": "Que Vuelva",
+   "a": "Sergio Torres",
+   "g": "Cumbia",
    "f": "2026-12-31",
    "ar": 1
   },
   {
-   "t": "Te Extraño (En Vivo en Chascomús)",
-   "a": "Los Charros",
-   "g": "Cumbia",
-   "f": "2026-12-31",
-   "ar": 1
+   "t": "Chaaha Hai Tujhko (Trending Version)",
+   "a": "Udit Narayan, Anuradha Paudwal, Sanjeev-Darshan & Sameer Anjaan",
+   "g": "Árabe, India y Turquía",
+   "f": "2027-01-02"
+  },
+  {
+   "t": "Universe",
+   "a": "Exotic Dj, Fumaratto & Afro House Dj",
+   "g": "Latin house y guaracha",
+   "f": "2027-01-02"
   },
   {
    "t": "5XL (feat. RAZZ)",
@@ -36,76 +60,16 @@
    "f": "2026-12-31"
   },
   {
-   "t": "Dil Meri Na Sune (Trending Version)",
-   "a": "Sameer Khan, Himesh Reshammiya & Manoj Muntashir",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-31"
-  },
-  {
-   "t": "Ghostwhirl (feat. MF DOOM)",
-   "a": "J-Toth from Hoth",
-   "g": "Trap y rap",
-   "f": "2026-12-31"
-  },
-  {
-   "t": "Ghostwhirl (feat. MF DOOM) [DJ CRUCIAL remix]",
-   "a": "J-Toth from Hoth",
-   "g": "Trap y rap",
-   "f": "2026-12-31"
-  },
-  {
-   "t": "Housewife (remixes)",
+   "t": "Housewife (Remixes)",
    "a": "Tate McRae",
    "g": "Pop",
    "f": "2026-12-31"
   },
   {
-   "t": "Na Ponta Do Pé (Remix)",
-   "a": "MC Livinho, João Gomes & DG e Batidão Stronda",
-   "g": "Brasileña",
-   "f": "2026-12-31"
-  },
-  {
-   "t": "Not Over Yet (Grace, Paul Oakenfold vs. Marlon Hoffstadt)",
-   "a": "Grace, Paul Oakenfold & Marlon Hoffstadt",
-   "g": "Pop",
-   "f": "2026-12-31"
-  },
-  {
-   "t": "Resenha 021 (feat. Dlima7, Camila Miranda, Sofia Reis, Iguzin, Du Love, Manim Vaqueiro, Vitinho, Gaab, Marvvila, MC Kadu, Pocah & MC Mari)",
-   "a": "DG e Batidão Stronda, Mc Rodrigo do CN, Vulgo FK & Davi Motta",
-   "g": "Brasileña",
-   "f": "2026-12-31"
-  },
-  {
-   "t": "Who Do You Love",
-   "a": "Hot Since 82",
-   "g": "Tech house",
-   "f": "2026-12-31"
-  },
-  {
-   "t": "Housewife (Peggy Gou Remix)",
-   "a": "Tate McRae & Peggy Gou",
-   "g": "Pop",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "Let Me Be Bad DaDa",
+   "t": "Throw-Aways",
    "a": "Lexx Nova",
    "g": "Trap y rap",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "Nasty Dirty Gross",
-   "a": "ADÉLA",
-   "g": "Pop",
-   "f": "2026-12-30"
-  },
-  {
-   "t": "New Year Party Non-Stop Mashup",
-   "a": "Arijit Singh, Nikhita Gandhi, Meet Bros, Neeraj Shridhar, Tulsi Kumar, Shilpa Rao, Sachet Tandon, Mitraz, Badshah, Aastha, Yo Yo Honey Singh, Simar Kaur, Himesh Reshammiya, Kamaal Khan, Mika Singh, Shefali Alvares, Amar Jalal, IP Singh, Yohani, Harjot Kaur, Mellow D, Bob, Javed Bashir, Nandini Srikar & Shekhar Ravjiani",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-30"
+   "f": "2026-12-31"
   },
   {
    "t": "Romantic Collection Kumar Sanu",
@@ -120,45 +84,39 @@
    "f": "2026-12-30"
   },
   {
-   "t": "Look at My Outfit",
-   "a": "Lexx Nova",
-   "g": "Otros",
-   "f": "2026-12-26"
-  },
-  {
-   "t": "Shahre Doore Man",
-   "a": "Kasra Zahedi & Hoomankhoshnoodi",
+   "t": "Ocean Storm Glass",
+   "a": "XUAN HOANG LE",
    "g": "Pop",
+   "f": "2026-12-29"
+  },
+  {
+   "t": "Asake Why Lie",
+   "a": "MR MONEY",
+   "g": "Afrobeat y africana",
+   "f": "2026-12-28"
+  },
+  {
+   "t": "FANCY",
+   "a": "MR MONEY",
+   "g": "Afrobeat y africana",
+   "f": "2026-12-27"
+  },
+  {
+   "t": "Dance",
+   "a": "MR MONEY",
+   "g": "Afrobeat y africana",
    "f": "2026-12-26"
   },
   {
-   "t": "Не се продавам",
-   "a": "DJ Amet Mashinata & Azis",
-   "g": "Pop",
-   "f": "2026-12-26"
-  },
-  {
-   "t": "Neustram",
-   "a": "Stratus Waves",
-   "g": "Ambient e instrumental",
+   "t": "FINO (Leaked Version)",
+   "a": "samp filtra & 1717177x",
+   "g": "Latina",
    "f": "2026-12-25"
   },
   {
-   "t": "Nicole Kidman (WILL K Remix) [Mixed]",
-   "a": "ADÉLA",
-   "g": "Pop",
-   "f": "2026-12-25"
-  },
-  {
-   "t": "Baahon Ke Darmiyan (Progressive House) [From \"Khamoshi - The Musical\"]",
-   "a": "Alka Yagnik, Hariharan, Jatin - Lalit & Sachin Gupta",
-   "g": "Árabe, India y Turquía",
-   "f": "2026-12-24"
-  },
-  {
-   "t": "Hamsafar Ke Liye (Remix) [From \"Jaal: The Trap\"]",
-   "a": "Alka Yagnik, Anand Raj Anand, Sameer & Sachin Gupta",
-   "g": "Árabe, India y Turquía",
+   "t": "FEVER",
+   "a": "MR MONEY",
+   "g": "Afrobeat y africana",
    "f": "2026-12-24"
   },
   {
@@ -180,22 +138,64 @@
    "f": "2026-12-22"
   },
   {
-   "t": "La Culpa Es de Mi Ex",
-   "a": "Los Reyes del Cuarteto",
-   "g": "Latina",
-   "f": "2026-12-18"
+   "t": "Broken Harmony Ember",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
   },
   {
-   "t": "Mujer Piadosa",
-   "a": "Luis Alberto Posada",
-   "g": "Latina",
-   "f": "2026-12-18"
+   "t": "Crystal Ember Ocean",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
   },
   {
-   "t": "Test Us",
-   "a": "Silva Bumpa & Kepler",
-   "g": "Electrónica",
-   "f": "2026-12-18"
+   "t": "Desert Harbor Lantern",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Fleeting Reverie Willow",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Grape Narden",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Scarlet",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Serenade of the Coast",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Shimmering Blossom Butterfly",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "Signal of the Sea",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
+  },
+  {
+   "t": "The Cobalt River",
+   "a": "XUAN HOANG LE",
+   "g": "Pop",
+   "f": "2026-12-19"
   }
  ],
  "top": [
@@ -206,14 +206,6 @@
    "f": "2026-10-09",
    "ar": 1,
    "sube": 23
-  },
-  {
-   "t": "BbY WOW",
-   "a": "KAROL G, Judeline & rusowsky",
-   "g": "Reggaetón y urbano",
-   "f": "2026-08-05",
-   "ar": 1,
-   "sube": 3
   },
   {
    "t": "Neblina (feat. Ovy On the Drums)",
@@ -237,6 +229,14 @@
    "ar": 1
   },
   {
+   "t": "BbY WOW",
+   "a": "KAROL G, Judeline & rusowsky",
+   "g": "Reggaetón y urbano",
+   "f": "2026-08-05",
+   "ar": 1,
+   "sube": 3
+  },
+  {
    "t": "Amanece",
    "a": "Anuel AA & Haze",
    "g": "Trap y rap",
@@ -252,13 +252,6 @@
    "cba": 1
   },
   {
-   "t": "BAILE INoLVIDABLE",
-   "a": "Bad Bunny",
-   "g": "Reggaetón y urbano",
-   "f": "2025-01-05",
-   "ar": 1
-  },
-  {
    "t": "KOKO",
    "a": "Omar Courtz",
    "g": "Reggaetón y urbano",
@@ -268,6 +261,13 @@
   {
    "t": "Instagram (feat. Blessd & Wisin)",
    "a": "Anuel AA, Blessd, Wisin",
+   "g": "Trap y rap",
+   "f": "2026-11-26",
+   "ar": 1
+  },
+  {
+   "t": "Los Diablos",
+   "a": "Anuel AA, Cosculluela & Chris Jedi",
    "g": "Trap y rap",
    "f": "2026-11-26",
    "ar": 1
